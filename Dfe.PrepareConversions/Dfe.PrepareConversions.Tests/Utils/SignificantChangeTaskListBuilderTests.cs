@@ -31,7 +31,7 @@ public class SignificantChangeTaskListBuilderTests
    [InlineData(2, "admissions-variation", "Admissions variation", new[] { "admissions-variation-details" })]
    [InlineData(3, "consultation-details", "Consultation details", new[] { "consultation", "local-authority-objections", "religious-bodies", "other-stakeholder-engagement" })]
    [InlineData(4, "academy-performance", "Academy performance", new[] { "ofsted" })]
-   [InlineData(5, "sen-considerations", "SEN and alternative provision considerations", new[] { "local-sen-plans", "satellite-site-arrangement", "special-school-satellite-site-considerations", "mainstream-school-satellite-considerations", "trust-experience-and-governance" })]
+   [InlineData(5, "sen-considerations", "SEN and alternative provision considerations", new[] { "local-sen-plans", "satellite-site-arrangement", "special-school-satellite-site-considerations", "mainstream-school-satellite-considerations", "trust-experience-and-governance", "specialist-base-considerations" })]
    [InlineData(6, "public-sector-equality-duty", "Public Sector Equality Duty", new[] { "public-sector-equality-duty" })]
    [InlineData(7, "land-transaction-application-and-planning-permission", "Land transaction application and planning permission", new[] { "planning-permission", "land-transaction-application" })]
    [InlineData(8, "financial-details", "Financial details", new[] { "funding", "fha-risks-or-issues-raised" })]
@@ -78,6 +78,20 @@ public class SignificantChangeTaskListBuilderTests
       Assert.Equal(5, task.DisplayOrder);
       Assert.Equal("Mainstream school satellite considerations", task.Title);
       task.Status.Status.Should().Be(expectedTaskStatus);
+   }
+
+   [Fact]
+   public void Build_maps_specialist_base_considerations_status_and_order()
+   {
+      var project = BuildProject(p => p.SpecialistBaseConsiderationsStatus = SignificantChangeTaskStatus.InProgress);
+      var result = SignificantChangeTaskListBuilder.Build(project);
+      var section = Assert.Single(result.Sections, s => s.Key == "sen-considerations");
+      var task = Assert.Single(section.Tasks, t => t.Key == "specialist-base-considerations");
+
+      Assert.Equal(7, task.DisplayOrder);
+      Assert.Equal("Specialist base considerations", task.Title);
+      Assert.Equal(Dfe.PrepareConversions.Models.Links.SignificantChange.SpecialistBaseConsiderations.Page, task.Page);
+      task.Status.Status.Should().Be(TaskListItemViewModel.InProgress.Status);
    }
 
    [Fact]
