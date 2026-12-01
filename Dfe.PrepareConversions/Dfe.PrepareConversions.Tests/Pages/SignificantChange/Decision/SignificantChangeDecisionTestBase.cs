@@ -55,6 +55,7 @@ public abstract class SignificantChangeDecisionTestBase : BaseIntegrationTests
          MainstreamSchoolSatelliteConsiderations = new() { Status = taskStatus },
          SpecialistBaseConsiderations = new() { Status = taskStatus },
          TrustExperienceAndGovernance = new() { Status = taskStatus },
+         ImpactOnSenProvision = new() { Status = taskStatus },
          LocalSenPlans = new() { Status = taskStatus }
       };
 

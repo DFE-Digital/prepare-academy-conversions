@@ -124,6 +124,7 @@ public static class Links
       public static readonly LinkItem MainstreamSchoolSatelliteConsiderations = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/MainstreamSchoolSatelliteConsiderations/Index");
       public static readonly LinkItem SpecialistBaseConsiderations = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/SpecialistBaseConsiderations/Index");
       public static readonly LinkItem TrustExperienceAndGovernance = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/TrustExperienceAndGovernance/Index");
+      public static readonly LinkItem ImpactOnSenProvision = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/ImpactOnSenProvision/Index");
       public static readonly LinkItem LocalSenPlans = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/LocalSenPlans/Index");
    }
 
