@@ -529,4 +529,20 @@ public class SignificantChangeProjectRepository(
       }
    }
 
+   public async Task SetAcademyPerformanceConcerns(int id, SetSignificantChangeAcademyPerformanceConcernsCommand command)
+   {
+      HttpClient httpClient = httpClientFactory.CreateAcademisationClient();
+      string path = string.Format(PathFor.SetSignificantChangeAcademyPerformanceConcerns, id);
+
+      var result = await httpClientService.Put<SetSignificantChangeAcademyPerformanceConcernsCommand, object>(
+         httpClient,
+         path,
+         command);
+
+      if (!result.Success)
+      {
+         throw new ApiResponseException($"Request to Api failed | StatusCode - {result.StatusCode}");
+      }
+   }
+
 }

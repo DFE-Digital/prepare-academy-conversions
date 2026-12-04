@@ -55,7 +55,8 @@ public abstract class SignificantChangeDecisionTestBase : BaseIntegrationTests
          MainstreamSchoolSatelliteConsiderations = new() { Status = taskStatus },
          TrustExperienceAndGovernance = new() { Status = taskStatus },
          ImpactOnSenProvision = new() { Status = taskStatus },
-         LocalSenPlans = new() { Status = taskStatus }
+         LocalSenPlans = new() { Status = taskStatus },
+         AcademyPerformanceConcerns = new() { Status = taskStatus }
       };
 
       _factory.AddGetWithJsonResponse(string.Format(PathFor.GetSignificantChangeProjectById, id), project);
