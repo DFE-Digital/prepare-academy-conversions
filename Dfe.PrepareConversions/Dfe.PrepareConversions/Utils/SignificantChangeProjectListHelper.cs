@@ -19,6 +19,7 @@ public static class SignificantChangeProjectListHelper
          TypeOfSignificantChange = significantChangeProject.TypeOfSignificantChange,
          LocalAuthorityName = significantChangeProject.LocalAuthorityName,
          RegionName = significantChangeProject.RegionName,
+         ProposedDecisionDate = significantChangeProject.ProposedDecisionDate,
          Status = SignificantChangeProjectStatusHelper.MapProjectStatus(significantChangeProject.Status),
          StatusColour = SignificantChangeProjectStatusHelper.MapProjectStatusColour(significantChangeProject.Status),
       };
