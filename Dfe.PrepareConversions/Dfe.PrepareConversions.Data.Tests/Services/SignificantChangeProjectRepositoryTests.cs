@@ -1462,6 +1462,42 @@ public class SignificantChangeProjectRepositoryTests
 
    [Theory]
    [AutoMoqData]
+   public async Task SetAcademyPerformanceConcerns_WhenApiCallSucceeds_ShouldPutToExpectedPath(
+      [Frozen] Mock<IHttpClientService> httpClientService,
+      [Frozen] Mock<IDfeHttpClientFactory> httpClientFactory,
+      SignificantChangeProjectRepository sut)
+   {
+      const string expectedPath = "/significant-change/84/AcademyPerformanceConcerns";
+      HttpClient httpClient = new();
+      SetSignificantChangeAcademyPerformanceConcernsCommand command = new(YesNoNotApplicableAnswer.Yes, "Performance concerns", "Evidence");
+      httpClientFactory.Setup(x => x.CreateAcademisationClient()).Returns(httpClient);
+      httpClientService
+         .Setup(x => x.Put<SetSignificantChangeAcademyPerformanceConcernsCommand, object>(httpClient, expectedPath, command))
+         .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.OK, new object()));
+
+      await sut.SetAcademyPerformanceConcerns(84, command);
+
+      httpClientService.Verify(x => x.Put<SetSignificantChangeAcademyPerformanceConcernsCommand, object>(
+         httpClient, expectedPath, command), Times.Once);
+   }
+
+   [Theory]
+   [AutoMoqData]
+   public async Task SetAcademyPerformanceConcerns_WhenApiCallFails_ShouldThrow(
+      [Frozen] Mock<IHttpClientService> httpClientService,
+      SignificantChangeProjectRepository sut)
+   {
+      SetSignificantChangeAcademyPerformanceConcernsCommand command = new(YesNoNotApplicableAnswer.No, null, null);
+      httpClientService
+         .Setup(x => x.Put<SetSignificantChangeAcademyPerformanceConcernsCommand, object>(
+            It.IsAny<HttpClient>(), "/significant-change/84/AcademyPerformanceConcerns", command))
+         .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.InternalServerError, null));
+
+      await Assert.ThrowsAsync<ApiResponseException>(() => sut.SetAcademyPerformanceConcerns(84, command));
+   }
+
+   [Theory]
+   [AutoMoqData]
    public async Task SetSpecialSchoolSatelliteConsiderations_WhenApiCallSucceeds_ShouldPutToExpectedPath(
       [Frozen] Mock<IHttpClientService> httpClientService,
       [Frozen] Mock<IDfeHttpClientFactory> httpClientFactory,

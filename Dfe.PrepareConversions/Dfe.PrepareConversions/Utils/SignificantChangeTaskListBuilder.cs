@@ -151,7 +151,13 @@ public static class SignificantChangeTaskListBuilder
                "Trust experience and governance",
                6,
                Links.SignificantChange.TrustExperienceAndGovernance,
-               project => GetTaskStatus(project.TrustExperienceAndGovernanceStatus))
+               project => GetTaskStatus(project.TrustExperienceAndGovernanceStatus)),
+            new SignificantChangeTaskDefinition(
+               "academy-performance-concerns",
+               "Academy performance concerns",
+               8,
+               Links.SignificantChange.AcademyPerformanceConcerns,
+               project => GetTaskStatus(project.AcademyPerformanceConcernsStatus))
          ]
       );
    }

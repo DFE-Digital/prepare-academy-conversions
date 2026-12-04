@@ -125,6 +125,7 @@ public static class Links
       public static readonly LinkItem TrustExperienceAndGovernance = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/TrustExperienceAndGovernance/Index");
       public static readonly LinkItem ImpactOnSenProvision = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/ImpactOnSenProvision/Index");
       public static readonly LinkItem LocalSenPlans = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/LocalSenPlans/Index");
+      public static readonly LinkItem AcademyPerformanceConcerns = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/AcademyPerformanceConcerns/Index");
    }
 
     public static class SignificantChangeDecision
