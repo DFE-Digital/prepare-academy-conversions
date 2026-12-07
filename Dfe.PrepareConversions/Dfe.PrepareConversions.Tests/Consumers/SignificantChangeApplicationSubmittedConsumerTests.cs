@@ -20,10 +20,81 @@ public class SignificantChangeApplicationSubmittedConsumerTests
    [Fact]
    public async Task Consume_creates_significant_change_project_from_payload()
    {
+      Guid submittedByUserId = Guid.Parse("d95d8254-cf97-4ce8-83e4-d5f9556d95ad");
+      DateTimeOffset submittedOn = new(2026, 12, 1, 10, 15, 30, TimeSpan.Zero);
+      DateOnly significantChangeDate = new(2026, 10, 5);
+      DateOnly consultationStartDate = new(2026, 10, 1);
+      DateOnly consultationEndDate = new(2026, 10, 22);
+
       var repository = new Mock<ISignificantChangeProjectRepository>();
       repository
          .Setup(x => x.CreateProject(It.IsAny<CreateSignificantProjectCommand>()))
          .ReturnsAsync(new ApiResponse<SignificantChangeProjectResponse>(HttpStatusCode.Created, BuildProjectResponse()));
+
+      CreateSignificantProjectCommand expectedCommand = new(123456, 1, "Hardcoded temporary value", "10001234", "ID_APP_123", "APP_REF_123")
+      {
+         SubmittedByUserId = submittedByUserId,
+         SubmittedByEmail = "test.user@education.gov.uk",
+         SubmittedByFullName = "Test User",
+         SubmittedOn = submittedOn,
+         SignificantChangeDate = significantChangeDate,
+         SignificantChangeAlreadyMade = true,
+         RequestAdmissionsVariation = false,
+         ProposedAdmissionsChanges = "Proposed admissions changes",
+         DraftAdmissionsArrangementsFileId = "file-001",
+         NewSixthFormWithoutExternalPan = true,
+         ThreeWeekConsultationCompleted = true,
+         ConsultationStartDate = consultationStartDate,
+         ConsultationEndDate = consultationEndDate,
+         ConsultationOutcomesSummary = "Consultation summary",
+         ConsultationEvidenceFileId = "file-002",
+         LocalAuthorityRaisedAnyObjections = false,
+         LocalAuthorityObjections = "No objections",
+         NoLocalAuthorityObjectionsEvidenceFileId = "file-003",
+         ReligiousBodyConsentRequired = true,
+         ReligiousBodyConsentSecured = true,
+         ReligiousBodyConsentSecuredEvidenceFileId = "file-004",
+         ReligiousBodyConsentNotSecuredReason = "N/A",
+         RemovingSixthForm = "Removing sixth form details",
+         SpecialistBaseParentalEngagement = "Parental engagement details",
+         InspectionInLastTwoMonths = true,
+         OfstedOutcomeIfKnown = "Good",
+         ChangeImpactSenProvision = true,
+         SenProvision = "SEN provision details",
+         SignificantChangeDescriptionAndRationale = "Description and rationale",
+         SpecialistBaseCurriculumOffer = "Curriculum offer",
+         SpecialistBasePupilOutcomesAndProgress = "Outcomes and progress",
+         LocalAreaSendPlanIntegration = "SEND plan integration",
+         SatelliteSiteChangeType = "New satellite site",
+         AdmissionAndCurriculumArrangements = "Admission and curriculum arrangements",
+         PhysicalCharacteristicsAndUseOfFacilities = "Facilities details",
+         GovernanceAndLeadership = "Governance and leadership details",
+         SatelliteSiteUsedForSpecialSchoolProvision = false,
+         SpecialSchoolSatelliteProvisionDetails = "Special school provision details",
+         SpecialistBaseChangeType = "Expansion",
+         LocalAuthorityPlacements = "Local authority placements",
+         IntegrationWithSchoolCommunity = "Integration details",
+         LargeSpecialistBaseJustification = "Justification details",
+         EligibleForInterventionMeasures = false,
+         EligibleForInterventionMeasuresReason = "Not eligible",
+         ContinueMeetIndependentSchoolStandards = true,
+         NotMeetIndependentSchoolStandardsReason = "N/A",
+         ContinueComplyWithFireSafetyOrder = true,
+         NotComplyWithFireSafetyOrderReason = "N/A",
+         SenMainstreamPupilPlaceChangeType = "Increase",
+         PublicSectorEqualityDutyStatement = true,
+         PsedImpactMitigation = "Mitigation details",
+         PupilEquityConsiderations = "Equity considerations",
+         LandTransactionProposalRequired = true,
+         LandTransactionProposalSubmitted = false,
+         LandTransactionProposalNotSubmittedReason = "Awaiting legal review",
+         PlanningPermissionRequired = true,
+         PlanningPermissionObtained = false,
+         PlanningPermissionNotObtainedReason = "Application in progress",
+         FundingRequired = true,
+         FundingSecured = false,
+         FundingDetails = "Funding from trust reserves"
+      };
 
       var correlationContext = new Mock<ICorrelationContext>();
       var logger = new Mock<ILogger<SignificantChangeApplicationSubmittedConsumer>>();
@@ -40,25 +111,80 @@ public class SignificantChangeApplicationSubmittedConsumerTests
             ApplicationReference = "APP_REF_123",
             Urn = "123456",
             TrustUkprn = "10001234",
-            Tier = 1
+            Tier = 1,
+            SignificantChangeDate = significantChangeDate,
+            SignificantChangeAlreadyMade = true,
+            RequestAdmissionsVariation = false,
+            ProposedAdmissionsChanges = "Proposed admissions changes",
+            DraftAdmissionsArrangementsFileId = "file-001",
+            NewSixthFormWithoutExternalPan = true,
+            ThreeWeekConsultationCompleted = true,
+            ConsultationStartDate = consultationStartDate,
+            ConsultationEndDate = consultationEndDate,
+            ConsultationOutcomesSummary = "Consultation summary",
+            ConsultationEvidenceFileId = "file-002",
+            LocalAuthorityRaisedAnyObjections = false,
+            LocalAuthorityObjections = "No objections",
+            NoLocalAuthorityObjectionsEvidenceFileId = "file-003",
+            ReligiousBodyConsentRequired = true,
+            ReligiousBodyConsentSecured = true,
+            ReligiousBodyConsentSecuredEvidenceFileId = "file-004",
+            ReligiousBodyConsentNotSecuredReason = "N/A",
+            RemovingSixthForm = "Removing sixth form details",
+            SpecialistBaseParentalEngagement = "Parental engagement details",
+            InspectionInLastTwoMonths = true,
+            OfstedOutcomeIfKnown = "Good",
+            ChangeImpactSenProvision = true,
+            SenProvision = "SEN provision details",
+            SignificantChangeDescriptionAndRationale = "Description and rationale",
+            SpecialistBaseCurriculumOffer = "Curriculum offer",
+            SpecialistBasePupilOutcomesAndProgress = "Outcomes and progress",
+            LocalAreaSendPlanIntegration = "SEND plan integration",
+            SatelliteSiteChangeType = "New satellite site",
+            AdmissionAndCurriculumArrangements = "Admission and curriculum arrangements",
+            PhysicalCharacteristicsAndUseOfFacilities = "Facilities details",
+            GovernanceAndLeadership = "Governance and leadership details",
+            SatelliteSiteUsedForSpecialSchoolProvision = false,
+            SpecialSchoolSatelliteProvisionDetails = "Special school provision details",
+            SpecialistBaseChangeType = "Expansion",
+            LocalAuthorityPlacements = "Local authority placements",
+            IntegrationWithSchoolCommunity = "Integration details",
+            LargeSpecialistBaseJustification = "Justification details",
+            EligibleForInterventionMeasures = false,
+            EligibleForInterventionMeasuresReason = "Not eligible",
+            ContinueMeetIndependentSchoolStandards = true,
+            NotMeetIndependentSchoolStandardsReason = "N/A",
+            ContinueComplyWithFireSafetyOrder = true,
+            NotComplyWithFireSafetyOrderReason = "N/A",
+            SenMainstreamPupilPlaceChangeType = "Increase",
+            PublicSectorEqualityDutyStatement = true,
+            PsedImpactMitigation = "Mitigation details",
+            PupilEquityConsiderations = "Equity considerations",
+            LandTransactionProposalRequired = true,
+            LandTransactionProposalSubmitted = false,
+            LandTransactionProposalNotSubmittedReason = "Awaiting legal review",
+            PlanningPermissionRequired = true,
+            PlanningPermissionObtained = false,
+            PlanningPermissionNotObtainedReason = "Application in progress",
+            FundingRequired = true,
+            FundingSecured = false,
+            FundingDetails = "Funding from trust reserves"
          },
          Metadata = new SchemaEventMetadata
          {
             ApplicationReference = "APP_REF_123",
-            TemplateId = "template-a"
+            TemplateId = "template-a",
+            SubmittedByUserId = submittedByUserId,
+            SubmittedByEmail = "test.user@education.gov.uk",
+            SubmittedByFullName = "Test User",
+            SubmittedOn = submittedOn
          }
       });
 
       await sut.Consume(context.Object);
 
       repository.Verify(x => x.CreateProject(
-         It.Is<CreateSignificantProjectCommand>(command =>
-            command.Urn == 123456 &&
-            command.TrustUkprn == "10001234" &&
-            command.Tier == 1 &&
-            command.Route == "Hardcoded temporary value" &&
-            command.ApplicationId == "ID_APP_123" &&
-            command.ApplicationReference == "APP_REF_123")), Times.Once);
+         It.Is<CreateSignificantProjectCommand>(command => command == expectedCommand)), Times.Once);
       correlationContext.Verify(x => x.SetContext(It.IsAny<Guid>()), Times.Once);
    }
 
@@ -102,7 +228,11 @@ public class SignificantChangeApplicationSubmittedConsumerTests
             command.Tier == 1 &&
             command.Route == "Hardcoded temporary value" &&
             command.ApplicationId == "ID_APP_124" &&
-            command.ApplicationReference == "APP_REF_124")), Times.Once);
+            command.ApplicationReference == "APP_REF_124" &&
+            command.SubmittedByUserId == null &&
+            command.SubmittedByEmail == null &&
+            command.SubmittedByFullName == null &&
+            command.SubmittedOn == null)), Times.Once);
    }
 
    [Fact]

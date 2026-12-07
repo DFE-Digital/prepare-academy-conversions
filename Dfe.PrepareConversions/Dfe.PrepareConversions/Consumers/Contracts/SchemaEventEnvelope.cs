@@ -1,3 +1,4 @@
+using System;
 using System.Text.Json.Serialization;
 
 namespace GovUK.Dfe.FlexForms.Domain.Models.Messaging;
@@ -39,6 +40,177 @@ public class SchemaEventPayload
 
    [JsonPropertyName("trustUkprn")]
    public string TrustUkprn { get; set; }
+
+   [JsonPropertyName("significantChangeDate")]
+   public DateOnly? SignificantChangeDate { get; set; }
+
+   [JsonPropertyName("significantChangeAlreadyMade")]
+   public bool? SignificantChangeAlreadyMade { get; set; }
+
+   [JsonPropertyName("requestAdmissionsVariation")]
+   public bool? RequestAdmissionsVariation { get; set; }
+
+   [JsonPropertyName("proposedAdmissionsChanges")]
+   public string ProposedAdmissionsChanges { get; set; }
+
+   [JsonPropertyName("draftAdmissionsArrangementsFileId")]
+   public string DraftAdmissionsArrangementsFileId { get; set; }
+
+   [JsonPropertyName("newSixthFormWithoutExternalPan")]
+   public bool? NewSixthFormWithoutExternalPan { get; set; }
+
+   [JsonPropertyName("threeWeekConsultationCompleted")]
+   public bool? ThreeWeekConsultationCompleted { get; set; }
+
+   [JsonPropertyName("consultationStartDate")]
+   public DateOnly? ConsultationStartDate { get; set; }
+
+   [JsonPropertyName("consultationEndDate")]
+   public DateOnly? ConsultationEndDate { get; set; }
+
+   [JsonPropertyName("consultationOutcomesSummary")]
+   public string ConsultationOutcomesSummary { get; set; }
+
+   [JsonPropertyName("consultationEvidenceFileId")]
+   public string ConsultationEvidenceFileId { get; set; }
+
+   [JsonPropertyName("localAuthorityRaisedAnyObjections")]
+   public bool? LocalAuthorityRaisedAnyObjections { get; set; }
+
+   [JsonPropertyName("localAuthorityObjections")]
+   public string LocalAuthorityObjections { get; set; }
+
+   [JsonPropertyName("noLocalAuthorityObjectionsEvidenceFileId")]
+   public string NoLocalAuthorityObjectionsEvidenceFileId { get; set; }
+
+   [JsonPropertyName("religiousBodyConsentRequired")]
+   public bool? ReligiousBodyConsentRequired { get; set; }
+
+   [JsonPropertyName("religiousBodyConsentSecured")]
+   public bool? ReligiousBodyConsentSecured { get; set; }
+
+   [JsonPropertyName("religiousBodyConsentSecuredEvidenceFileId")]
+   public string ReligiousBodyConsentSecuredEvidenceFileId { get; set; }
+
+   [JsonPropertyName("religiousBodyConsentNotSecuredReason")]
+   public string ReligiousBodyConsentNotSecuredReason { get; set; }
+
+   [JsonPropertyName("removingSixthForm")]
+   public string RemovingSixthForm { get; set; }
+
+   [JsonPropertyName("specialistBaseParentalEngagement")]
+   public string SpecialistBaseParentalEngagement { get; set; }
+
+   [JsonPropertyName("inspectionInLastTwoMonths")]
+   public bool? InspectionInLastTwoMonths { get; set; }
+
+   [JsonPropertyName("ofstedOutcomeIfKnown")]
+   public string OfstedOutcomeIfKnown { get; set; }
+
+   [JsonPropertyName("changeImpactSenProvision")]
+   public bool? ChangeImpactSenProvision { get; set; }
+
+   [JsonPropertyName("senProvision")]
+   public string SenProvision { get; set; }
+
+   [JsonPropertyName("significantChangeDescriptionAndRationale")]
+   public string SignificantChangeDescriptionAndRationale { get; set; }
+
+   [JsonPropertyName("specialistBaseCurriculumOffer")]
+   public string SpecialistBaseCurriculumOffer { get; set; }
+
+   [JsonPropertyName("specialistBasePupilOutcomesAndProgress")]
+   public string SpecialistBasePupilOutcomesAndProgress { get; set; }
+
+   [JsonPropertyName("localAreaSendPlanIntegration")]
+   public string LocalAreaSendPlanIntegration { get; set; }
+
+   [JsonPropertyName("satelliteSiteChangeType")]
+   public string SatelliteSiteChangeType { get; set; }
+
+   [JsonPropertyName("admissionAndCurriculumArrangements")]
+   public string AdmissionAndCurriculumArrangements { get; set; }
+
+   [JsonPropertyName("physicalCharacteristicsAndUseOfFacilities")]
+   public string PhysicalCharacteristicsAndUseOfFacilities { get; set; }
+
+   [JsonPropertyName("governanceAndLeadership")]
+   public string GovernanceAndLeadership { get; set; }
+
+   [JsonPropertyName("satelliteSiteUsedForSpecialSchoolProvision")]
+   public bool? SatelliteSiteUsedForSpecialSchoolProvision { get; set; }
+
+   [JsonPropertyName("specialSchoolSatelliteProvisionDetails")]
+   public string SpecialSchoolSatelliteProvisionDetails { get; set; }
+
+   [JsonPropertyName("specialistBaseChangeType")]
+   public string SpecialistBaseChangeType { get; set; }
+
+   [JsonPropertyName("localAuthorityPlacements")]
+   public string LocalAuthorityPlacements { get; set; }
+
+   [JsonPropertyName("integrationWithSchoolCommunity")]
+   public string IntegrationWithSchoolCommunity { get; set; }
+
+   [JsonPropertyName("largeSpecialistBaseJustification")]
+   public string LargeSpecialistBaseJustification { get; set; }
+
+   [JsonPropertyName("eligibleForInterventionMeasures")]
+   public bool? EligibleForInterventionMeasures { get; set; }
+
+   [JsonPropertyName("eligibleForInterventionMeasuresReason")]
+   public string EligibleForInterventionMeasuresReason { get; set; }
+
+   [JsonPropertyName("continueMeetIndependentSchoolStandards")]
+   public bool? ContinueMeetIndependentSchoolStandards { get; set; }
+
+   [JsonPropertyName("notMeetIndependentSchoolStandardsReason")]
+   public string NotMeetIndependentSchoolStandardsReason { get; set; }
+
+   [JsonPropertyName("continueComplyWithFireSafetyOrder")]
+   public bool? ContinueComplyWithFireSafetyOrder { get; set; }
+
+   [JsonPropertyName("notComplyWithFireSafetyOrderReason")]
+   public string NotComplyWithFireSafetyOrderReason { get; set; }
+
+   [JsonPropertyName("senMainstreamPupilPlaceChangeType")]
+   public string SenMainstreamPupilPlaceChangeType { get; set; }
+
+   [JsonPropertyName("publicSectorEqualityDutyStatement")]
+   public bool? PublicSectorEqualityDutyStatement { get; set; }
+
+   [JsonPropertyName("psedImpactMitigation")]
+   public string PsedImpactMitigation { get; set; }
+
+   [JsonPropertyName("pupilEquityConsiderations")]
+   public string PupilEquityConsiderations { get; set; }
+
+   [JsonPropertyName("landTransactionProposalRequired")]
+   public bool? LandTransactionProposalRequired { get; set; }
+
+   [JsonPropertyName("landTransactionProposalSubmitted")]
+   public bool? LandTransactionProposalSubmitted { get; set; }
+
+   [JsonPropertyName("landTransactionProposalNotSubmittedReason")]
+   public string LandTransactionProposalNotSubmittedReason { get; set; }
+
+   [JsonPropertyName("planningPermissionRequired")]
+   public bool? PlanningPermissionRequired { get; set; }
+
+   [JsonPropertyName("planningPermissionObtained")]
+   public bool? PlanningPermissionObtained { get; set; }
+
+   [JsonPropertyName("planningPermissionNotObtainedReason")]
+   public string PlanningPermissionNotObtainedReason { get; set; }
+
+   [JsonPropertyName("fundingRequired")]
+   public bool? FundingRequired { get; set; }
+
+   [JsonPropertyName("fundingSecured")]
+   public bool? FundingSecured { get; set; }
+
+   [JsonPropertyName("fundingDetails")]
+   public string FundingDetails { get; set; }
 }
 
 public class SchemaEventMetadata
@@ -51,4 +223,16 @@ public class SchemaEventMetadata
 
    [JsonPropertyName("templateId")]
    public string TemplateId { get; set; }
+
+   [JsonPropertyName("submittedByUserId")]
+   public Guid? SubmittedByUserId { get; set; }
+
+   [JsonPropertyName("submittedByEmail")]
+   public string SubmittedByEmail { get; set; }
+
+   [JsonPropertyName("submittedByFullName")]
+   public string SubmittedByFullName { get; set; }
+
+   [JsonPropertyName("submittedOn")]
+   public DateTimeOffset? SubmittedOn { get; set; }
 }
