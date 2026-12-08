@@ -151,7 +151,13 @@ public static class SignificantChangeTaskListBuilder
                "Trust experience and governance",
                6,
                Links.SignificantChange.TrustExperienceAndGovernance,
-               project => GetTaskStatus(project.TrustExperienceAndGovernanceStatus))
+               project => GetTaskStatus(project.TrustExperienceAndGovernanceStatus)),
+            new SignificantChangeTaskDefinition(
+               "specialist-base-considerations",
+               "Specialist base considerations",
+               7,
+               Links.SignificantChange.SpecialistBaseConsiderations,
+               project => GetTaskStatus(project.SpecialistBaseConsiderationsStatus))
          ]
       );
    }
