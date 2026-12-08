@@ -8,6 +8,8 @@ using MassTransit;
 using Microsoft.Extensions.Logging;
 using Moq;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
@@ -25,6 +27,10 @@ public class SignificantChangeApplicationSubmittedConsumerTests
       DateOnly significantChangeDate = new(2026, 10, 5);
       DateOnly consultationStartDate = new(2026, 10, 1);
       DateOnly consultationEndDate = new(2026, 10, 22);
+      List<string> draftAdmissionsArrangementsFileIds = new() { "file-001", "file-005" };
+      List<string> consultationEvidenceFileIds = new() { "file-002" };
+      List<string> noLocalAuthorityObjectionsEvidenceFileIds = new() { "file-003", "file-006", "file-007" };
+      List<string> religiousBodyConsentSecuredEvidenceFileIds = new() { "file-004" };
 
       var repository = new Mock<ISignificantChangeProjectRepository>();
       repository
@@ -40,20 +46,20 @@ public class SignificantChangeApplicationSubmittedConsumerTests
          SignificantChangeDate = significantChangeDate,
          SignificantChangeAlreadyMade = true,
          RequestAdmissionsVariation = false,
-         ProposedAdmissionsChanges = "Proposed admissions changes",
-         DraftAdmissionsArrangementsFileId = "file-001",
+         ProposedAdmissionsChanges = "Proposed admissions changes",
+         DraftAdmissionsArrangementsFileIds = draftAdmissionsArrangementsFileIds,
          NewSixthFormWithoutExternalPan = true,
          ThreeWeekConsultationCompleted = true,
          ConsultationStartDate = consultationStartDate,
          ConsultationEndDate = consultationEndDate,
-         ConsultationOutcomesSummary = "Consultation summary",
-         ConsultationEvidenceFileId = "file-002",
+         ConsultationOutcomesSummary = "Consultation summary",
+         ConsultationEvidenceFileIds = consultationEvidenceFileIds,
          LocalAuthorityRaisedAnyObjections = false,
-         LocalAuthorityObjections = "No objections",
-         NoLocalAuthorityObjectionsEvidenceFileId = "file-003",
+         LocalAuthorityObjections = "No objections",
+         NoLocalAuthorityObjectionsEvidenceFileIds = noLocalAuthorityObjectionsEvidenceFileIds,
          ReligiousBodyConsentRequired = true,
-         ReligiousBodyConsentSecured = true,
-         ReligiousBodyConsentSecuredEvidenceFileId = "file-004",
+         ReligiousBodyConsentSecured = true,
+         ReligiousBodyConsentSecuredEvidenceFileIds = religiousBodyConsentSecuredEvidenceFileIds,
          ReligiousBodyConsentNotSecuredReason = "N/A",
          RemovingSixthForm = "Removing sixth form details",
          SpecialistBaseParentalEngagement = "Parental engagement details",
@@ -81,8 +87,8 @@ public class SignificantChangeApplicationSubmittedConsumerTests
          NotMeetIndependentSchoolStandardsReason = "N/A",
          ContinueComplyWithFireSafetyOrder = true,
          NotComplyWithFireSafetyOrderReason = "N/A",
-         SenMainstreamPupilPlaceChangeType = "Increase",
-         PublicSectorEqualityDutyStatement = true,
+         SenMainstreamPupilPlaceChangeType = "Increase",
+         PublicSectorEqualityDutyStatement = "likelyDisproportionateImpact",
          PsedImpactMitigation = "Mitigation details",
          PupilEquityConsiderations = "Equity considerations",
          LandTransactionProposalRequired = true,
@@ -115,20 +121,20 @@ public class SignificantChangeApplicationSubmittedConsumerTests
             SignificantChangeDate = significantChangeDate,
             SignificantChangeAlreadyMade = true,
             RequestAdmissionsVariation = false,
-            ProposedAdmissionsChanges = "Proposed admissions changes",
-            DraftAdmissionsArrangementsFileId = "file-001",
+            ProposedAdmissionsChanges = "Proposed admissions changes",
+            DraftAdmissionsArrangementsFileIds = draftAdmissionsArrangementsFileIds,
             NewSixthFormWithoutExternalPan = true,
             ThreeWeekConsultationCompleted = true,
             ConsultationStartDate = consultationStartDate,
             ConsultationEndDate = consultationEndDate,
-            ConsultationOutcomesSummary = "Consultation summary",
-            ConsultationEvidenceFileId = "file-002",
+            ConsultationOutcomesSummary = "Consultation summary",
+            ConsultationEvidenceFileIds = consultationEvidenceFileIds,
             LocalAuthorityRaisedAnyObjections = false,
-            LocalAuthorityObjections = "No objections",
-            NoLocalAuthorityObjectionsEvidenceFileId = "file-003",
+            LocalAuthorityObjections = "No objections",
+            NoLocalAuthorityObjectionsEvidenceFileIds = noLocalAuthorityObjectionsEvidenceFileIds,
             ReligiousBodyConsentRequired = true,
-            ReligiousBodyConsentSecured = true,
-            ReligiousBodyConsentSecuredEvidenceFileId = "file-004",
+            ReligiousBodyConsentSecured = true,
+            ReligiousBodyConsentSecuredEvidenceFileIds = religiousBodyConsentSecuredEvidenceFileIds,
             ReligiousBodyConsentNotSecuredReason = "N/A",
             RemovingSixthForm = "Removing sixth form details",
             SpecialistBaseParentalEngagement = "Parental engagement details",
@@ -156,8 +162,8 @@ public class SignificantChangeApplicationSubmittedConsumerTests
             NotMeetIndependentSchoolStandardsReason = "N/A",
             ContinueComplyWithFireSafetyOrder = true,
             NotComplyWithFireSafetyOrderReason = "N/A",
-            SenMainstreamPupilPlaceChangeType = "Increase",
-            PublicSectorEqualityDutyStatement = true,
+            SenMainstreamPupilPlaceChangeType = "Increase",
+            PublicSectorEqualityDutyStatement = "likelyDisproportionateImpact",
             PsedImpactMitigation = "Mitigation details",
             PupilEquityConsiderations = "Equity considerations",
             LandTransactionProposalRequired = true,
@@ -186,6 +192,57 @@ public class SignificantChangeApplicationSubmittedConsumerTests
       repository.Verify(x => x.CreateProject(
          It.Is<CreateSignificantProjectCommand>(command => command == expectedCommand)), Times.Once);
       correlationContext.Verify(x => x.SetContext(It.IsAny<Guid>()), Times.Once);
+   }
+
+   [Theory]
+   [InlineData(null, null)]
+   [InlineData(new string[] { }, "unlikelyDisproportionateImpact")]
+   [InlineData(new[] { "file-001" }, "impactsNotDisproportionateOnBalance")]
+   [InlineData(new[] { "file-001", "file-002", "file-003" }, "likelyDisproportionateImpact")]
+   public async Task Consume_maps_file_id_lists_and_psed_statement(string[]? fileIds, string? psedStatement)
+   {
+      CreateSignificantProjectCommand? capturedCommand = null;
+      var repository = new Mock<ISignificantChangeProjectRepository>();
+      repository
+         .Setup(x => x.CreateProject(It.IsAny<CreateSignificantProjectCommand>()))
+         .Callback<CreateSignificantProjectCommand>(command => capturedCommand = command)
+         .ReturnsAsync(new ApiResponse<SignificantChangeProjectResponse>(HttpStatusCode.Created, BuildProjectResponse()));
+
+      var correlationContext = new Mock<ICorrelationContext>();
+      var logger = new Mock<ILogger<SignificantChangeApplicationSubmittedConsumer>>();
+
+      var sut = new SignificantChangeApplicationSubmittedConsumer(repository.Object, correlationContext.Object, logger.Object);
+      var context = BuildContext(new SchemaEventEnvelope
+      {
+         MessageType = "SignificantChangeApplicationSubmitted",
+         TopicName = "significant-change-application-submitted",
+         Payload = new SchemaEventPayload
+         {
+            ApplicationId = "ID_APP_125",
+            ApplicationReference = "APP_REF_125",
+            Urn = "654322",
+            TrustUkprn = "10009998",
+            Tier = 1,
+            DraftAdmissionsArrangementsFileIds = fileIds?.ToList(),
+            ConsultationEvidenceFileIds = fileIds?.ToList(),
+            NoLocalAuthorityObjectionsEvidenceFileIds = fileIds?.ToList(),
+            ReligiousBodyConsentSecuredEvidenceFileIds = fileIds?.ToList(),
+            PublicSectorEqualityDutyStatement = psedStatement
+         },
+         Metadata = new SchemaEventMetadata
+         {
+            TemplateId = "unknown-template"
+         }
+      });
+
+      await sut.Consume(context.Object);
+
+      Assert.NotNull(capturedCommand);
+      Assert.Equal(fileIds, capturedCommand.DraftAdmissionsArrangementsFileIds);
+      Assert.Equal(fileIds, capturedCommand.ConsultationEvidenceFileIds);
+      Assert.Equal(fileIds, capturedCommand.NoLocalAuthorityObjectionsEvidenceFileIds);
+      Assert.Equal(fileIds, capturedCommand.ReligiousBodyConsentSecuredEvidenceFileIds);
+      Assert.Equal(psedStatement, capturedCommand.PublicSectorEqualityDutyStatement);
    }
 
    [Fact]

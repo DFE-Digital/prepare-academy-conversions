@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Text.Json.Serialization;
 
 namespace GovUK.Dfe.FlexForms.Domain.Models.Messaging;
@@ -53,8 +54,8 @@ public class SchemaEventPayload
    [JsonPropertyName("proposedAdmissionsChanges")]
    public string ProposedAdmissionsChanges { get; set; }
 
-   [JsonPropertyName("draftAdmissionsArrangementsFileId")]
-   public string DraftAdmissionsArrangementsFileId { get; set; }
+   [JsonPropertyName("draftAdmissionsArrangementsFileIds")]
+   public List<string>? DraftAdmissionsArrangementsFileIds { get; set; }
 
    [JsonPropertyName("newSixthFormWithoutExternalPan")]
    public bool? NewSixthFormWithoutExternalPan { get; set; }
@@ -71,8 +72,8 @@ public class SchemaEventPayload
    [JsonPropertyName("consultationOutcomesSummary")]
    public string ConsultationOutcomesSummary { get; set; }
 
-   [JsonPropertyName("consultationEvidenceFileId")]
-   public string ConsultationEvidenceFileId { get; set; }
+   [JsonPropertyName("consultationEvidenceFileIds")]
+   public List<string>? ConsultationEvidenceFileIds { get; set; }
 
    [JsonPropertyName("localAuthorityRaisedAnyObjections")]
    public bool? LocalAuthorityRaisedAnyObjections { get; set; }
@@ -80,8 +81,8 @@ public class SchemaEventPayload
    [JsonPropertyName("localAuthorityObjections")]
    public string LocalAuthorityObjections { get; set; }
 
-   [JsonPropertyName("noLocalAuthorityObjectionsEvidenceFileId")]
-   public string NoLocalAuthorityObjectionsEvidenceFileId { get; set; }
+   [JsonPropertyName("noLocalAuthorityObjectionsEvidenceFileIds")]
+   public List<string>? NoLocalAuthorityObjectionsEvidenceFileIds { get; set; }
 
    [JsonPropertyName("religiousBodyConsentRequired")]
    public bool? ReligiousBodyConsentRequired { get; set; }
@@ -89,8 +90,8 @@ public class SchemaEventPayload
    [JsonPropertyName("religiousBodyConsentSecured")]
    public bool? ReligiousBodyConsentSecured { get; set; }
 
-   [JsonPropertyName("religiousBodyConsentSecuredEvidenceFileId")]
-   public string ReligiousBodyConsentSecuredEvidenceFileId { get; set; }
+   [JsonPropertyName("religiousBodyConsentSecuredEvidenceFileIds")]
+   public List<string>? ReligiousBodyConsentSecuredEvidenceFileIds { get; set; }
 
    [JsonPropertyName("religiousBodyConsentNotSecuredReason")]
    public string ReligiousBodyConsentNotSecuredReason { get; set; }
@@ -177,7 +178,7 @@ public class SchemaEventPayload
    public string SenMainstreamPupilPlaceChangeType { get; set; }
 
    [JsonPropertyName("publicSectorEqualityDutyStatement")]
-   public bool? PublicSectorEqualityDutyStatement { get; set; }
+   public string? PublicSectorEqualityDutyStatement { get; set; }
 
    [JsonPropertyName("psedImpactMitigation")]
    public string PsedImpactMitigation { get; set; }
