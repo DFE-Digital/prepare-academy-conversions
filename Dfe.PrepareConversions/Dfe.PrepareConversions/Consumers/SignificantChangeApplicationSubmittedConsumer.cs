@@ -168,14 +168,15 @@ public class SignificantChangeApplicationSubmittedConsumer(
          throw new InvalidOperationException("Schema event payload tier is invalid.");
 
 
-      // Hardcode the type for now
       return new PayloadValues(
          ApplicationId: payload.ApplicationId,
          ApplicationReference: payload.ApplicationReference,
          Urn: urn,
          TrustUkprn: payload.TrustUkprn,
          Tier: payload.Tier.Value,
-         TypeOfSignificantChange: "Hardcoded temporary value");
+         TypeOfSignificantChange: string.IsNullOrWhiteSpace(payload.TypeOfSignificantChange)
+            ? "Hardcoded temporary value"
+            : payload.TypeOfSignificantChange);
    }
 
    private static bool ShouldProcess(SchemaEventEnvelope message)

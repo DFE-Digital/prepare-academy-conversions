@@ -283,7 +283,7 @@ public class SignificantChangeApplicationSubmittedConsumerTests
             command.Urn == 654321 &&
             command.TrustUkprn == "10009999" &&
             command.Tier == 1 &&
-            command.Route == "Hardcoded temporary value" &&
+            command.Route == "TypeOfSignificantChange A" &&
             command.ApplicationId == "ID_APP_124" &&
             command.ApplicationReference == "APP_REF_124" &&
             command.SubmittedByUserId == null &&
