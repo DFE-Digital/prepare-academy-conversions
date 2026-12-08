@@ -153,6 +153,12 @@ public static class SignificantChangeTaskListBuilder
                Links.SignificantChange.TrustExperienceAndGovernance,
                project => GetTaskStatus(project.TrustExperienceAndGovernanceStatus)),
             new SignificantChangeTaskDefinition(
+               "specialist-base-considerations",
+               "Specialist base considerations",
+               7,
+               Links.SignificantChange.SpecialistBaseConsiderations,
+               project => GetTaskStatus(project.SpecialistBaseConsiderationsStatus)),
+            new SignificantChangeTaskDefinition(
                "academy-performance-concerns",
                "Academy performance concerns",
                8,

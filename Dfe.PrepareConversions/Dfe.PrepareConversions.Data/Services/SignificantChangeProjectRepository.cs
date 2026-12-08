@@ -481,6 +481,22 @@ public class SignificantChangeProjectRepository(
       }
    }
 
+   public async Task SetSpecialistBaseConsiderations(int id, SetSignificantChangeSpecialistBaseConsiderationsCommand command)
+   {
+      HttpClient httpClient = httpClientFactory.CreateAcademisationClient();
+      string path = string.Format(PathFor.SetSignificantChangeSpecialistBaseConsiderations, id);
+
+      var result = await httpClientService.Put<SetSignificantChangeSpecialistBaseConsiderationsCommand, object>(
+         httpClient,
+         path,
+         command);
+
+      if (!result.Success)
+      {
+         throw new ApiResponseException($"Request to Api failed | StatusCode - {result.StatusCode}");
+      }
+   }
+
    public async Task SetTrustExperienceAndGovernance(int id, SetSignificantChangeTrustExperienceAndGovernanceCommand command)
    {
       HttpClient httpClient = httpClientFactory.CreateAcademisationClient();

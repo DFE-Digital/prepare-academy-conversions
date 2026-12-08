@@ -110,6 +110,10 @@ public class SignificantChangeProjectViewBaseModel
    public YesNoNotApplicableAnswer? MainstreamSchoolSatelliteConsiderationsAnswer { get; set; }
    public string MainstreamSchoolSatelliteConsiderationsAdditionalInformation { get; set; } = string.Empty;
    public string MainstreamSchoolSatelliteConsiderationsSupportingEvidenceLink { get; set; } = string.Empty;
+   public SignificantChangeTaskStatus SpecialistBaseConsiderationsStatus { get; set; } = SignificantChangeTaskStatus.NotStarted;
+   public YesNoNotApplicableAnswer? SpecialistBaseConsiderationsAnswer { get; set; }
+   public string SpecialistBaseConsiderationsAdditionalInformation { get; set; } = string.Empty;
+   public string SpecialistBaseConsiderationsSupportingEvidenceLink { get; set; } = string.Empty;
    public SignificantChangeTaskStatus TrustExperienceAndGovernanceStatus { get; set; } = SignificantChangeTaskStatus.NotStarted;
    public YesNoNotApplicableAnswer? TrustExperienceAndGovernanceAnswer { get; set; }
    public string TrustExperienceAndGovernanceAdditionalInformation { get; set; } = string.Empty;
