@@ -307,6 +307,90 @@ public class SignificantChangeProjectHelperTests
    }
 
    [Fact]
+   public void Build_Maps_specialist_base_considerations_and_defaults_missing_section()
+   {
+      var response = BuildSignificantChangeProjectResponse();
+      response.SpecialistBaseConsiderations = new()
+      {
+         Answer = YesNoNotApplicableAnswer.No,
+         AdditionalInformation = "Requirements gap",
+         SupportingEvidence = "Evidence",
+         Status = SignificantChangeTaskStatus.InProgress
+      };
+
+      var model = SignificantChangeProjectHelper.Build(response);
+
+      Assert.Equal(YesNoNotApplicableAnswer.No, model.SpecialistBaseConsiderationsAnswer);
+      Assert.Equal("Requirements gap", model.SpecialistBaseConsiderationsAdditionalInformation);
+      Assert.Equal("Evidence", model.SpecialistBaseConsiderationsSupportingEvidenceLink);
+      Assert.Equal(SignificantChangeTaskStatus.InProgress, model.SpecialistBaseConsiderationsStatus);
+
+      response.SpecialistBaseConsiderations = null;
+      model = SignificantChangeProjectHelper.Build(response);
+
+      Assert.Null(model.SpecialistBaseConsiderationsAnswer);
+      Assert.Null(model.SpecialistBaseConsiderationsAdditionalInformation);
+      Assert.Equal(string.Empty, model.SpecialistBaseConsiderationsSupportingEvidenceLink);
+      Assert.Equal(SignificantChangeTaskStatus.NotStarted, model.SpecialistBaseConsiderationsStatus);
+   }
+
+   [Fact]
+   public void Build_Maps_trust_experience_and_governance_and_defaults_missing_section()
+   {
+      var response = BuildSignificantChangeProjectResponse();
+      response.TrustExperienceAndGovernance = new()
+      {
+         Answer = YesNoNotApplicableAnswer.No,
+         AdditionalInformation = "Governance gap",
+         SupportingEvidence = "Evidence",
+         Status = SignificantChangeTaskStatus.InProgress
+      };
+
+      var model = SignificantChangeProjectHelper.Build(response);
+
+      Assert.Equal(YesNoNotApplicableAnswer.No, model.TrustExperienceAndGovernanceAnswer);
+      Assert.Equal("Governance gap", model.TrustExperienceAndGovernanceAdditionalInformation);
+      Assert.Equal("Evidence", model.TrustExperienceAndGovernanceSupportingEvidenceLink);
+      Assert.Equal(SignificantChangeTaskStatus.InProgress, model.TrustExperienceAndGovernanceStatus);
+
+      response.TrustExperienceAndGovernance = null;
+      model = SignificantChangeProjectHelper.Build(response);
+
+      Assert.Null(model.TrustExperienceAndGovernanceAnswer);
+      Assert.Null(model.TrustExperienceAndGovernanceAdditionalInformation);
+      Assert.Equal(string.Empty, model.TrustExperienceAndGovernanceSupportingEvidenceLink);
+      Assert.Equal(SignificantChangeTaskStatus.NotStarted, model.TrustExperienceAndGovernanceStatus);
+   }
+
+   [Fact]
+   public void Build_Maps_impact_on_sen_provision_and_defaults_missing_section()
+   {
+      var response = BuildSignificantChangeProjectResponse();
+      response.ImpactOnSenProvision = new()
+      {
+         Answer = YesNoNotApplicableAnswer.No,
+         AdditionalInformation = "Provision reduced",
+         SupportingEvidence = "Evidence",
+         Status = SignificantChangeTaskStatus.InProgress
+      };
+
+      var model = SignificantChangeProjectHelper.Build(response);
+
+      Assert.Equal(YesNoNotApplicableAnswer.No, model.ImpactOnSenProvisionAnswer);
+      Assert.Equal("Provision reduced", model.ImpactOnSenProvisionAdditionalInformation);
+      Assert.Equal("Evidence", model.ImpactOnSenProvisionSupportingEvidenceLink);
+      Assert.Equal(SignificantChangeTaskStatus.InProgress, model.ImpactOnSenProvisionStatus);
+
+      response.ImpactOnSenProvision = null;
+      model = SignificantChangeProjectHelper.Build(response);
+
+      Assert.Null(model.ImpactOnSenProvisionAnswer);
+      Assert.Null(model.ImpactOnSenProvisionAdditionalInformation);
+      Assert.Equal(string.Empty, model.ImpactOnSenProvisionSupportingEvidenceLink);
+      Assert.Equal(SignificantChangeTaskStatus.NotStarted, model.ImpactOnSenProvisionStatus);
+   }
+
+   [Fact]
    public void Build_Maps_local_sen_plans_and_defaults_missing_section()
    {
       var response = BuildSignificantChangeProjectResponse();

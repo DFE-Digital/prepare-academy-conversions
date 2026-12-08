@@ -110,6 +110,18 @@ public class SignificantChangeProjectViewBaseModel
    public YesNoNotApplicableAnswer? MainstreamSchoolSatelliteConsiderationsAnswer { get; set; }
    public string MainstreamSchoolSatelliteConsiderationsAdditionalInformation { get; set; } = string.Empty;
    public string MainstreamSchoolSatelliteConsiderationsSupportingEvidenceLink { get; set; } = string.Empty;
+   public SignificantChangeTaskStatus SpecialistBaseConsiderationsStatus { get; set; } = SignificantChangeTaskStatus.NotStarted;
+   public YesNoNotApplicableAnswer? SpecialistBaseConsiderationsAnswer { get; set; }
+   public string SpecialistBaseConsiderationsAdditionalInformation { get; set; } = string.Empty;
+   public string SpecialistBaseConsiderationsSupportingEvidenceLink { get; set; } = string.Empty;
+   public SignificantChangeTaskStatus TrustExperienceAndGovernanceStatus { get; set; } = SignificantChangeTaskStatus.NotStarted;
+   public YesNoNotApplicableAnswer? TrustExperienceAndGovernanceAnswer { get; set; }
+   public string TrustExperienceAndGovernanceAdditionalInformation { get; set; } = string.Empty;
+   public string TrustExperienceAndGovernanceSupportingEvidenceLink { get; set; } = string.Empty;
+   public SignificantChangeTaskStatus ImpactOnSenProvisionStatus { get; set; } = SignificantChangeTaskStatus.NotStarted;
+   public YesNoNotApplicableAnswer? ImpactOnSenProvisionAnswer { get; set; }
+   public string ImpactOnSenProvisionAdditionalInformation { get; set; } = string.Empty;
+   public string ImpactOnSenProvisionSupportingEvidenceLink { get; set; } = string.Empty;
    public SignificantChangeTaskStatus LocalSenPlansStatus { get; set; } = SignificantChangeTaskStatus.NotStarted;
    public YesNoNotApplicableAnswer? LocalSenPlansAnswer { get; set; }
    public string LocalSenPlansAdditionalInformation { get; set; } = string.Empty;

@@ -112,10 +112,22 @@ public static class SignificantChangeProjectHelper
          MainstreamSchoolSatelliteConsiderationsAnswer = significantChangeProject.MainstreamSchoolSatelliteConsiderations?.Answer,
          MainstreamSchoolSatelliteConsiderationsAdditionalInformation = significantChangeProject.MainstreamSchoolSatelliteConsiderations?.AdditionalInformation,
          MainstreamSchoolSatelliteConsiderationsSupportingEvidenceLink = significantChangeProject.MainstreamSchoolSatelliteConsiderations?.SupportingEvidence ?? string.Empty,
+         SpecialistBaseConsiderationsStatus = significantChangeProject.SpecialistBaseConsiderations?.Status ?? SignificantChangeTaskStatus.NotStarted,
+         SpecialistBaseConsiderationsAnswer = significantChangeProject.SpecialistBaseConsiderations?.Answer,
+         SpecialistBaseConsiderationsAdditionalInformation = significantChangeProject.SpecialistBaseConsiderations?.AdditionalInformation,
+         SpecialistBaseConsiderationsSupportingEvidenceLink = significantChangeProject.SpecialistBaseConsiderations?.SupportingEvidence ?? string.Empty,
+         TrustExperienceAndGovernanceStatus = significantChangeProject.TrustExperienceAndGovernance?.Status ?? SignificantChangeTaskStatus.NotStarted,
+         TrustExperienceAndGovernanceAnswer = significantChangeProject.TrustExperienceAndGovernance?.Answer,
+         TrustExperienceAndGovernanceAdditionalInformation = significantChangeProject.TrustExperienceAndGovernance?.AdditionalInformation,
+         TrustExperienceAndGovernanceSupportingEvidenceLink = significantChangeProject.TrustExperienceAndGovernance?.SupportingEvidence ?? string.Empty,
          LocalSenPlansStatus = significantChangeProject.LocalSenPlans?.Status ?? SignificantChangeTaskStatus.NotStarted,
          LocalSenPlansAnswer = significantChangeProject.LocalSenPlans?.Answer,
          LocalSenPlansAdditionalInformation = significantChangeProject.LocalSenPlans?.AdditionalInformation,
-         LocalSenPlansSupportingEvidenceLink = significantChangeProject.LocalSenPlans?.SupportingEvidence ?? string.Empty
+         LocalSenPlansSupportingEvidenceLink = significantChangeProject.LocalSenPlans?.SupportingEvidence ?? string.Empty,
+         ImpactOnSenProvisionStatus = significantChangeProject.ImpactOnSenProvision?.Status ?? SignificantChangeTaskStatus.NotStarted,
+         ImpactOnSenProvisionAnswer = significantChangeProject.ImpactOnSenProvision?.Answer,
+         ImpactOnSenProvisionAdditionalInformation = significantChangeProject.ImpactOnSenProvision?.AdditionalInformation,
+         ImpactOnSenProvisionSupportingEvidenceLink = significantChangeProject.ImpactOnSenProvision?.SupportingEvidence ?? string.Empty
 
       };
    }

@@ -117,6 +117,12 @@ public static class SignificantChangeTaskListBuilder
          displayOrder,
          [
             new SignificantChangeTaskDefinition(
+               "impact-on-sen-provision",
+               "Impact on SEN provision",
+               1,
+               Links.SignificantChange.ImpactOnSenProvision,
+               project => GetTaskStatus(project.ImpactOnSenProvisionStatus)),
+            new SignificantChangeTaskDefinition(
                "local-sen-plans",
                "Local SEN plans",
                2,
@@ -139,7 +145,19 @@ public static class SignificantChangeTaskListBuilder
                "Mainstream school satellite considerations",
                5,
                Links.SignificantChange.MainstreamSchoolSatelliteConsiderations,
-               project => GetTaskStatus(project.MainstreamSchoolSatelliteConsiderationsStatus))
+               project => GetTaskStatus(project.MainstreamSchoolSatelliteConsiderationsStatus)),
+            new SignificantChangeTaskDefinition(
+               "trust-experience-and-governance",
+               "Trust experience and governance",
+               6,
+               Links.SignificantChange.TrustExperienceAndGovernance,
+               project => GetTaskStatus(project.TrustExperienceAndGovernanceStatus)),
+            new SignificantChangeTaskDefinition(
+               "specialist-base-considerations",
+               "Specialist base considerations",
+               7,
+               Links.SignificantChange.SpecialistBaseConsiderations,
+               project => GetTaskStatus(project.SpecialistBaseConsiderationsStatus))
          ]
       );
    }
