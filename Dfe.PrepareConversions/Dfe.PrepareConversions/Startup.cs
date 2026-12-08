@@ -238,6 +238,12 @@ public class Startup
 
       services.AddExternalApplicationsApiClient<IApplicationsClient, ApplicationsClient>(Configuration);
 
+      string significantChangeSubscriptionName = Configuration["ServiceBusSubscription:SignificantChangeApplicationSubmitted"];
+      if (string.IsNullOrWhiteSpace(significantChangeSubscriptionName))
+      {
+         significantChangeSubscriptionName = "prepare-significant-change-application-submitted";
+      }
+
       // Add MassTransit / Subscribe to Transfer-Application-Submitted 
       services.AddDfEMassTransit(
          Configuration,
@@ -273,7 +279,7 @@ public class Startup
                e.ConfigureConsumer<TransferApplicationSubmittedConsumer>(context);
             });
 
-            cfg.SubscriptionEndpoint<SchemaEventEnvelope>("prepare-significant-change-application-submitted", e =>
+            cfg.SubscriptionEndpoint<SchemaEventEnvelope>(significantChangeSubscriptionName, e =>
             {
                e.ConfigureConsumeTopology = false;
                e.ConfigureConsumer<SignificantChangeApplicationSubmittedConsumer>(context);
