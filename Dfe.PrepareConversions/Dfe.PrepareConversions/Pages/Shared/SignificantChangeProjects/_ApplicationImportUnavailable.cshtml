@@ -1,0 +1,11 @@
+@model Dfe.PrepareConversions.ViewModels.SignificantChangeProjectViewBaseModel
+
+@if (Model is not null && Model.ApplicationImportStatus != Dfe.PrepareConversions.Data.Models.SignificantChange.SignificantChangeApplicationImportStatus.Succeeded)
+{
+    <div class="govuk-inset-text">
+        <h3 class="govuk-heading-s">Application details unavailable</h3>
+        <p class="govuk-body">We could not import the application details into this task.</p>
+        <p class="govuk-body">You can still view the full application in the <a class="govuk-link" asp-page="@Links.SignificantChangeApplication.Index.Page" asp-route-id="@ViewContext.RouteData.Values["id"]" target="significantChangeApplication">Application Overview</a>.</p>
+        <p class="govuk-body">Report this issue to service support, quoting the application reference.</p>
+    </div>
+}

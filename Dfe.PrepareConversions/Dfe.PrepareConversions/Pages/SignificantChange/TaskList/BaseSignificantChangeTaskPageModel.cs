@@ -37,6 +37,7 @@ public abstract class BaseSignificantChangeTaskPageModel(ISignificantChangeProje
       ViewData["SchoolName"] = Project.SchoolName;
       ViewData["TaskTitle"] = TaskTitle;
       ViewData["Title"] = (ViewData.ModelState.IsValid ? string.Empty : "Error: ") + TaskTitle;
+      ViewData["SignificantChangeProject"] = Project;
 
       return Page();
    }

@@ -18,4 +18,7 @@ public class SignificantChangeProjectSearchResponse
    public required string LocalAuthorityName { get; set; }
    public string RegionName { get; set; } = string.Empty;
    public DateTime? ProposedDecisionDate { get; set; }
+   public SignificantChangeApplicationImportStatus ApplicationImportStatus { get; set; } = SignificantChangeApplicationImportStatus.NotAttempted;
+   public int? SignificantChangeApplicationTransmissionLogId { get; set; }
+   public int? ValidationErrorCount { get; set; }
 }
