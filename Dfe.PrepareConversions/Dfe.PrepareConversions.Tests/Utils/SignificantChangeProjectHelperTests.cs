@@ -307,6 +307,34 @@ public class SignificantChangeProjectHelperTests
    }
 
    [Fact]
+   public void Build_Maps_specialist_base_considerations_and_defaults_missing_section()
+   {
+      var response = BuildSignificantChangeProjectResponse();
+      response.SpecialistBaseConsiderations = new()
+      {
+         Answer = YesNoNotApplicableAnswer.No,
+         AdditionalInformation = "Requirements gap",
+         SupportingEvidence = "Evidence",
+         Status = SignificantChangeTaskStatus.InProgress
+      };
+
+      var model = SignificantChangeProjectHelper.Build(response);
+
+      Assert.Equal(YesNoNotApplicableAnswer.No, model.SpecialistBaseConsiderationsAnswer);
+      Assert.Equal("Requirements gap", model.SpecialistBaseConsiderationsAdditionalInformation);
+      Assert.Equal("Evidence", model.SpecialistBaseConsiderationsSupportingEvidenceLink);
+      Assert.Equal(SignificantChangeTaskStatus.InProgress, model.SpecialistBaseConsiderationsStatus);
+
+      response.SpecialistBaseConsiderations = null;
+      model = SignificantChangeProjectHelper.Build(response);
+
+      Assert.Null(model.SpecialistBaseConsiderationsAnswer);
+      Assert.Null(model.SpecialistBaseConsiderationsAdditionalInformation);
+      Assert.Equal(string.Empty, model.SpecialistBaseConsiderationsSupportingEvidenceLink);
+      Assert.Equal(SignificantChangeTaskStatus.NotStarted, model.SpecialistBaseConsiderationsStatus);
+   }
+
+   [Fact]
    public void Build_Maps_trust_experience_and_governance_and_defaults_missing_section()
    {
       var response = BuildSignificantChangeProjectResponse();
