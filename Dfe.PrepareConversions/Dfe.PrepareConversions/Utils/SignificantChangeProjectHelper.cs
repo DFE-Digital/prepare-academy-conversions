@@ -130,7 +130,11 @@ public static class SignificantChangeProjectHelper
          ImpactOnSenProvisionStatus = significantChangeProject.ImpactOnSenProvision?.Status ?? SignificantChangeTaskStatus.NotStarted,
          ImpactOnSenProvisionAnswer = significantChangeProject.ImpactOnSenProvision?.Answer,
          ImpactOnSenProvisionAdditionalInformation = significantChangeProject.ImpactOnSenProvision?.AdditionalInformation,
-         ImpactOnSenProvisionSupportingEvidenceLink = significantChangeProject.ImpactOnSenProvision?.SupportingEvidence ?? string.Empty
+         ImpactOnSenProvisionSupportingEvidenceLink = significantChangeProject.ImpactOnSenProvision?.SupportingEvidence ?? string.Empty,
+         AcademyPerformanceConcernsStatus = significantChangeProject.AcademyPerformanceConcerns?.Status ?? SignificantChangeTaskStatus.NotStarted,
+         AcademyPerformanceConcernsAnswer = significantChangeProject.AcademyPerformanceConcerns?.Answer,
+         AcademyPerformanceConcernsAdditionalInformation = significantChangeProject.AcademyPerformanceConcerns?.AdditionalInformation,
+         AcademyPerformanceConcernsSupportingEvidenceLink = significantChangeProject.AcademyPerformanceConcerns?.SupportingEvidence ?? string.Empty
 
       };
    }

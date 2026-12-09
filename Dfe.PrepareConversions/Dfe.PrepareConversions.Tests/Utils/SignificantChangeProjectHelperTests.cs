@@ -419,6 +419,34 @@ public class SignificantChangeProjectHelperTests
    }
 
    [Fact]
+   public void Build_Maps_academy_performance_concerns_and_defaults_missing_section()
+   {
+      var response = BuildSignificantChangeProjectResponse();
+      response.AcademyPerformanceConcerns = new()
+      {
+         Answer = YesNoNotApplicableAnswer.Yes,
+         AdditionalInformation = "Performance concerns",
+         SupportingEvidence = "Evidence",
+         Status = SignificantChangeTaskStatus.Completed
+      };
+
+      var model = SignificantChangeProjectHelper.Build(response);
+
+      Assert.Equal(YesNoNotApplicableAnswer.Yes, model.AcademyPerformanceConcernsAnswer);
+      Assert.Equal("Performance concerns", model.AcademyPerformanceConcernsAdditionalInformation);
+      Assert.Equal("Evidence", model.AcademyPerformanceConcernsSupportingEvidenceLink);
+      Assert.Equal(SignificantChangeTaskStatus.Completed, model.AcademyPerformanceConcernsStatus);
+
+      response.AcademyPerformanceConcerns = null;
+      model = SignificantChangeProjectHelper.Build(response);
+
+      Assert.Null(model.AcademyPerformanceConcernsAnswer);
+      Assert.Null(model.AcademyPerformanceConcernsAdditionalInformation);
+      Assert.Equal(string.Empty, model.AcademyPerformanceConcernsSupportingEvidenceLink);
+      Assert.Equal(SignificantChangeTaskStatus.NotStarted, model.AcademyPerformanceConcernsStatus);
+   }
+
+   [Fact]
    public void Build_Maps_nested_recommendation_values()
    {
       SignificantChangeProjectResponse response = BuildSignificantChangeProjectResponse();

@@ -129,4 +129,8 @@ public class SignificantChangeProjectViewBaseModel
    public YesNoNotApplicableAnswer? LocalSenPlansAnswer { get; set; }
    public string LocalSenPlansAdditionalInformation { get; set; } = string.Empty;
    public string LocalSenPlansSupportingEvidenceLink { get; set; } = string.Empty;
+   public SignificantChangeTaskStatus AcademyPerformanceConcernsStatus { get; set; } = SignificantChangeTaskStatus.NotStarted;
+   public YesNoNotApplicableAnswer? AcademyPerformanceConcernsAnswer { get; set; }
+   public string AcademyPerformanceConcernsAdditionalInformation { get; set; } = string.Empty;
+   public string AcademyPerformanceConcernsSupportingEvidenceLink { get; set; } = string.Empty;
 }
