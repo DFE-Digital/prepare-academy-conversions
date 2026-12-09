@@ -55,5 +55,6 @@ public interface ISignificantChangeProjectRepository
    Task SetMainstreamSchoolSatelliteConsiderations(int id, SetSignificantChangeMainstreamSchoolSatelliteConsiderationsCommand command);
    Task SetTrustExperienceAndGovernance(int id, SetSignificantChangeTrustExperienceAndGovernanceCommand command);
    Task SetImpactOnSenProvision(int id, SetSignificantChangeImpactOnSenProvisionCommand command);
+   Task SetSubtype(int id, SetSignificantChangeSubtypeCommand command);
    Task SetLocalSenPlans(int id, SetSignificantChangeLocalSenPlansCommand command);
 }

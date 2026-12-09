@@ -363,6 +363,28 @@ public class SignificantChangeProjectHelperTests
    }
 
    [Fact]
+   public void Build_Maps_subtype_and_defaults_missing_section()
+   {
+      var response = BuildSignificantChangeProjectResponse();
+      response.Subtype = new()
+      {
+         Subtype = SignificantChangeSubtype.AddBoardingProvision,
+         Status = SignificantChangeTaskStatus.Completed
+      };
+
+      var model = SignificantChangeProjectHelper.Build(response);
+
+      Assert.Equal(SignificantChangeSubtype.AddBoardingProvision, model.Subtype);
+      Assert.Equal(SignificantChangeTaskStatus.Completed, model.SubtypeStatus);
+
+      response.Subtype = null;
+      model = SignificantChangeProjectHelper.Build(response);
+
+      Assert.Null(model.Subtype);
+      Assert.Equal(SignificantChangeTaskStatus.NotStarted, model.SubtypeStatus);
+   }
+
+   [Fact]
    public void Build_Maps_local_sen_plans_and_defaults_missing_section()
    {
       var response = BuildSignificantChangeProjectResponse();

@@ -44,14 +44,31 @@ public class RecordDecisionModelTests
       Mock<ISignificantChangeProjectRepository> repository = new();
       Mock<ISession> session = CreateSessionWithDecision();
       ErrorService errorService = new();
-      RecordDecisionModel model = CreateModel(repository, session, errorService, assigned: true, tasksComplete: false);
+      RecordDecisionModel model = CreateModel(repository, session, errorService, assigned: true, tasksComplete: false, subtypeComplete: false);
 
       IActionResult result = await model.OnPost(ProjectId);
 
       Assert.IsType<PageResult>(result);
       Assert.Collection(errorService.GetErrors(),
+         error => Assert.Contains("Select subtype", error.Message),
          error => Assert.Contains("Project dates", error.Message),
          error => Assert.Contains("Recommendation", error.Message));
+      session.Verify(s => s.Set(It.IsAny<string>(), It.IsAny<byte[]>()), Times.Never);
+   }
+
+   [Fact]
+   public async Task OnPost_WhenOnlySubtypeIsIncomplete_AddsASubtypeErrorAndDoesNotSaveTheDecision()
+   {
+      Mock<ISignificantChangeProjectRepository> repository = new();
+      Mock<ISession> session = CreateSessionWithDecision();
+      ErrorService errorService = new();
+      RecordDecisionModel model = CreateModel(repository, session, errorService, assigned: true, subtypeComplete: false);
+
+      IActionResult result = await model.OnPost(ProjectId);
+
+      Assert.IsType<PageResult>(result);
+      Assert.Collection(errorService.GetErrors(),
+         error => Assert.Equal("The task 'Select subtype' must be completed before a decision can be recorded.", error.Message));
       session.Verify(s => s.Set(It.IsAny<string>(), It.IsAny<byte[]>()), Times.Never);
    }
 
@@ -60,7 +77,8 @@ public class RecordDecisionModelTests
       Mock<ISession> session,
       ErrorService errorService,
       bool assigned,
-      bool tasksComplete = true)
+      bool tasksComplete = true,
+      bool subtypeComplete = true)
    {
       Mock<IUrlHelper> url = new();
       url.SetupGet(helper => helper.ActionContext)
@@ -84,6 +102,7 @@ public class RecordDecisionModelTests
             TypeOfSignificantChange = "Route A",
             Status = "pre decision",
             StatusColour = "blue",
+            SubtypeStatus = subtypeComplete ? SignificantChangeTaskStatus.Completed : SignificantChangeTaskStatus.NotStarted,
             AssignedUser = assigned ? new User("user-id", "assigned.user@test.local", "Assigned User") : null
          },
          TaskList = new()

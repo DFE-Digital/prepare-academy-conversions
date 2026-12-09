@@ -1,4 +1,5 @@
 ﻿@using Dfe.Academisation.ExtensionMethods
+@using Dfe.PrepareConversions.Data.Models.SignificantChange
 @model List<SignificantChangeProjectViewBaseModel>
 
 @{
@@ -39,9 +40,14 @@
                     <span>@project.Tier</span>
                 </div>
                 <div id="@("type-and-route-" + index)" class="govuk-!-margin-top-1">
-                    <strong>Type:</strong>
-                    <span if="project.TypeOfSignificantChange.IsEmpty()" class="empty">Unconfirmed</span>
-                    <span if="project.TypeOfSignificantChange.IsPresent()">@project.TypeOfSignificantChange</span>
+                   <strong>Type:</strong>
+                   <span if="project.TypeOfSignificantChange.IsEmpty()" class="empty">Unconfirmed</span>
+                   <span if="project.TypeOfSignificantChange.IsPresent()">@project.TypeOfSignificantChange</span>
+                </div>
+                <div id="@("subtype-" + index)" class="govuk-!-margin-top-1">
+                   <strong>Subtype:</strong>
+                   <span if="!project.Subtype.HasValue" class="empty">Unconfirmed</span>
+                    <span if="project.Subtype.HasValue">@project.Subtype!.Value.ToDisplayText()</span>
                 </div>
                 <div id="@("proposed-decision-date-" + index)" class="govuk-!-margin-top-1">
                     <strong>Proposed decision date:</strong>

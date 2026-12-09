@@ -115,6 +115,8 @@ public class SignificantChangeProjectViewBaseModel
    public string TrustExperienceAndGovernanceAdditionalInformation { get; set; } = string.Empty;
    public string TrustExperienceAndGovernanceSupportingEvidenceLink { get; set; } = string.Empty;
    public SignificantChangeTaskStatus ImpactOnSenProvisionStatus { get; set; } = SignificantChangeTaskStatus.NotStarted;
+   public SignificantChangeSubtype? Subtype { get; set; }
+   public SignificantChangeTaskStatus SubtypeStatus { get; set; } = SignificantChangeTaskStatus.NotStarted;
    public YesNoNotApplicableAnswer? ImpactOnSenProvisionAnswer { get; set; }
    public string ImpactOnSenProvisionAdditionalInformation { get; set; } = string.Empty;
    public string ImpactOnSenProvisionSupportingEvidenceLink { get; set; } = string.Empty;

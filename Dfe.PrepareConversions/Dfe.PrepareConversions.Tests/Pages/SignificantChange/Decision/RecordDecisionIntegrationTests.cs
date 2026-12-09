@@ -80,7 +80,9 @@ public class RecordDecisionIntegrationTests(IntegrationTestingWebApplicationFact
 
       Document.Url.Should().Be(BuildRequestAddress(PathTo("record-decision"))); 
       var errors = Document.QuerySelectorAll("[data-cy='error-summary'] a");
-      errors.Should().HaveCount(taskLinks.Count);
+      errors.Should().HaveCount(taskLinks.Count + 1);
+      errors.Single(error => error.TextContent.Contains("'Select subtype'"))
+         .GetAttribute("href").Should().Be($"/significant-change/task-list/{ProjectId}/subtype?return=%2FSignificantChange%2FDecision%2FRecordDecision");
       foreach (var task in taskLinks)
       {
          errors.Single(error => error.TextContent.Contains($"'{task.Title}'"))

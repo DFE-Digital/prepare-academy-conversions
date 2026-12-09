@@ -1,3 +1,4 @@
+@using Dfe.PrepareConversions.Data.Models.SignificantChange
 @model SignificantChangeProjectViewBaseModel
 
 <div class="govuk-grid-row" data-test="significant-change-project-header">
@@ -14,6 +15,10 @@
    </p>
    <p class="govuk-body govuk-!-margin-bottom-1">
       Tier: @Model.Tier
+   </p>
+   <p class="govuk-body govuk-!-margin-bottom-1" data-test="subtype-summary">
+      Subtype: <stringsummary value="@(Model.Subtype?.ToDisplayText())"></stringsummary>
+      <a class="govuk-link govuk-!-padding-left-50" asp-page="@Links.SignificantChange.Subtype.Page" asp-route-id="@Model.Id" data-test="subtype-link">Change<span class="govuk-visually-hidden"> Subtype</span></a>
    </p>
    <p class="govuk-body govuk-!-margin-bottom-1">
       Project owner: <stringsummary value="@Model.AssignedUser?.FullName"></stringsummary>

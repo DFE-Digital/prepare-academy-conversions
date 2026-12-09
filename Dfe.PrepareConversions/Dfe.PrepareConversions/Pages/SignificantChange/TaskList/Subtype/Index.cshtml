@@ -1,0 +1,39 @@
+@page "/significant-change/task-list/{id:int}/subtype"
+@using Dfe.PrepareConversions.Data.Models.SignificantChange
+@model Dfe.PrepareConversions.Pages.SignificantChange.TaskList.Subtype.IndexModel
+@{
+    Layout = "_SignificantChangeTaskLayout";
+}
+
+@section BeforeMain
+{
+    <a asp-page="@Links.SignificantChange.SignificantChangeTaskList.Page" asp-route-id="@Model.Project.Id"
+       class="govuk-back-link">Back</a>
+}
+
+<div class="govuk-form-group @ModelState.GetErrorStyleClass()">
+    <fieldset class="govuk-fieldset" id="Subtype" aria-describedby="subtype-hint">
+        <legend class="govuk-fieldset__legend govuk-visually-hidden">Select subtype</legend>
+
+        <div id="subtype-hint" class="govuk-hint">
+            Select a subtype that best describes the significant change
+        </div>
+
+        <inline-error for="@nameof(Model.Subtype)" />
+
+        <div class="govuk-radios govuk-radios--small" data-module="govuk-radios">
+            @foreach (SignificantChangeSubtype subtype in System.Enum.GetValues<SignificantChangeSubtype>())
+            {
+                string inputId = $"subtype-{(int)subtype}";
+                <div class="govuk-radios__item">
+                    <input asp-for="@Model.Subtype" class="govuk-radios__input"
+                           id="@inputId" type="radio"
+                           value="@subtype"
+                           checked="@(Model.Subtype == subtype)"
+                           data-test="@inputId" />
+                    <label class="govuk-label govuk-radios__label" for="@inputId">@subtype.ToDisplayText()</label>
+                </div>
+            }
+        </div>
+    </fieldset>
+</div>
