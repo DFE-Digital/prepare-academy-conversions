@@ -57,4 +57,5 @@ public interface ISignificantChangeProjectRepository
    Task SetTrustExperienceAndGovernance(int id, SetSignificantChangeTrustExperienceAndGovernanceCommand command);
    Task SetImpactOnSenProvision(int id, SetSignificantChangeImpactOnSenProvisionCommand command);
    Task SetLocalSenPlans(int id, SetSignificantChangeLocalSenPlansCommand command);
+   Task SetAcademyPerformanceConcerns(int id, SetSignificantChangeAcademyPerformanceConcernsCommand command);
 }
