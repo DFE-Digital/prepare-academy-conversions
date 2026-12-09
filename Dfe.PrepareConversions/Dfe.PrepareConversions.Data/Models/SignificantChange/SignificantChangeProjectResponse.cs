@@ -26,7 +26,6 @@ public class SignificantChangeProjectResponse : SignificantChangeProjectSearchRe
    public SignificantChangeSpecialistBaseConsiderationsResponse SpecialistBaseConsiderations { get; set; } = new();
    public SignificantChangeTrustExperienceAndGovernanceResponse TrustExperienceAndGovernance { get; set; } = new();
    public SignificantChangeImpactOnSenProvisionResponse ImpactOnSenProvision { get; set; } = new();
-   public SignificantChangeSubtypeResponse Subtype { get; set; } = new();
    public SignificantChangeLocalSenPlansResponse LocalSenPlans { get; set; } = new();
    public SignificantChangeDecisions? Decision { get; set; }
    public DateTime? DecisionDate { get; set; }

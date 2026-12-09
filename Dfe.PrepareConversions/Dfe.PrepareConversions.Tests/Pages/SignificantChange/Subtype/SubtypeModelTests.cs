@@ -2,7 +2,7 @@ using Dfe.PrepareConversions.Data;
 using Dfe.PrepareConversions.Data.Models.SignificantChange;
 using Dfe.PrepareConversions.Data.Services.Interfaces;
 using Dfe.PrepareConversions.Models;
-using Dfe.PrepareConversions.Pages.SignificantChange.TaskList.Subtype;
+using Dfe.PrepareConversions.Pages.SignificantChange.Subtype;
 using Dfe.PrepareConversions.Services;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -18,7 +18,7 @@ using System.Net;
 using System.Threading.Tasks;
 using Xunit;
 
-namespace Dfe.PrepareConversions.Tests.Pages.SignificantChange.TaskList.Subtype;
+namespace Dfe.PrepareConversions.Tests.Pages.SignificantChange.Subtype;
 
 public class SubtypeModelTests
 {
@@ -28,7 +28,7 @@ public class SubtypeModelTests
    [Fact]
    public async Task OnGet_PopulatesSavedValue()
    {
-      var model = BuildModel(new() { Subtype = SignificantChangeSubtype.RemoveSatelliteSite });
+      var model = BuildModel(SignificantChangeSubtype.RemoveSatelliteSite);
 
       Assert.IsType<PageResult>(await model.OnGetAsync(ProjectId));
 
@@ -87,7 +87,7 @@ public class SubtypeModelTests
       Assert.DoesNotContain(texts, t => Enum.GetNames<SignificantChangeSubtype>().Contains(t));
    }
 
-   private IndexModel BuildModel(SignificantChangeSubtypeResponse task = null)
+   private IndexModel BuildModel(SignificantChangeSubtype? subtype = null)
    {
       SignificantChangeProjectResponse project = new()
       {
@@ -102,7 +102,7 @@ public class SubtypeModelTests
          ApplicationReference = "APP_REF_123",
          Status = "pre decision",
          LocalAuthorityName = "Test local authority",
-         Subtype = task ?? new()
+         SignificantChangeSubtype = subtype
       };
       _repository.Setup(x => x.GetProjectById(ProjectId))
          .ReturnsAsync(new ApiResponse<SignificantChangeProjectResponse>(HttpStatusCode.OK, project));

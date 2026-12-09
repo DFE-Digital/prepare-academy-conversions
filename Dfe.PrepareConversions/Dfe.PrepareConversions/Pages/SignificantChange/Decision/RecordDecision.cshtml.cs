@@ -96,10 +96,10 @@ public class RecordDecisionModel : SignificantChangeDecisionBaseModel
 
         var incompleteTasks = TaskList.Sections.SelectMany(s => s.Tasks).Where(t => t.Status.Status != TaskListItemViewModel.CompletedText).ToList();
 
-        if (Project.SubtypeStatus != SignificantChangeTaskStatus.Completed)
+        if (!Project.Subtype.HasValue)
         {
             ModelState.AddModelError(Url.Page(Links.SignificantChange.Subtype.Page, new { id = Id, @return = Links.SignificantChangeDecision.RecordDecision.Page }) ?? string.Empty,
-               "The task 'Select subtype' must be completed before a decision can be recorded.");
+               "The subtype must be selected before a decision can be recorded.");
         }
 
         foreach (var significantChangeTaskItemViewModel in incompleteTasks)

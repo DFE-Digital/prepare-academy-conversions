@@ -6,13 +6,13 @@ using FluentAssertions;
 using System.Threading.Tasks;
 using Xunit;
 
-namespace Dfe.PrepareConversions.Tests.Pages.SignificantChange.TaskList.Subtype;
+namespace Dfe.PrepareConversions.Tests.Pages.SignificantChange.Subtype;
 
 public class SubtypeIntegrationTests(IntegrationTestingWebApplicationFactory factory)
    : BaseIntegrationTests(factory)
 {
    private const int ProjectId = 718;
-   private const string PagePath = "/significant-change/task-list/718/subtype";
+   private const string PagePath = "/significant-change/subtype/718";
    private const string ApiPath = "/significant-change/718/Subtype";
 
    [Fact]
@@ -34,7 +34,7 @@ public class SubtypeIntegrationTests(IntegrationTestingWebApplicationFactory fac
    [Fact]
    public async Task Should_preselect_the_saved_subtype()
    {
-      StubProject(new() { Subtype = SignificantChangeSubtype.ThreeTierToTwoTier });
+      StubProject(SignificantChangeSubtype.ThreeTierToTwoTier);
 
       await OpenAndConfirmPathAsync(PagePath);
 
@@ -72,7 +72,7 @@ public class SubtypeIntegrationTests(IntegrationTestingWebApplicationFactory fac
       _factory.GetMockServerLogs(ApiPath).Should().ContainSingle();
    }
 
-   private void StubProject(SignificantChangeSubtypeResponse task = null)
+   private void StubProject(SignificantChangeSubtype? subtype = null)
    {
       SignificantChangeProjectResponse project = new()
       {
@@ -87,7 +87,7 @@ public class SubtypeIntegrationTests(IntegrationTestingWebApplicationFactory fac
          ApplicationReference = "APP_REF_123",
          Status = "pre decision",
          LocalAuthorityName = "Test local authority",
-         Subtype = task ?? new()
+         SignificantChangeSubtype = subtype
       };
       _factory.AddGetWithJsonResponse(string.Format(PathFor.GetSignificantChangeProjectById, ProjectId), project);
    }

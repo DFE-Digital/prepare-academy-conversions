@@ -61,7 +61,7 @@ describe('Significant change - select subtype', () => {
                 significantChangeSubtype
                     .verifyErrorSummaryContains('Select a subtype')
                     .verifyInlineError('Select a subtype');
-                cy.url().should('match', /\/significant-change\/task-list\/\d+\/subtype$/);
+                cy.url().should('match', /\/significant-change\/subtype\/\d+$/);
             });
         });
     });

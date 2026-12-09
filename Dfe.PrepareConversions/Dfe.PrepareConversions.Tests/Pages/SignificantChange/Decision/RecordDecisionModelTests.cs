@@ -50,7 +50,7 @@ public class RecordDecisionModelTests
 
       Assert.IsType<PageResult>(result);
       Assert.Collection(errorService.GetErrors(),
-         error => Assert.Contains("Select subtype", error.Message),
+         error => Assert.Contains("subtype must be selected", error.Message),
          error => Assert.Contains("Project dates", error.Message),
          error => Assert.Contains("Recommendation", error.Message));
       session.Verify(s => s.Set(It.IsAny<string>(), It.IsAny<byte[]>()), Times.Never);
@@ -68,7 +68,7 @@ public class RecordDecisionModelTests
 
       Assert.IsType<PageResult>(result);
       Assert.Collection(errorService.GetErrors(),
-         error => Assert.Equal("The task 'Select subtype' must be completed before a decision can be recorded.", error.Message));
+         error => Assert.Equal("The subtype must be selected before a decision can be recorded.", error.Message));
       session.Verify(s => s.Set(It.IsAny<string>(), It.IsAny<byte[]>()), Times.Never);
    }
 
@@ -102,7 +102,7 @@ public class RecordDecisionModelTests
             TypeOfSignificantChange = "Route A",
             Status = "pre decision",
             StatusColour = "blue",
-            SubtypeStatus = subtypeComplete ? SignificantChangeTaskStatus.Completed : SignificantChangeTaskStatus.NotStarted,
+            Subtype = subtypeComplete ? SignificantChangeSubtype.AddSatelliteSite : null,
             AssignedUser = assigned ? new User("user-id", "assigned.user@test.local", "Assigned User") : null
          },
          TaskList = new()

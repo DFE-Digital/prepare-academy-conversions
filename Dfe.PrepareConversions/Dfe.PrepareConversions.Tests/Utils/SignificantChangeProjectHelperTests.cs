@@ -394,22 +394,16 @@ public class SignificantChangeProjectHelperTests
    public void Build_Maps_subtype_and_defaults_missing_section()
    {
       var response = BuildSignificantChangeProjectResponse();
-      response.Subtype = new()
-      {
-         Subtype = SignificantChangeSubtype.AddBoardingProvision,
-         Status = SignificantChangeTaskStatus.Completed
-      };
+      response.SignificantChangeSubtype = SignificantChangeSubtype.AddBoardingProvision;
 
       var model = SignificantChangeProjectHelper.Build(response);
 
       Assert.Equal(SignificantChangeSubtype.AddBoardingProvision, model.Subtype);
-      Assert.Equal(SignificantChangeTaskStatus.Completed, model.SubtypeStatus);
 
-      response.Subtype = null;
+      response.SignificantChangeSubtype = null;
       model = SignificantChangeProjectHelper.Build(response);
 
       Assert.Null(model.Subtype);
-      Assert.Equal(SignificantChangeTaskStatus.NotStarted, model.SubtypeStatus);
    }
 
    [Fact]

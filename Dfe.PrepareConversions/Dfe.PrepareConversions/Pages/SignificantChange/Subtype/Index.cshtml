@@ -1,0 +1,51 @@
+@page "/significant-change/subtype/{id:int}"
+@using Dfe.PrepareConversions.Data.Models.SignificantChange
+@model Dfe.PrepareConversions.Pages.SignificantChange.Subtype.IndexModel
+
+@section BeforeMain
+{
+    <a asp-page="@Links.SignificantChange.SignificantChangeTaskList.Page" asp-route-id="@Model.Id"
+       class="govuk-back-link">Back</a>
+}
+
+<partial name="_ErrorSummary" />
+
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+        <form method="post" novalidate>
+            <span data-id="school-name" class="govuk-caption-l">@Model.SchoolName</span>
+            <h1 class="govuk-heading-l">Select subtype</h1>
+
+            <div class="govuk-form-group @ModelState.GetErrorStyleClass()">
+                <fieldset class="govuk-fieldset" id="Subtype" aria-describedby="subtype-hint">
+                    <legend class="govuk-fieldset__legend govuk-visually-hidden">Select subtype</legend>
+
+                    <div id="subtype-hint" class="govuk-hint">
+                        Select a subtype that best describes the significant change
+                    </div>
+
+                    <inline-error for="@nameof(Model.Subtype)" />
+
+                    <div class="govuk-radios govuk-radios--small" data-module="govuk-radios">
+                        @foreach (SignificantChangeSubtype subtype in System.Enum.GetValues<SignificantChangeSubtype>())
+                        {
+                            string inputId = $"subtype-{(int)subtype}";
+                            <div class="govuk-radios__item">
+                                <input asp-for="@Model.Subtype" class="govuk-radios__input"
+                                       id="@inputId" type="radio"
+                                       value="@subtype"
+                                       checked="@(Model.Subtype == subtype)"
+                                       data-test="@inputId" />
+                                <label class="govuk-label govuk-radios__label" for="@inputId">@subtype.ToDisplayText()</label>
+                            </div>
+                        }
+                    </div>
+                </fieldset>
+            </div>
+
+            <button class="govuk-button" id="save-and-continue-button" data-module="govuk-button" data-cy="select-common-submitbutton">
+               Save and return
+            </button>
+        </form>
+    </div>
+</div>

@@ -57,7 +57,7 @@ public abstract class SignificantChangeDecisionTestBase : BaseIntegrationTests
          TrustExperienceAndGovernance = new() { Status = taskStatus },
          ImpactOnSenProvision = new() { Status = taskStatus },
          LocalSenPlans = new() { Status = taskStatus },
-         Subtype = new() { Status = taskStatus }
+         SignificantChangeSubtype = SignificantChangeSubtype.AddSatelliteSite
       };
 
       _factory.AddGetWithJsonResponse(string.Format(PathFor.GetSignificantChangeProjectById, id), project);

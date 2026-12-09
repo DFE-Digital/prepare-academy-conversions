@@ -128,9 +128,7 @@ public static class SignificantChangeProjectHelper
          ImpactOnSenProvisionAnswer = significantChangeProject.ImpactOnSenProvision?.Answer,
          ImpactOnSenProvisionAdditionalInformation = significantChangeProject.ImpactOnSenProvision?.AdditionalInformation,
          ImpactOnSenProvisionSupportingEvidenceLink = significantChangeProject.ImpactOnSenProvision?.SupportingEvidence ?? string.Empty,
-         Subtype = significantChangeProject.Subtype?.Subtype,
-         SubtypeStatus = significantChangeProject.Subtype?.Status ?? SignificantChangeTaskStatus.NotStarted
-
+         Subtype = significantChangeProject.SignificantChangeSubtype
       };
    }
 }
