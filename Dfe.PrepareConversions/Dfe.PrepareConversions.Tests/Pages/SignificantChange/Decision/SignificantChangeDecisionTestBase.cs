@@ -57,6 +57,7 @@ public abstract class SignificantChangeDecisionTestBase : BaseIntegrationTests
          TrustExperienceAndGovernance = new() { Status = taskStatus },
          ImpactOnSenProvision = new() { Status = taskStatus },
          LocalSenPlans = new() { Status = taskStatus },
+         AcademyPerformanceConcerns = new() { Status = taskStatus },
          SignificantChangeSubtype = SignificantChangeSubtype.AddSatelliteSite
       };
 

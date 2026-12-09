@@ -128,7 +128,12 @@ public static class SignificantChangeProjectHelper
          ImpactOnSenProvisionAnswer = significantChangeProject.ImpactOnSenProvision?.Answer,
          ImpactOnSenProvisionAdditionalInformation = significantChangeProject.ImpactOnSenProvision?.AdditionalInformation,
          ImpactOnSenProvisionSupportingEvidenceLink = significantChangeProject.ImpactOnSenProvision?.SupportingEvidence ?? string.Empty,
+         AcademyPerformanceConcernsStatus = significantChangeProject.AcademyPerformanceConcerns?.Status ?? SignificantChangeTaskStatus.NotStarted,
+         AcademyPerformanceConcernsAnswer = significantChangeProject.AcademyPerformanceConcerns?.Answer,
+         AcademyPerformanceConcernsAdditionalInformation = significantChangeProject.AcademyPerformanceConcerns?.AdditionalInformation,
+         AcademyPerformanceConcernsSupportingEvidenceLink = significantChangeProject.AcademyPerformanceConcerns?.SupportingEvidence ?? string.Empty,
          Subtype = significantChangeProject.SignificantChangeSubtype
+
       };
    }
 }

@@ -74,5 +74,6 @@ public class PathFor
    public static string SetSignificantChangeImpactOnSenProvision => "/significant-change/{0}/ImpactOnSenProvision";
    public static string SetSignificantChangeSubtype => "/significant-change/{0}/Subtype";
    public static string SetSignificantChangeLocalSenPlans => "/significant-change/{0}/LocalSenPlans";
+   public static string SetSignificantChangeAcademyPerformanceConcerns => "/significant-change/{0}/AcademyPerformanceConcerns";
 
 }

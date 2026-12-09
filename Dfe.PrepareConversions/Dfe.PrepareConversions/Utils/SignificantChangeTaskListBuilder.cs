@@ -157,7 +157,13 @@ public static class SignificantChangeTaskListBuilder
                "Specialist base considerations",
                7,
                Links.SignificantChange.SpecialistBaseConsiderations,
-               project => GetTaskStatus(project.SpecialistBaseConsiderationsStatus))
+               project => GetTaskStatus(project.SpecialistBaseConsiderationsStatus)),
+            new SignificantChangeTaskDefinition(
+               "academy-performance-concerns",
+               "Academy performance concerns",
+               8,
+               Links.SignificantChange.AcademyPerformanceConcerns,
+               project => GetTaskStatus(project.AcademyPerformanceConcernsStatus))
          ]
       );
    }
