@@ -1,3 +1,5 @@
+#nullable enable
+
 using Dfe.PrepareConversions.Consumers;
 using Xunit;
 

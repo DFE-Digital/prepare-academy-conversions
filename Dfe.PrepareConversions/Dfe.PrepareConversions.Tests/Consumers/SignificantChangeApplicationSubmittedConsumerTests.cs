@@ -1,3 +1,5 @@
+#nullable enable
+
 using Dfe.Academisation.CorrelationIdMiddleware;
 using Dfe.PrepareConversions.Consumers;
 using Dfe.PrepareConversions.Data;
