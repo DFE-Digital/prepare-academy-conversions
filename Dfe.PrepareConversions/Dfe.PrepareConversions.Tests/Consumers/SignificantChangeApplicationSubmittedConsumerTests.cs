@@ -31,6 +31,7 @@ public class SignificantChangeApplicationSubmittedConsumerTests
       List<string> consultationEvidenceFileIds = new() { "file-002" };
       List<string> noLocalAuthorityObjectionsEvidenceFileIds = new() { "file-003", "file-006", "file-007" };
       List<string> religiousBodyConsentSecuredEvidenceFileIds = new() { "file-004" };
+      Guid messageId = Guid.Parse("5A0DA3A2-E4D0-4EC9-BCA4-D0A3932AFA7A");
 
       var repository = new Mock<ISignificantChangeProjectRepository>();
       repository
@@ -39,6 +40,8 @@ public class SignificantChangeApplicationSubmittedConsumerTests
 
       CreateSignificantProjectCommand expectedCommand = new(123456, 1, "Hardcoded temporary value", "10001234", "ID_APP_123", "APP_REF_123")
       {
+         SourceMessageId = messageId.ToString(),
+         SourceMessageSchemaVersion = null,
          SubmittedByUserId = submittedByUserId,
          SubmittedByEmail = "test.user@education.gov.uk",
          SubmittedByFullName = "Test User",
@@ -203,7 +206,7 @@ public class SignificantChangeApplicationSubmittedConsumerTests
             SubmittedByFullName = "Test User",
             SubmittedOn = submittedOn
          }
-      });
+      }, messageId: messageId);
 
       await sut.Consume(context.Object);
 
@@ -261,6 +264,23 @@ public class SignificantChangeApplicationSubmittedConsumerTests
       Assert.Equal(fileIds, capturedCommand.NoLocalAuthorityObjectionsEvidenceFileIds);
       Assert.Equal(fileIds, capturedCommand.ReligiousBodyConsentSecuredEvidenceFileIds);
       Assert.Equal(psedStatement, capturedCommand.PublicSectorEqualityDutyStatement);
+   }
+
+   [Fact]
+   public async Task Consume_throws_when_academisation_api_does_not_create_project()
+   {
+      var repository = new Mock<ISignificantChangeProjectRepository>();
+      repository
+         .Setup(x => x.CreateProject(It.IsAny<CreateSignificantProjectCommand>()))
+         .ReturnsAsync(new ApiResponse<SignificantChangeProjectResponse>(HttpStatusCode.BadRequest, null));
+
+      var correlationContext = new Mock<ICorrelationContext>();
+      var logger = new Mock<ILogger<SignificantChangeApplicationSubmittedConsumer>>();
+      var sut = new SignificantChangeApplicationSubmittedConsumer(repository.Object, correlationContext.Object, logger.Object);
+
+      var context = BuildContext(BuildValidEnvelope());
+
+      await Assert.ThrowsAsync<InvalidOperationException>(() => sut.Consume(context.Object));
    }
 
    [Fact]

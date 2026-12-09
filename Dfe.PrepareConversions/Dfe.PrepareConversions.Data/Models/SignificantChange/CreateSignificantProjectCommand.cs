@@ -11,6 +11,8 @@ public record CreateSignificantProjectCommand(
    string ApplicationId,
    string ApplicationReference)
 {
+   public string SourceMessageId { get; init; }
+   public string SourceMessageSchemaVersion { get; init; }
    public Guid? SubmittedByUserId { get; init; }
    public string SubmittedByEmail { get; init; }
    public string SubmittedByFullName { get; init; }

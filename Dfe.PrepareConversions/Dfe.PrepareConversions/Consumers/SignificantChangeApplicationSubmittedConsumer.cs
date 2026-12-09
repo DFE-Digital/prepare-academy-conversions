@@ -6,6 +6,7 @@ using MassTransit;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Logging;
 using System;
+using System.Net;
 using System.Threading.Tasks;
 
 namespace Dfe.PrepareConversions.Consumers;
@@ -57,6 +58,8 @@ public class SignificantChangeApplicationSubmittedConsumer(
             ApplicationId: resolvedPayload.ApplicationId,
             ApplicationReference: resolvedPayload.ApplicationReference)
          {
+            SourceMessageId = context.MessageId?.ToString(),
+            SourceMessageSchemaVersion = message.Version,
             SubmittedByUserId = message.Metadata?.SubmittedByUserId,
             SubmittedByEmail = message.Metadata?.SubmittedByEmail,
             SubmittedByFullName = message.Metadata?.SubmittedByFullName,
@@ -129,7 +132,12 @@ public class SignificantChangeApplicationSubmittedConsumer(
             FundingDetails = SignificantChangeNarrativeTextNormalizer.Normalize(message.Payload?.FundingDetails)
          };
 
-         await significantChangeProjectRepository.CreateProject(command);
+         ApiResponse<SignificantChangeProjectResponse> response = await significantChangeProjectRepository.CreateProject(command);
+         if (response.StatusCode != HttpStatusCode.Created && response.StatusCode != HttpStatusCode.OK)
+         {
+            throw new InvalidOperationException(
+               $"Failed to create significant change project for application reference '{resolvedPayload.ApplicationReference}'. API status: {(int)response.StatusCode} {response.StatusCode}.");
+         }
 
          if (isInformationEnabled)
          {
