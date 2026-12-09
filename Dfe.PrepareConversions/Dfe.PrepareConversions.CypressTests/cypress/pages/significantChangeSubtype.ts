@@ -69,7 +69,10 @@ class SignificantChangeSubtype extends BasePage {
     }
 
     public verifyAllOptionsVisible(): this {
-        cy.get('.govuk-radios--small input[type="radio"]').should('have.length', significantChangeSubtypeOptions.length);
+        cy.get('.govuk-radios--small input[type="radio"]').should(
+            'have.length',
+            significantChangeSubtypeOptions.length
+        );
         significantChangeSubtypeOptions.forEach((label) => {
             cy.contains('.govuk-radios__label', label).should('be.visible');
         });
