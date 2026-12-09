@@ -129,11 +129,26 @@ public class SchemaEventPayload
    [JsonPropertyName("satelliteSiteChangeType")]
    public string SatelliteSiteChangeType { get; set; }
 
-   [JsonPropertyName("admissionAndCurriculumArrangements")]
-   public string AdmissionAndCurriculumArrangements { get; set; }
+   [JsonPropertyName("satelliteSiteUse")]
+   public string? SatelliteSiteUse { get; set; }
 
-   [JsonPropertyName("physicalCharacteristicsAndUseOfFacilities")]
-   public string PhysicalCharacteristicsAndUseOfFacilities { get; set; }
+   [JsonPropertyName("satelliteSiteAdmissionChangesReason")]
+   public string? SatelliteSiteAdmissionChangesReason { get; set; }
+
+   [JsonPropertyName("satelliteSitePupilMovementReason")]
+   public string? SatelliteSitePupilMovementReason { get; set; }
+
+   [JsonPropertyName("satelliteSiteFacilitiesUse")]
+   public string? SatelliteSiteFacilitiesUse { get; set; }
+
+   [JsonPropertyName("satelliteSiteAccessibilityReason")]
+   public string? SatelliteSiteAccessibilityReason { get; set; }
+
+   [JsonPropertyName("satelliteSiteCapacityReason")]
+   public string? SatelliteSiteCapacityReason { get; set; }
+
+   [JsonPropertyName("satelliteSiteCurriculumSuitabilityReason")]
+   public string? SatelliteSiteCurriculumSuitabilityReason { get; set; }
 
    [JsonPropertyName("governanceAndLeadership")]
    public string GovernanceAndLeadership { get; set; }
@@ -141,8 +156,20 @@ public class SchemaEventPayload
    [JsonPropertyName("satelliteSiteUsedForSpecialSchoolProvision")]
    public bool? SatelliteSiteUsedForSpecialSchoolProvision { get; set; }
 
-   [JsonPropertyName("specialSchoolSatelliteProvisionDetails")]
-   public string SpecialSchoolSatelliteProvisionDetails { get; set; }
+   [JsonPropertyName("satelliteSiteProvisionManagement")]
+   public string? SatelliteSiteProvisionManagement { get; set; }
+
+   [JsonPropertyName("satelliteSiteSafeguardingResponsibility")]
+   public string? SatelliteSiteSafeguardingResponsibility { get; set; }
+
+   [JsonPropertyName("satelliteSiteMainstreamSupportReason")]
+   public string? SatelliteSiteMainstreamSupportReason { get; set; }
+
+   [JsonPropertyName("satelliteSiteAccommodationAgreementReason")]
+   public string? SatelliteSiteAccommodationAgreementReason { get; set; }
+
+   [JsonPropertyName("satelliteSiteParentAndPupilViews")]
+   public string? SatelliteSiteParentAndPupilViews { get; set; }
 
    [JsonPropertyName("specialistBaseChangeType")]
    public string SpecialistBaseChangeType { get; set; }
