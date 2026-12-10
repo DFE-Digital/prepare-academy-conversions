@@ -25,11 +25,13 @@ public class SignificantChangeProjectListHelperTests
          ApplicationReference = "APP_REF_123",
          LocalAuthorityName = "Kent",
          RegionName = "London",
-         Status = "ApprovedWithConditions"
+         Status = "ApprovedWithConditions",
+         SignificantChangeSubtype = SignificantChangeSubtype.AddSatelliteSite
       };
 
       var viewModel = SignificantChangeProjectListHelper.Build(response);
 
+      viewModel.Subtype.Should().Be(SignificantChangeSubtype.AddSatelliteSite);
       viewModel.Should().BeEquivalentTo(new
       {
          response.Id,
