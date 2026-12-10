@@ -275,7 +275,7 @@ public class SignificantChangeApplicationSubmittedConsumerTests
       var repository = new Mock<ISignificantChangeProjectRepository>();
       repository
          .Setup(x => x.CreateProject(It.IsAny<CreateSignificantProjectCommand>()))
-         .ReturnsAsync(new ApiResponse<SignificantChangeProjectResponse>(HttpStatusCode.BadRequest, null));
+         .ReturnsAsync(new ApiResponse<SignificantChangeProjectResponse>(HttpStatusCode.BadRequest, null!));
 
       var correlationContext = new Mock<ICorrelationContext>();
       var logger = new Mock<ILogger<SignificantChangeApplicationSubmittedConsumer>>();
@@ -560,7 +560,7 @@ public class SignificantChangeApplicationSubmittedConsumerTests
       var logger = new Mock<ILogger<SignificantChangeApplicationSubmittedConsumer>>();
 
       var message = BuildValidEnvelope();
-      message.Payload = null;
+      message.Payload = null!;
 
       var sut = new SignificantChangeApplicationSubmittedConsumer(repository.Object, correlationContext.Object, logger.Object);
       var context = BuildContext(message);
@@ -578,7 +578,7 @@ public class SignificantChangeApplicationSubmittedConsumerTests
       var logger = new Mock<ILogger<SignificantChangeApplicationSubmittedConsumer>>();
 
       var message = BuildValidEnvelope();
-      message.Payload.ApplicationId = null;
+      message.Payload.ApplicationId = null!;
 
       var sut = new SignificantChangeApplicationSubmittedConsumer(repository.Object, correlationContext.Object, logger.Object);
       var context = BuildContext(message);
@@ -596,7 +596,7 @@ public class SignificantChangeApplicationSubmittedConsumerTests
       var logger = new Mock<ILogger<SignificantChangeApplicationSubmittedConsumer>>();
 
       var message = BuildValidEnvelope();
-      message.Payload.ApplicationReference = null;
+      message.Payload.ApplicationReference = null!;
 
       var sut = new SignificantChangeApplicationSubmittedConsumer(repository.Object, correlationContext.Object, logger.Object);
       var context = BuildContext(message);
@@ -632,7 +632,7 @@ public class SignificantChangeApplicationSubmittedConsumerTests
       var logger = new Mock<ILogger<SignificantChangeApplicationSubmittedConsumer>>();
 
       var message = BuildValidEnvelope();
-      message.Payload.TrustUkprn = null;
+      message.Payload.TrustUkprn = null!;
 
       var sut = new SignificantChangeApplicationSubmittedConsumer(repository.Object, correlationContext.Object, logger.Object);
       var context = BuildContext(message);
@@ -701,24 +701,24 @@ public class SignificantChangeApplicationSubmittedConsumerTests
    }
 
    private static Mock<ConsumeContext<SchemaEventEnvelope>> BuildContext(
-      SchemaEventEnvelope message,
-      object correlationHeaderValue = null,
+      SchemaEventEnvelope? message,
+      object? correlationHeaderValue = null,
       Guid? messageId = null,
       bool includeGeneratedMessageId = true)
    {
       var headers = new Mock<Headers>();
-      object headerValue = correlationHeaderValue;
+      object? headerValue = correlationHeaderValue;
       headers
          .Setup(x => x.TryGetHeader("x-correlationId", out headerValue))
          .Returns(correlationHeaderValue != null);
 
-      object emptyValue = null;
+      object? emptyValue = null;
       headers
          .Setup(x => x.TryGetHeader(It.Is<string>(key => key != "x-correlationId"), out emptyValue))
          .Returns(false);
 
       var context = new Mock<ConsumeContext<SchemaEventEnvelope>>();
-      context.SetupGet(x => x.Message).Returns(message);
+      context.SetupGet(x => x.Message).Returns(message!);
       context.SetupGet(x => x.Headers).Returns(headers.Object);
 
       Guid? resolvedMessageId = messageId;
