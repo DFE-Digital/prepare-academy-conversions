@@ -23,6 +23,10 @@ The following user secret is required for the landing page to be able to navigat
 
 - `ServiceLink:TransfersUrl` - The URL for the Transfers service.
 
+To override the Significant Change Service Bus subscription when debugging locally, use:
+
+- `ServiceBusSubscription:SignificantChangeApplicationSubmitted` - e.g. `prepare-local`.
+
 For local development, user secrets can be set using the command:
 - `dotnet user-secrets set "key" "value"` from the `Dfe.PrepareConversions` project.
 

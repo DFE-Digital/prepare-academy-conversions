@@ -21,6 +21,7 @@ public static class SignificantChangeProjectHelper
          RegionName = significantChangeProject.RegionName,
          Status = SignificantChangeProjectStatusHelper.MapProjectStatus(significantChangeProject.Status),
          StatusColour = SignificantChangeProjectStatusHelper.MapProjectStatusColour(significantChangeProject.Status),
+         ApplicationImportStatus = significantChangeProject.ApplicationImportStatus,
          OtherStakeholderEngagementStatus = significantChangeProject.OtherStakeholderEngagement?.Status ?? SignificantChangeTaskStatus.NotStarted,
          OtherStakeholderEngagementTrustConsultedStakeholders = significantChangeProject.OtherStakeholderEngagement?.TrustConsultedStakeholders,
          OtherStakeholderEngagementTrustConsultedStakeholdersNotConsultedReason = significantChangeProject.OtherStakeholderEngagement?.TrustConsultedStakeholdersNotConsultedReason ?? string.Empty,

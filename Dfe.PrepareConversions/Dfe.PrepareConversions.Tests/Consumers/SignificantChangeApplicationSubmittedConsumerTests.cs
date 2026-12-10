@@ -1,3 +1,5 @@
+#nullable enable
+
 using Dfe.Academisation.CorrelationIdMiddleware;
 using Dfe.PrepareConversions.Consumers;
 using Dfe.PrepareConversions.Data;
@@ -8,6 +10,8 @@ using MassTransit;
 using Microsoft.Extensions.Logging;
 using Moq;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Threading.Tasks;
@@ -20,10 +24,97 @@ public class SignificantChangeApplicationSubmittedConsumerTests
    [Fact]
    public async Task Consume_creates_significant_change_project_from_payload()
    {
+      Guid submittedByUserId = Guid.Parse("d95d8254-cf97-4ce8-83e4-d5f9556d95ad");
+      DateTimeOffset submittedOn = new(2026, 12, 1, 10, 15, 30, TimeSpan.Zero);
+      DateOnly significantChangeDate = new(2026, 10, 5);
+      DateOnly consultationStartDate = new(2026, 10, 1);
+      DateOnly consultationEndDate = new(2026, 10, 22);
+      List<string> draftAdmissionsArrangementsFileIds = new() { "file-001", "file-005" };
+      List<string> consultationEvidenceFileIds = new() { "file-002" };
+      List<string> noLocalAuthorityObjectionsEvidenceFileIds = new() { "file-003", "file-006", "file-007" };
+      List<string> religiousBodyConsentSecuredEvidenceFileIds = new() { "file-004" };
+      Guid messageId = Guid.Parse("5A0DA3A2-E4D0-4EC9-BCA4-D0A3932AFA7A");
+
       var repository = new Mock<ISignificantChangeProjectRepository>();
       repository
          .Setup(x => x.CreateProject(It.IsAny<CreateSignificantProjectCommand>()))
          .ReturnsAsync(new ApiResponse<SignificantChangeProjectResponse>(HttpStatusCode.Created, BuildProjectResponse()));
+
+      CreateSignificantProjectCommand expectedCommand = new(123456, 1, "TypeOfSignificantChange A", "10001234", "ID_APP_123", "APP_REF_123")
+      {
+         SourceMessageId = messageId.ToString(),
+         SourceMessageSchemaVersion = string.Empty,
+         SubmittedByUserId = submittedByUserId,
+         SubmittedByEmail = "test.user@education.gov.uk",
+         SubmittedByFullName = "Test User",
+         SubmittedOn = submittedOn,
+         SignificantChangeDate = significantChangeDate,
+         SignificantChangeAlreadyMade = true,
+         RequestAdmissionsVariation = false,
+         ProposedAdmissionsChanges = "Proposed admissions changes",
+         DraftAdmissionsArrangementsFileIds = draftAdmissionsArrangementsFileIds,
+         NewSixthFormWithoutExternalPan = true,
+         ThreeWeekConsultationCompleted = true,
+         ConsultationStartDate = consultationStartDate,
+         ConsultationEndDate = consultationEndDate,
+         ConsultationOutcomesSummary = "Consultation summary",
+         ConsultationEvidenceFileIds = consultationEvidenceFileIds,
+         LocalAuthorityRaisedAnyObjections = false,
+         LocalAuthorityObjections = "No objections",
+         NoLocalAuthorityObjectionsEvidenceFileIds = noLocalAuthorityObjectionsEvidenceFileIds,
+         ReligiousBodyConsentRequired = true,
+         ReligiousBodyConsentSecured = true,
+         ReligiousBodyConsentSecuredEvidenceFileIds = religiousBodyConsentSecuredEvidenceFileIds,
+         ReligiousBodyConsentNotSecuredReason = "N/A",
+         RemovingSixthForm = "Removing sixth form details",
+         SpecialistBaseParentalEngagement = "Parental engagement details",
+         InspectionInLastTwoMonths = true,
+         OfstedOutcomeIfKnown = "Good",
+         ChangeImpactSenProvision = true,
+         SenProvision = "SEN provision details",
+         SignificantChangeDescriptionAndRationale = "Description and rationale",
+         SpecialistBaseCurriculumOffer = "Curriculum offer",
+         SpecialistBasePupilOutcomesAndProgress = "Outcomes and progress",
+         LocalAreaSendPlanIntegration = "SEND plan integration",
+         SatelliteSiteChangeType = "New satellite site",
+         SatelliteSiteUse = "Satellite site use details",
+         SatelliteSiteAdmissionChangesReason = "Satellite admissions changes reason",
+         SatelliteSitePupilMovementReason = "Satellite pupil movement reason",
+         SatelliteSiteFacilitiesUse = "Satellite facilities use details",
+         SatelliteSiteAccessibilityReason = "Satellite accessibility reason",
+         SatelliteSiteCapacityReason = "Satellite capacity reason",
+         SatelliteSiteCurriculumSuitabilityReason = "Satellite curriculum suitability reason",
+         GovernanceAndLeadership = "Governance and leadership details",
+         SatelliteSiteUsedForSpecialSchoolProvision = false,
+         SatelliteSiteProvisionManagement = "Satellite provision management",
+         SatelliteSiteSafeguardingResponsibility = "Satellite safeguarding responsibility",
+         SatelliteSiteMainstreamSupportReason = "Satellite mainstream support reason",
+         SatelliteSiteAccommodationAgreementReason = "Satellite accommodation agreement reason",
+         SatelliteSiteParentAndPupilViews = "Satellite parent and pupil views",
+         SpecialistBaseChangeType = "Expansion",
+         LocalAuthorityPlacements = "Local authority placements",
+         IntegrationWithSchoolCommunity = "Integration details",
+         LargeSpecialistBaseJustification = "Justification details",
+         EligibleForInterventionMeasures = false,
+         EligibleForInterventionMeasuresReason = "Not eligible",
+         ContinueMeetIndependentSchoolStandards = true,
+         NotMeetIndependentSchoolStandardsReason = "N/A",
+         ContinueComplyWithFireSafetyOrder = true,
+         NotComplyWithFireSafetyOrderReason = "N/A",
+         SenMainstreamPupilPlaceChangeType = "Increase",
+         PublicSectorEqualityDutyStatement = "likelyDisproportionateImpact",
+         PsedImpactMitigation = "Mitigation details",
+         PupilEquityConsiderations = "Equity considerations",
+         LandTransactionProposalRequired = true,
+         LandTransactionProposalSubmitted = false,
+         LandTransactionProposalNotSubmittedReason = "Awaiting legal review",
+         PlanningPermissionRequired = true,
+         PlanningPermissionObtained = false,
+         PlanningPermissionNotObtainedReason = "Application in progress",
+         FundingRequired = true,
+         FundingSecured = false,
+         FundingDetails = "Funding from trust reserves"
+      };
 
       var correlationContext = new Mock<ICorrelationContext>();
       var logger = new Mock<ILogger<SignificantChangeApplicationSubmittedConsumer>>();
@@ -40,26 +131,159 @@ public class SignificantChangeApplicationSubmittedConsumerTests
             ApplicationReference = "APP_REF_123",
             Urn = "123456",
             TrustUkprn = "10001234",
-            Tier = 1
+            Tier = 1,
+            TypeOfSignificantChange = "TypeOfSignificantChange A",
+            SignificantChangeDate = significantChangeDate,
+            SignificantChangeAlreadyMade = true,
+            RequestAdmissionsVariation = false,
+            ProposedAdmissionsChanges = "Proposed admissions changes",
+            DraftAdmissionsArrangementsFileIds = draftAdmissionsArrangementsFileIds,
+            NewSixthFormWithoutExternalPan = true,
+            ThreeWeekConsultationCompleted = true,
+            ConsultationStartDate = consultationStartDate,
+            ConsultationEndDate = consultationEndDate,
+            ConsultationOutcomesSummary = "Consultation summary",
+            ConsultationEvidenceFileIds = consultationEvidenceFileIds,
+            LocalAuthorityRaisedAnyObjections = false,
+            LocalAuthorityObjections = "No objections",
+            NoLocalAuthorityObjectionsEvidenceFileIds = noLocalAuthorityObjectionsEvidenceFileIds,
+            ReligiousBodyConsentRequired = true,
+            ReligiousBodyConsentSecured = true,
+            ReligiousBodyConsentSecuredEvidenceFileIds = religiousBodyConsentSecuredEvidenceFileIds,
+            ReligiousBodyConsentNotSecuredReason = "N/A",
+            RemovingSixthForm = "Removing sixth form details",
+            SpecialistBaseParentalEngagement = "Parental engagement details",
+            InspectionInLastTwoMonths = true,
+            OfstedOutcomeIfKnown = "Good",
+            ChangeImpactSenProvision = true,
+            SenProvision = "SEN provision details",
+            SignificantChangeDescriptionAndRationale = "Description and rationale",
+            SpecialistBaseCurriculumOffer = "Curriculum offer",
+            SpecialistBasePupilOutcomesAndProgress = "Outcomes and progress",
+            LocalAreaSendPlanIntegration = "SEND plan integration",
+            SatelliteSiteChangeType = "New satellite site",
+            SatelliteSiteUse = "Satellite site use details",
+            SatelliteSiteAdmissionChangesReason = "Satellite admissions changes reason",
+            SatelliteSitePupilMovementReason = "Satellite pupil movement reason",
+            SatelliteSiteFacilitiesUse = "Satellite facilities use details",
+            SatelliteSiteAccessibilityReason = "Satellite accessibility reason",
+            SatelliteSiteCapacityReason = "Satellite capacity reason",
+            SatelliteSiteCurriculumSuitabilityReason = "Satellite curriculum suitability reason",
+            GovernanceAndLeadership = "Governance and leadership details",
+            SatelliteSiteUsedForSpecialSchoolProvision = false,
+            SatelliteSiteProvisionManagement = "Satellite provision management",
+            SatelliteSiteSafeguardingResponsibility = "Satellite safeguarding responsibility",
+            SatelliteSiteMainstreamSupportReason = "Satellite mainstream support reason",
+            SatelliteSiteAccommodationAgreementReason = "Satellite accommodation agreement reason",
+            SatelliteSiteParentAndPupilViews = "Satellite parent and pupil views",
+            SpecialistBaseChangeType = "Expansion",
+            LocalAuthorityPlacements = "Local authority placements",
+            IntegrationWithSchoolCommunity = "Integration details",
+            LargeSpecialistBaseJustification = "Justification details",
+            EligibleForInterventionMeasures = false,
+            EligibleForInterventionMeasuresReason = "Not eligible",
+            ContinueMeetIndependentSchoolStandards = true,
+            NotMeetIndependentSchoolStandardsReason = "N/A",
+            ContinueComplyWithFireSafetyOrder = true,
+            NotComplyWithFireSafetyOrderReason = "N/A",
+            SenMainstreamPupilPlaceChangeType = "Increase",
+            PublicSectorEqualityDutyStatement = "likelyDisproportionateImpact",
+            PsedImpactMitigation = "Mitigation details",
+            PupilEquityConsiderations = "Equity considerations",
+            LandTransactionProposalRequired = true,
+            LandTransactionProposalSubmitted = false,
+            LandTransactionProposalNotSubmittedReason = "Awaiting legal review",
+            PlanningPermissionRequired = true,
+            PlanningPermissionObtained = false,
+            PlanningPermissionNotObtainedReason = "Application in progress",
+            FundingRequired = true,
+            FundingSecured = false,
+            FundingDetails = "Funding from trust reserves"
          },
          Metadata = new SchemaEventMetadata
          {
             ApplicationReference = "APP_REF_123",
-            TemplateId = "template-a"
+            TemplateId = "template-a",
+            SubmittedByUserId = submittedByUserId,
+            SubmittedByEmail = "test.user@education.gov.uk",
+            SubmittedByFullName = "Test User",
+            SubmittedOn = submittedOn
+         }
+      }, messageId: messageId);
+
+      await sut.Consume(context.Object);
+
+      repository.Verify(x => x.CreateProject(
+         It.Is<CreateSignificantProjectCommand>(command => command == expectedCommand)), Times.Once);
+      correlationContext.Verify(x => x.SetContext(It.IsAny<Guid>()), Times.Once);
+   }
+
+   [Theory]
+   [InlineData(null, null)]
+   [InlineData(new string[] { }, "unlikelyDisproportionateImpact")]
+   [InlineData(new[] { "file-001" }, "impactsNotDisproportionateOnBalance")]
+   [InlineData(new[] { "file-001", "file-002", "file-003" }, "likelyDisproportionateImpact")]
+   public async Task Consume_maps_file_id_lists_and_psed_statement(string[]? fileIds, string? psedStatement)
+   {
+      CreateSignificantProjectCommand? capturedCommand = null;
+      var repository = new Mock<ISignificantChangeProjectRepository>();
+      repository
+         .Setup(x => x.CreateProject(It.IsAny<CreateSignificantProjectCommand>()))
+         .Callback<CreateSignificantProjectCommand>(command => capturedCommand = command)
+         .ReturnsAsync(new ApiResponse<SignificantChangeProjectResponse>(HttpStatusCode.Created, BuildProjectResponse()));
+
+      var correlationContext = new Mock<ICorrelationContext>();
+      var logger = new Mock<ILogger<SignificantChangeApplicationSubmittedConsumer>>();
+
+      var sut = new SignificantChangeApplicationSubmittedConsumer(repository.Object, correlationContext.Object, logger.Object);
+      var context = BuildContext(new SchemaEventEnvelope
+      {
+         MessageType = "SignificantChangeApplicationSubmitted",
+         TopicName = "significant-change-application-submitted",
+         Payload = new SchemaEventPayload
+         {
+            ApplicationId = "ID_APP_125",
+            ApplicationReference = "APP_REF_125",
+            Urn = "654322",
+            TrustUkprn = "10009998",
+            Tier = 1,
+            DraftAdmissionsArrangementsFileIds = fileIds?.ToList(),
+            ConsultationEvidenceFileIds = fileIds?.ToList(),
+            NoLocalAuthorityObjectionsEvidenceFileIds = fileIds?.ToList(),
+            ReligiousBodyConsentSecuredEvidenceFileIds = fileIds?.ToList(),
+            PublicSectorEqualityDutyStatement = psedStatement
+         },
+         Metadata = new SchemaEventMetadata
+         {
+            TemplateId = "unknown-template"
          }
       });
 
       await sut.Consume(context.Object);
 
-      repository.Verify(x => x.CreateProject(
-         It.Is<CreateSignificantProjectCommand>(command =>
-            command.Urn == 123456 &&
-            command.TrustUkprn == "10001234" &&
-            command.Tier == 1 &&
-            command.Route == "Hardcoded temporary value" &&
-            command.ApplicationId == "ID_APP_123" &&
-            command.ApplicationReference == "APP_REF_123")), Times.Once);
-      correlationContext.Verify(x => x.SetContext(It.IsAny<Guid>()), Times.Once);
+      Assert.NotNull(capturedCommand);
+      Assert.Equal(fileIds, capturedCommand.DraftAdmissionsArrangementsFileIds);
+      Assert.Equal(fileIds, capturedCommand.ConsultationEvidenceFileIds);
+      Assert.Equal(fileIds, capturedCommand.NoLocalAuthorityObjectionsEvidenceFileIds);
+      Assert.Equal(fileIds, capturedCommand.ReligiousBodyConsentSecuredEvidenceFileIds);
+      Assert.Equal(psedStatement, capturedCommand.PublicSectorEqualityDutyStatement);
+   }
+
+   [Fact]
+   public async Task Consume_throws_when_academisation_api_does_not_create_project()
+   {
+      var repository = new Mock<ISignificantChangeProjectRepository>();
+      repository
+         .Setup(x => x.CreateProject(It.IsAny<CreateSignificantProjectCommand>()))
+         .ReturnsAsync(new ApiResponse<SignificantChangeProjectResponse>(HttpStatusCode.BadRequest, null!));
+
+      var correlationContext = new Mock<ICorrelationContext>();
+      var logger = new Mock<ILogger<SignificantChangeApplicationSubmittedConsumer>>();
+      var sut = new SignificantChangeApplicationSubmittedConsumer(repository.Object, correlationContext.Object, logger.Object);
+
+      var context = BuildContext(BuildValidEnvelope());
+
+      await Assert.ThrowsAsync<InvalidOperationException>(() => sut.Consume(context.Object));
    }
 
    [Fact]
@@ -100,9 +324,13 @@ public class SignificantChangeApplicationSubmittedConsumerTests
             command.Urn == 654321 &&
             command.TrustUkprn == "10009999" &&
             command.Tier == 1 &&
-            command.Route == "Hardcoded temporary value" &&
+            command.Route == "TypeOfSignificantChange A" &&
             command.ApplicationId == "ID_APP_124" &&
-            command.ApplicationReference == "APP_REF_124")), Times.Once);
+            command.ApplicationReference == "APP_REF_124" &&
+            command.SubmittedByUserId == null &&
+            command.SubmittedByEmail == string.Empty &&
+            command.SubmittedByFullName == string.Empty &&
+            command.SubmittedOn == null)), Times.Once);
    }
 
    [Fact]
@@ -183,7 +411,8 @@ public class SignificantChangeApplicationSubmittedConsumerTests
             ApplicationReference = "APP_REF_123",
             Urn = "123456",
             TrustUkprn = "10001234",
-            Tier = 1
+            Tier = 1,
+            TypeOfSignificantChange = "TypeOfSignificantChange A"
          },
          Metadata = new SchemaEventMetadata
          {
@@ -331,7 +560,7 @@ public class SignificantChangeApplicationSubmittedConsumerTests
       var logger = new Mock<ILogger<SignificantChangeApplicationSubmittedConsumer>>();
 
       var message = BuildValidEnvelope();
-      message.Payload = null;
+      message.Payload = null!;
 
       var sut = new SignificantChangeApplicationSubmittedConsumer(repository.Object, correlationContext.Object, logger.Object);
       var context = BuildContext(message);
@@ -349,7 +578,7 @@ public class SignificantChangeApplicationSubmittedConsumerTests
       var logger = new Mock<ILogger<SignificantChangeApplicationSubmittedConsumer>>();
 
       var message = BuildValidEnvelope();
-      message.Payload.ApplicationId = null;
+      message.Payload.ApplicationId = null!;
 
       var sut = new SignificantChangeApplicationSubmittedConsumer(repository.Object, correlationContext.Object, logger.Object);
       var context = BuildContext(message);
@@ -367,7 +596,7 @@ public class SignificantChangeApplicationSubmittedConsumerTests
       var logger = new Mock<ILogger<SignificantChangeApplicationSubmittedConsumer>>();
 
       var message = BuildValidEnvelope();
-      message.Payload.ApplicationReference = null;
+      message.Payload.ApplicationReference = null!;
 
       var sut = new SignificantChangeApplicationSubmittedConsumer(repository.Object, correlationContext.Object, logger.Object);
       var context = BuildContext(message);
@@ -403,7 +632,7 @@ public class SignificantChangeApplicationSubmittedConsumerTests
       var logger = new Mock<ILogger<SignificantChangeApplicationSubmittedConsumer>>();
 
       var message = BuildValidEnvelope();
-      message.Payload.TrustUkprn = null;
+      message.Payload.TrustUkprn = null!;
 
       var sut = new SignificantChangeApplicationSubmittedConsumer(repository.Object, correlationContext.Object, logger.Object);
       var context = BuildContext(message);
@@ -472,24 +701,24 @@ public class SignificantChangeApplicationSubmittedConsumerTests
    }
 
    private static Mock<ConsumeContext<SchemaEventEnvelope>> BuildContext(
-      SchemaEventEnvelope message,
-      object correlationHeaderValue = null,
+      SchemaEventEnvelope? message,
+      object? correlationHeaderValue = null,
       Guid? messageId = null,
       bool includeGeneratedMessageId = true)
    {
       var headers = new Mock<Headers>();
-      object headerValue = correlationHeaderValue;
+      object? headerValue = correlationHeaderValue;
       headers
          .Setup(x => x.TryGetHeader("x-correlationId", out headerValue))
          .Returns(correlationHeaderValue != null);
 
-      object emptyValue = null;
+      object? emptyValue = null;
       headers
          .Setup(x => x.TryGetHeader(It.Is<string>(key => key != "x-correlationId"), out emptyValue))
          .Returns(false);
 
       var context = new Mock<ConsumeContext<SchemaEventEnvelope>>();
-      context.SetupGet(x => x.Message).Returns(message);
+      context.SetupGet(x => x.Message).Returns(message!);
       context.SetupGet(x => x.Headers).Returns(headers.Object);
 
       Guid? resolvedMessageId = messageId;

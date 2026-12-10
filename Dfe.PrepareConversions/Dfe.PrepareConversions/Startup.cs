@@ -238,19 +238,33 @@ public class Startup
 
       services.AddExternalApplicationsApiClient<IApplicationsClient, ApplicationsClient>(Configuration);
 
+      string significantChangeSubscriptionName = Configuration["ServiceBusSubscription:SignificantChangeApplicationSubmitted"];
+      bool enableSignificantChangeSubscriber = Configuration.GetValue("ServiceBusSubscription:EnableSignificantChangeApplicationSubmittedSubscriber", true);
+      if (string.IsNullOrWhiteSpace(significantChangeSubscriptionName))
+      {
+         significantChangeSubscriptionName = "prepare-significant-change-application-submitted";
+      }
+
       // Add MassTransit / Subscribe to Transfer-Application-Submitted 
       services.AddDfEMassTransit(
          Configuration,
          configureConsumers: x =>
          {
             x.AddConsumer<TransferApplicationSubmittedConsumer>();
-            x.AddConsumer<SignificantChangeApplicationSubmittedConsumer>();
+
+            if (enableSignificantChangeSubscriber)
+            {
+               x.AddConsumer<SignificantChangeApplicationSubmittedConsumer>();
+            }
          },
          configureBus: (context, cfg) =>
          {
             // Configure topic names for message types
             cfg.Message<TransferApplicationSubmittedEvent>(m => m.SetEntityName(TopicNames.TransferApplicationSubmitted));
-            cfg.Message<SchemaEventEnvelope>(m => m.SetEntityName("significant-change-application-submitted"));
+            if (enableSignificantChangeSubscriber)
+            {
+               cfg.Message<SchemaEventEnvelope>(m => m.SetEntityName("significant-change-application-submitted"));
+            }
 
             cfg.UseJsonSerializer();
          },
@@ -273,11 +287,14 @@ public class Startup
                e.ConfigureConsumer<TransferApplicationSubmittedConsumer>(context);
             });
 
-            cfg.SubscriptionEndpoint<SchemaEventEnvelope>("prepare-significant-change-application-submitted", e =>
+            if (enableSignificantChangeSubscriber)
             {
-               e.ConfigureConsumeTopology = false;
-               e.ConfigureConsumer<SignificantChangeApplicationSubmittedConsumer>(context);
-            });
+               cfg.SubscriptionEndpoint<SchemaEventEnvelope>(significantChangeSubscriptionName, e =>
+               {
+                  e.ConfigureConsumeTopology = false;
+                  e.ConfigureConsumer<SignificantChangeApplicationSubmittedConsumer>(context);
+               });
+            }
          });
    }
 
