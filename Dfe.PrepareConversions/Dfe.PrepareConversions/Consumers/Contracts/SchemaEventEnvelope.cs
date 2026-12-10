@@ -9,13 +9,13 @@ namespace GovUK.Dfe.FlexForms.Domain.Models.Messaging;
 public class SchemaEventEnvelope
 {
    [JsonPropertyName("messageType")]
-   public string MessageType { get; set; }
+   public string MessageType { get; set; } = string.Empty;
 
    [JsonPropertyName("version")]
-   public string Version { get; set; }
+   public string Version { get; set; } = string.Empty;
 
    [JsonPropertyName("topicName")]
-   public string TopicName { get; set; }
+   public string TopicName { get; set; } = string.Empty;
 
    [JsonPropertyName("payload")]
    public SchemaEventPayload Payload { get; set; } = new();
@@ -27,22 +27,22 @@ public class SchemaEventEnvelope
 public class SchemaEventPayload
 {
    [JsonPropertyName("urn")]
-   public string Urn { get; set; }
+   public string Urn { get; set; } = string.Empty;
 
    [JsonPropertyName("applicationId")]
-   public string ApplicationId { get; set; }
+   public string ApplicationId { get; set; } = string.Empty;
 
    [JsonPropertyName("applicationReference")]
-   public string ApplicationReference { get; set; }
+   public string ApplicationReference { get; set; } = string.Empty;
 
    [JsonPropertyName("tier")]
    public byte? Tier { get; set; }
 
    [JsonPropertyName("typeOfSignificantChange")]
-   public string TypeOfSignificantChange { get; set; }
+   public string TypeOfSignificantChange { get; set; } = string.Empty;
 
    [JsonPropertyName("trustUkprn")]
-   public string TrustUkprn { get; set; }
+   public string TrustUkprn { get; set; } = string.Empty;
 
    [JsonPropertyName("significantChangeDate")]
    public DateOnly? SignificantChangeDate { get; set; }
@@ -54,7 +54,7 @@ public class SchemaEventPayload
    public bool? RequestAdmissionsVariation { get; set; }
 
    [JsonPropertyName("proposedAdmissionsChanges")]
-   public string ProposedAdmissionsChanges { get; set; }
+   public string ProposedAdmissionsChanges { get; set; } = string.Empty;
 
    [JsonPropertyName("draftAdmissionsArrangementsFileIds")]
    public List<string>? DraftAdmissionsArrangementsFileIds { get; set; }
@@ -72,7 +72,7 @@ public class SchemaEventPayload
    public DateOnly? ConsultationEndDate { get; set; }
 
    [JsonPropertyName("consultationOutcomesSummary")]
-   public string ConsultationOutcomesSummary { get; set; }
+   public string ConsultationOutcomesSummary { get; set; } = string.Empty;
 
    [JsonPropertyName("consultationEvidenceFileIds")]
    public List<string>? ConsultationEvidenceFileIds { get; set; }
@@ -81,7 +81,7 @@ public class SchemaEventPayload
    public bool? LocalAuthorityRaisedAnyObjections { get; set; }
 
    [JsonPropertyName("localAuthorityObjections")]
-   public string LocalAuthorityObjections { get; set; }
+   public string LocalAuthorityObjections { get; set; } = string.Empty;
 
    [JsonPropertyName("noLocalAuthorityObjectionsEvidenceFileIds")]
    public List<string>? NoLocalAuthorityObjectionsEvidenceFileIds { get; set; }
@@ -96,40 +96,40 @@ public class SchemaEventPayload
    public List<string>? ReligiousBodyConsentSecuredEvidenceFileIds { get; set; }
 
    [JsonPropertyName("religiousBodyConsentNotSecuredReason")]
-   public string ReligiousBodyConsentNotSecuredReason { get; set; }
+   public string ReligiousBodyConsentNotSecuredReason { get; set; } = string.Empty;
 
    [JsonPropertyName("removingSixthForm")]
-   public string RemovingSixthForm { get; set; }
+   public string RemovingSixthForm { get; set; } = string.Empty;
 
    [JsonPropertyName("specialistBaseParentalEngagement")]
-   public string SpecialistBaseParentalEngagement { get; set; }
+   public string SpecialistBaseParentalEngagement { get; set; } = string.Empty;
 
    [JsonPropertyName("inspectionInLastTwoMonths")]
    public bool? InspectionInLastTwoMonths { get; set; }
 
    [JsonPropertyName("ofstedOutcomeIfKnown")]
-   public string OfstedOutcomeIfKnown { get; set; }
+   public string OfstedOutcomeIfKnown { get; set; } = string.Empty;
 
    [JsonPropertyName("changeImpactSenProvision")]
    public bool? ChangeImpactSenProvision { get; set; }
 
    [JsonPropertyName("senProvision")]
-   public string SenProvision { get; set; }
+   public string SenProvision { get; set; } = string.Empty;
 
    [JsonPropertyName("significantChangeDescriptionAndRationale")]
-   public string SignificantChangeDescriptionAndRationale { get; set; }
+   public string SignificantChangeDescriptionAndRationale { get; set; } = string.Empty;
 
    [JsonPropertyName("specialistBaseCurriculumOffer")]
-   public string SpecialistBaseCurriculumOffer { get; set; }
+   public string SpecialistBaseCurriculumOffer { get; set; } = string.Empty;
 
    [JsonPropertyName("specialistBasePupilOutcomesAndProgress")]
-   public string SpecialistBasePupilOutcomesAndProgress { get; set; }
+   public string SpecialistBasePupilOutcomesAndProgress { get; set; } = string.Empty;
 
    [JsonPropertyName("localAreaSendPlanIntegration")]
-   public string LocalAreaSendPlanIntegration { get; set; }
+   public string LocalAreaSendPlanIntegration { get; set; } = string.Empty;
 
    [JsonPropertyName("satelliteSiteChangeType")]
-   public string SatelliteSiteChangeType { get; set; }
+   public string SatelliteSiteChangeType { get; set; } = string.Empty;
 
    [JsonPropertyName("satelliteSiteUse")]
    public string? SatelliteSiteUse { get; set; }
@@ -153,7 +153,7 @@ public class SchemaEventPayload
    public string? SatelliteSiteCurriculumSuitabilityReason { get; set; }
 
    [JsonPropertyName("governanceAndLeadership")]
-   public string GovernanceAndLeadership { get; set; }
+   public string GovernanceAndLeadership { get; set; } = string.Empty;
 
    [JsonPropertyName("satelliteSiteUsedForSpecialSchoolProvision")]
    public bool? SatelliteSiteUsedForSpecialSchoolProvision { get; set; }
@@ -174,46 +174,46 @@ public class SchemaEventPayload
    public string? SatelliteSiteParentAndPupilViews { get; set; }
 
    [JsonPropertyName("specialistBaseChangeType")]
-   public string SpecialistBaseChangeType { get; set; }
+   public string SpecialistBaseChangeType { get; set; } = string.Empty;
 
    [JsonPropertyName("localAuthorityPlacements")]
-   public string LocalAuthorityPlacements { get; set; }
+   public string LocalAuthorityPlacements { get; set; } = string.Empty;
 
    [JsonPropertyName("integrationWithSchoolCommunity")]
-   public string IntegrationWithSchoolCommunity { get; set; }
+   public string IntegrationWithSchoolCommunity { get; set; } = string.Empty;
 
    [JsonPropertyName("largeSpecialistBaseJustification")]
-   public string LargeSpecialistBaseJustification { get; set; }
+   public string LargeSpecialistBaseJustification { get; set; } = string.Empty;
 
    [JsonPropertyName("eligibleForInterventionMeasures")]
    public bool? EligibleForInterventionMeasures { get; set; }
 
    [JsonPropertyName("eligibleForInterventionMeasuresReason")]
-   public string EligibleForInterventionMeasuresReason { get; set; }
+   public string EligibleForInterventionMeasuresReason { get; set; } = string.Empty;
 
    [JsonPropertyName("continueMeetIndependentSchoolStandards")]
    public bool? ContinueMeetIndependentSchoolStandards { get; set; }
 
    [JsonPropertyName("notMeetIndependentSchoolStandardsReason")]
-   public string NotMeetIndependentSchoolStandardsReason { get; set; }
+   public string NotMeetIndependentSchoolStandardsReason { get; set; } = string.Empty;
 
    [JsonPropertyName("continueComplyWithFireSafetyOrder")]
    public bool? ContinueComplyWithFireSafetyOrder { get; set; }
 
    [JsonPropertyName("notComplyWithFireSafetyOrderReason")]
-   public string NotComplyWithFireSafetyOrderReason { get; set; }
+   public string NotComplyWithFireSafetyOrderReason { get; set; } = string.Empty;
 
    [JsonPropertyName("senMainstreamPupilPlaceChangeType")]
-   public string SenMainstreamPupilPlaceChangeType { get; set; }
+   public string SenMainstreamPupilPlaceChangeType { get; set; } = string.Empty;
 
    [JsonPropertyName("publicSectorEqualityDutyStatement")]
    public string? PublicSectorEqualityDutyStatement { get; set; }
 
    [JsonPropertyName("psedImpactMitigation")]
-   public string PsedImpactMitigation { get; set; }
+   public string PsedImpactMitigation { get; set; } = string.Empty;
 
    [JsonPropertyName("pupilEquityConsiderations")]
-   public string PupilEquityConsiderations { get; set; }
+   public string PupilEquityConsiderations { get; set; } = string.Empty;
 
    [JsonPropertyName("landTransactionProposalRequired")]
    public bool? LandTransactionProposalRequired { get; set; }
@@ -222,7 +222,7 @@ public class SchemaEventPayload
    public bool? LandTransactionProposalSubmitted { get; set; }
 
    [JsonPropertyName("landTransactionProposalNotSubmittedReason")]
-   public string LandTransactionProposalNotSubmittedReason { get; set; }
+   public string LandTransactionProposalNotSubmittedReason { get; set; } = string.Empty;
 
    [JsonPropertyName("planningPermissionRequired")]
    public bool? PlanningPermissionRequired { get; set; }
@@ -231,7 +231,7 @@ public class SchemaEventPayload
    public bool? PlanningPermissionObtained { get; set; }
 
    [JsonPropertyName("planningPermissionNotObtainedReason")]
-   public string PlanningPermissionNotObtainedReason { get; set; }
+   public string PlanningPermissionNotObtainedReason { get; set; } = string.Empty;
 
    [JsonPropertyName("fundingRequired")]
    public bool? FundingRequired { get; set; }
@@ -240,28 +240,28 @@ public class SchemaEventPayload
    public bool? FundingSecured { get; set; }
 
    [JsonPropertyName("fundingDetails")]
-   public string FundingDetails { get; set; }
+   public string FundingDetails { get; set; } = string.Empty;
 }
 
 public class SchemaEventMetadata
 {
    [JsonPropertyName("applicationId")]
-   public string ApplicationId { get; set; }
+   public string ApplicationId { get; set; } = string.Empty;
 
    [JsonPropertyName("applicationReference")]
-   public string ApplicationReference { get; set; }
+   public string ApplicationReference { get; set; } = string.Empty;
 
    [JsonPropertyName("templateId")]
-   public string TemplateId { get; set; }
+   public string TemplateId { get; set; } = string.Empty;
 
    [JsonPropertyName("submittedByUserId")]
    public Guid? SubmittedByUserId { get; set; }
 
    [JsonPropertyName("submittedByEmail")]
-   public string SubmittedByEmail { get; set; }
+   public string SubmittedByEmail { get; set; } = string.Empty;
 
    [JsonPropertyName("submittedByFullName")]
-   public string SubmittedByFullName { get; set; }
+   public string SubmittedByFullName { get; set; } = string.Empty;
 
    [JsonPropertyName("submittedOn")]
    public DateTimeOffset? SubmittedOn { get; set; }

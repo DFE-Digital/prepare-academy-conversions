@@ -40,10 +40,10 @@ public class SignificantChangeApplicationSubmittedConsumerTests
          .Setup(x => x.CreateProject(It.IsAny<CreateSignificantProjectCommand>()))
          .ReturnsAsync(new ApiResponse<SignificantChangeProjectResponse>(HttpStatusCode.Created, BuildProjectResponse()));
 
-      CreateSignificantProjectCommand expectedCommand = new(123456, 1, "Hardcoded temporary value", "10001234", "ID_APP_123", "APP_REF_123")
+      CreateSignificantProjectCommand expectedCommand = new(123456, 1, "TypeOfSignificantChange A", "10001234", "ID_APP_123", "APP_REF_123")
       {
          SourceMessageId = messageId.ToString(),
-         SourceMessageSchemaVersion = null,
+         SourceMessageSchemaVersion = string.Empty,
          SubmittedByUserId = submittedByUserId,
          SubmittedByEmail = "test.user@education.gov.uk",
          SubmittedByFullName = "Test User",
@@ -132,6 +132,7 @@ public class SignificantChangeApplicationSubmittedConsumerTests
             Urn = "123456",
             TrustUkprn = "10001234",
             Tier = 1,
+            TypeOfSignificantChange = "TypeOfSignificantChange A",
             SignificantChangeDate = significantChangeDate,
             SignificantChangeAlreadyMade = true,
             RequestAdmissionsVariation = false,
@@ -327,8 +328,8 @@ public class SignificantChangeApplicationSubmittedConsumerTests
             command.ApplicationId == "ID_APP_124" &&
             command.ApplicationReference == "APP_REF_124" &&
             command.SubmittedByUserId == null &&
-            command.SubmittedByEmail == null &&
-            command.SubmittedByFullName == null &&
+            command.SubmittedByEmail == string.Empty &&
+            command.SubmittedByFullName == string.Empty &&
             command.SubmittedOn == null)), Times.Once);
    }
 
@@ -410,7 +411,8 @@ public class SignificantChangeApplicationSubmittedConsumerTests
             ApplicationReference = "APP_REF_123",
             Urn = "123456",
             TrustUkprn = "10001234",
-            Tier = 1
+            Tier = 1,
+            TypeOfSignificantChange = "TypeOfSignificantChange A"
          },
          Metadata = new SchemaEventMetadata
          {

@@ -192,9 +192,7 @@ public class SignificantChangeApplicationSubmittedConsumer(
          Urn: urn,
          TrustUkprn: payload.TrustUkprn,
          Tier: payload.Tier.Value,
-         TypeOfSignificantChange: string.IsNullOrWhiteSpace(payload.TypeOfSignificantChange)
-            ? "Hardcoded temporary value"
-            : payload.TypeOfSignificantChange);
+         TypeOfSignificantChange: payload.TypeOfSignificantChange);
    }
 
    private static bool ShouldProcess(SchemaEventEnvelope message)
