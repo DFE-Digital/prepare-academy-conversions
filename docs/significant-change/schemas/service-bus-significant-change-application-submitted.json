@@ -1,0 +1,401 @@
+{
+  "topicName": "significant-change-application-submitted",
+  "version": "1.0",
+  "description": "Significant Change application submitted to Prepare",
+  "jsonSchema": {
+    "type": "object",
+    "properties": {
+      "urn": {
+        "type": "string"
+      },
+      "applicationId": {
+        "type": "string"
+      },
+      "applicationReference": {
+        "type": "string"
+      },
+      "tier": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "typeOfSignificantChange": {
+        "type": "string"
+      },
+      "trustUkprn": {
+        "type": "string"
+      },
+      "significantChangeDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date"
+      },
+      "significantChangeAlreadyMade": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "requestAdmissionsVariation": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "proposedAdmissionsChanges": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "newSixthFormWithoutExternalPan": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "threeWeekConsultationCompleted": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "consultationStartDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date"
+      },
+      "consultationEndDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date"
+      },
+      "consultationOutcomesSummary": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "localAuthorityRaisedAnyObjections": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "localAuthorityObjections": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "religiousBodyConsentRequired": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "religiousBodyConsentSecured": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "religiousBodyConsentNotSecuredReason": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "removingSixthForm": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "specialistBaseParentalEngagement": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "inspectionInLastTwoMonths": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "ofstedOutcomeIfKnown": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "changeImpactSenProvision": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "senProvision": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "significantChangeDescriptionAndRationale": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "specialistBaseCurriculumOffer": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "specialistBasePupilOutcomesAndProgress": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "localAreaSendPlanIntegration": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "satelliteSiteChangeType": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "admissionAndCurriculumArrangements": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "physicalCharacteristicsAndUseOfFacilities": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "governanceAndLeadership": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "satelliteSiteUsedForSpecialSchoolProvision": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "specialSchoolSatelliteProvisionDetails": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "specialistBaseChangeType": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "localAuthorityPlacements": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "integrationWithSchoolCommunity": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "largeSpecialistBaseJustification": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "eligibleForInterventionMeasures": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "eligibleForInterventionMeasuresReason": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "continueMeetIndependentSchoolStandards": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "notMeetIndependentSchoolStandardsReason": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "continueComplyWithFireSafetyOrder": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "notComplyWithFireSafetyOrderReason": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "senMainstreamPupilPlaceChangeType": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "psedImpactMitigation": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "pupilEquityConsiderations": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "landTransactionProposalRequired": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "landTransactionProposalSubmitted": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "landTransactionProposalNotSubmittedReason": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "planningPermissionRequired": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "planningPermissionObtained": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "planningPermissionNotObtainedReason": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "fundingRequired": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "fundingSecured": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "fundingDetails": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "publicSectorEqualityDutyStatement": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "unlikelyDisproportionateImpact",
+          "impactsNotDisproportionateOnBalance",
+          "likelyDisproportionateImpact",
+          null
+        ]
+      },
+      "draftAdmissionsArrangementsFileIds": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "items": {
+          "type": "string"
+        }
+      },
+      "consultationEvidenceFileIds": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "items": {
+          "type": "string"
+        }
+      },
+      "noLocalAuthorityObjectionsEvidenceFileIds": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "items": {
+          "type": "string"
+        }
+      },
+      "religiousBodyConsentSecuredEvidenceFileIds": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "urn",
+      "applicationId",
+      "applicationReference",
+      "tier",
+      "typeOfSignificantChange",
+      "trustUkprn"
+    ]
+  }
+}
