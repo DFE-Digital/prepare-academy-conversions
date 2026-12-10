@@ -16,5 +16,6 @@ Current code references:
 ## Documents
 
 - [Flow and validation behavior](./flow-and-validation.md)
+- [Manual end-to-end test scenarios](./manual-e2e-test-scenarios.md)
 - [Troubleshooting and recovery](./troubleshooting.md)
 - [Versioned schema and mapping artifacts](./schemas/README.md)
