@@ -43,7 +43,7 @@ describe('Significant change task list', () => {
                         ]);
                     });
 
-                    cy.contains('a', 'Confirm project dates').should('be.visible');
+                    cy.contains('a', 'Decision and implementation dates').should('be.visible');
                     cy.contains('a', 'Public Sector Equality Duty').should('be.visible');
                     cy.contains('a', 'Local authority objections').should('be.visible');
                     cy.contains('a', 'Religious bodies').should('be.visible');

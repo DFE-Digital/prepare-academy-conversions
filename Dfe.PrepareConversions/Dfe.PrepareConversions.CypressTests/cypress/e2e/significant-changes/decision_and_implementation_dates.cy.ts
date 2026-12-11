@@ -1,7 +1,7 @@
 /// <reference types="cypress" />
 
 const projectId = 1;
-const confirmProjectDatesPath = `/significant-change/task-list/${projectId}/confirm-project-dates`;
+const confirmProjectDatesPath = `/significant-change/task-list/${projectId}/decision-and-implementation-dates`;
 
 const clearProjectDates = () => {
     cy.visit(confirmProjectDatesPath);
@@ -15,7 +15,7 @@ const clearProjectDates = () => {
 };
 
 const assertProjectDatesStatus = (status: string) => {
-    cy.contains('a', 'Confirm project dates').parents('li').find('strong').should('have.text', status);
+    cy.contains('a', 'Decision and implementation dates').parents('li').find('strong').should('have.text', status);
 };
 
 describe('Significant change confirm project dates', () => {
@@ -33,7 +33,7 @@ describe('Significant change confirm project dates', () => {
 
     it('shows In progress when only the proposed decision date is entered', () => {
         clearProjectDates();
-        cy.contains('a', 'Confirm project dates').click();
+        cy.contains('a', 'Decision and implementation dates').click();
         cy.getById('proposed-decision-date-day').type('21');
         cy.getById('proposed-decision-date-month').type('11');
         cy.getById('proposed-decision-date-year').type('2026');
@@ -44,7 +44,7 @@ describe('Significant change confirm project dates', () => {
 
     it('shows In progress when only the proposed change date is entered', () => {
         clearProjectDates();
-        cy.contains('a', 'Confirm project dates').click();
+        cy.contains('a', 'Decision and implementation dates').click();
         cy.getById('proposed-change-date-day').type('22');
         cy.getById('proposed-change-date-month').type('12');
         cy.getById('proposed-change-date-year').type('2026');
@@ -55,7 +55,7 @@ describe('Significant change confirm project dates', () => {
 
     it('shows Completed when both dates are entered', () => {
         clearProjectDates();
-        cy.contains('a', 'Confirm project dates').click();
+        cy.contains('a', 'Decision and implementation dates').click();
         cy.getById('proposed-decision-date-day').type('21');
         cy.getById('proposed-decision-date-month').type('11');
         cy.getById('proposed-decision-date-year').type('2026');
@@ -76,7 +76,7 @@ describe('Significant change confirm project dates', () => {
     partialDateCases.forEach(({ part, missingParts }) => {
         it(`shows validation when the proposed decision date only includes a ${part}`, () => {
             clearProjectDates();
-            cy.contains('a', 'Confirm project dates').click();
+            cy.contains('a', 'Decision and implementation dates').click();
             cy.getById(`proposed-decision-date-${part}`).type(part === 'year' ? '2026' : '21');
             cy.getByDataCy('select-common-submitbutton').click();
 
@@ -87,7 +87,7 @@ describe('Significant change confirm project dates', () => {
     partialDateCases.forEach(({ part, missingParts }) => {
         it(`shows validation when the proposed change date only includes a ${part}`, () => {
             clearProjectDates();
-            cy.contains('a', 'Confirm project dates').click();
+            cy.contains('a', 'Decision and implementation dates').click();
             cy.getById(`proposed-change-date-${part}`).type(part === 'year' ? '2026' : '21');
             cy.getByDataCy('select-common-submitbutton').click();
 

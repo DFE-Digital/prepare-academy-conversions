@@ -9,7 +9,7 @@ describe('Land Transaction Form', () => {
         cy.acceptCookies();
         cy.visit('/significant-change/project-list');
         cy.getById('school-name-0').click();
-        cy.contains('a', 'Land Transaction Application').click();
+        cy.contains('a', 'Land transaction application').click();
     };
 
     beforeEach(() => {
@@ -91,7 +91,7 @@ describe('Land Transaction Form', () => {
     });
 
     it('should show an accessible validation message for each unanswered question', () => {
-        cy.contains('button', 'Save and continue').click();
+        cy.contains('button', 'Save and return').click();
 
         cy.getById('LandTransactionApplication-error').should('be.visible').and('contain.text', 'Select an option');
         cy.getById('LandTransactionConsent-error').should('be.visible').and('contain.text', 'Select an option');
@@ -102,7 +102,7 @@ describe('Land Transaction Form', () => {
         cy.get('textarea[name="LandTransactionApplicationAdditionalInfo"]').should('be.visible').clear();
         cy.getByDataTest('land-transction-consent-fieldset').contains('label', 'No').click();
         cy.get('textarea[name="LandTransactionConsentAdditionalInfo"]').should('be.visible').clear();
-        cy.contains('button', 'Save and continue').click();
+        cy.contains('button', 'Save and return').click();
 
         cy.getById('LandTransactionApplicationAdditionalInfo-error')
             .should('be.visible')
@@ -120,11 +120,10 @@ describe('Land Transaction Form', () => {
         cy.getByDataTest('land-transction-consent-fieldset').contains('label', 'No').click();
         cy.get('textarea[name="LandTransactionConsentAdditionalInfo"]').should('be.visible').clear();
         cy.get('textarea[name="LandTransactionConsentAdditionalInfo"]').type('Consent details');
-        cy.getById('LandTransactionSupportingEvidence').type(
-            'https://educationgovuk.sharepoint.com/sites/land-transaction/evidence'
-        );
+        cy.getByDataTest('supporting-evidence').clear();
+        cy.getByDataTest('supporting-evidence').type('https://educationgovuk.sharepoint.com/sites/satellite/evidence');
 
-        cy.contains('button', 'Save and continue').click();
+        cy.contains('button', 'Save and return').click();
         cy.urlPath().should('match', TASK_LIST_URL);
     });
 
@@ -132,7 +131,7 @@ describe('Land Transaction Form', () => {
         cy.getByDataTest('land-transction-application-fieldset').contains('label', 'Yes').click();
         cy.getByDataTest('land-transction-consent-fieldset').contains('label', 'Not Applicable').click();
 
-        cy.contains('button', 'Save and continue').click();
+        cy.contains('button', 'Save and return').click();
         cy.urlPath().should('match', TASK_LIST_URL);
     });
 

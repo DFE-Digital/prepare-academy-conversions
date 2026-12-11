@@ -57,8 +57,8 @@ describe('Significant change - consultation', () => {
             significantChangeConsultationDuration.selectNo().save();
 
             significantChangeConsultationDuration
-                .verifyErrorSummaryContains('Add details')
-                .verifyInlineError('ConsultationDurationNotMetReason', 'Add details');
+                .verifyErrorSummaryContains('Add a reason')
+                .verifyInlineError('ConsultationDurationNotMetReason', 'Add a reason');
 
             significantChangeConsultationDuration.selectNo().enterReason('Consultation ran for two weeks only').save();
 

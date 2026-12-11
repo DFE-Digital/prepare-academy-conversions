@@ -27,13 +27,13 @@ public class SignificantChangeTaskListBuilderTests
    }
 
    [Theory]
-   [InlineData(1, "key-project-dates", "Key project dates", new[] { "confirm-project-dates" })]
+   [InlineData(1, "key-project-dates", "Key project dates", new[] { "decision-and-implementation-dates" })]
    [InlineData(2, "admissions-variation", "Admissions variation", new[] { "admissions-variation-details" })]
    [InlineData(3, "consultation-details", "Consultation details", new[] { "consultation", "local-authority-objections", "religious-bodies", "other-stakeholder-engagement" })]
    [InlineData(4, "academy-performance", "Academy performance", new[] { "ofsted" })]
    [InlineData(5, "sen-considerations", "SEN and alternative provision considerations", new[] { "impact-on-sen-provision", "local-sen-plans", "satellite-site-arrangement", "special-school-satellite-site-considerations", "mainstream-school-satellite-considerations", "trust-experience-and-governance", "specialist-base-considerations", "academy-performance-concerns" })]
    [InlineData(6, "public-sector-equality-duty", "Public Sector Equality Duty", new[] { "public-sector-equality-duty" })]
-   [InlineData(7, "land-transaction-application-and-planning-permission", "Land transaction application and planning permission", new[] { "planning-permission", "land-transaction-application" })]
+   [InlineData(7, "land-transaction-application-and-planning-permission", "Land transaction application and planning permission", new[] {"land-transaction-application", "planning-permission" })]
    [InlineData(8, "financial-details", "Financial details", new[] { "funding", "fha-risks-or-issues-raised" })]
    [InlineData(9, "high-quality-trust-framework", "High Quality Trust Framework", new[] { "hqtf-consideration" })]
    [InlineData(10, "clearance-and-recommendations", "Clearance and recommendations", new[] { "significant-change-recommendation", "admissions-variation-recommendation", "clearance-details" })]
@@ -172,10 +172,10 @@ public class SignificantChangeTaskListBuilderTests
 
    [Theory]
    [MemberData(nameof(StatusCases))]
-   public void Build_maps_confirm_project_dates_status_to_task_status(SignificantChangeTaskStatus taskStatus, string expectedTaskStatus)
+   public void Build_maps_decision_and_implementation_dates_status_to_task_status(SignificantChangeTaskStatus taskStatus, string expectedTaskStatus)
    {
       const string sectionKey = "key-project-dates";
-      const string taskKey = "confirm-project-dates";
+      const string taskKey = "decision-and-implementation-dates";
 
       SignificantChangeProjectViewBaseModel project = BuildProject(p => p.ProjectDatesStatus = taskStatus);
       SignificantChangeTaskListViewModel result = SignificantChangeTaskListBuilder.Build(project);
