@@ -7,7 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-namespace Dfe.PrepareConversions.Pages.SignificantChange.TaskList.ConfirmProjectDates;
+namespace Dfe.PrepareConversions.Pages.SignificantChange.TaskList.DecisionAndImplementationDates;
 
 public class IndexModel(ISignificantChangeProjectRepository repository, ErrorService errorService) : BaseSignificantChangeTaskPageModel(repository), IDateValidationMessageProvider
 {
@@ -19,7 +19,7 @@ public class IndexModel(ISignificantChangeProjectRepository repository, ErrorSer
    [BindProperty(Name = "proposed-change-date", BinderType = typeof(DateInputModelBinder))]
    public DateTime? ProposedChangeDate { get; set; }
 
-   protected override string TaskTitle => "Confirm project dates";
+   protected override string TaskTitle => "Decision and implementation dates";
 
    public override async Task<IActionResult> OnGetAsync(int id)
    {

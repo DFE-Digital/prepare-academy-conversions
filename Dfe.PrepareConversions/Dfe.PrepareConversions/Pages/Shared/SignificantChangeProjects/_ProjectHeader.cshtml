@@ -1,3 +1,4 @@
+@using Dfe.Academisation.ExtensionMethods
 @model SignificantChangeProjectViewBaseModel
 
 <div class="govuk-grid-row" data-test="significant-change-project-header">
@@ -8,29 +9,32 @@
       </h1>
 </div>
 
-<div class="govuk-grid-column-full">
-   <p class="govuk-body govuk-!-margin-bottom-1">
-      Route: @Model.TypeOfSignificantChange
-   </p>
-   <p class="govuk-body govuk-!-margin-bottom-1">
-      Tier: @Model.Tier
-   </p>
-   <p class="govuk-body govuk-!-margin-bottom-1">
-      Project owner: <stringsummary value="@Model.AssignedUser?.FullName"></stringsummary>
-      <a class="govuk-link govuk-!-padding-left-50" asp-page="@Links.SignificantChange.SignificantChangeProjectAssignment.Page" asp-route-id="@Model.Id">Change</a>
-   </p>
-   <p class="govuk-body govuk-!-margin-bottom-1">
-      Regions Group clearance: <stringsummary value="@Model.RegionsGroupClearance"></stringsummary>
-      <a class="govuk-link govuk-!-padding-left-50" asp-page="@Links.SignificantChange.ClearanceDetails.Page" asp-route-id="@Model.Id" asp-fragment="RegionsGroupClearance">Change<span class="govuk-visually-hidden"> Regions Group clearance</span></a>
-   </p>
-   <p class="govuk-body govuk-!-margin-bottom-5">
-      Trust Regulation (formerly known as SFSO) clearance: <stringsummary value="@Model.TrustRegulationClearance"></stringsummary>
-      <a class="govuk-link govuk-!-padding-left-50" asp-page="@Links.SignificantChange.ClearanceDetails.Page" asp-route-id="@Model.Id" asp-fragment="TrustRegulationClearance">Change<span class="govuk-visually-hidden"> Trust Regulation clearance</span></a>
-   </p>
-   <p class="govuk-!-margin-top-0  govuk-!-margin-bottom-5">
-      <strong class="govuk-tag govuk-tag--@Model.StatusColour" id="project-status-@Model.Id">@Model.Status</strong>
-   </p>
-</div>
+   <div class="govuk-grid-column-full">
+      <p class="govuk-body govuk-!-margin-bottom-1">
+         Trust: @Model.TrustName.ToTitleCase() (@Model.TrustUkprn)
+      </p>
+      <p class="govuk-body govuk-!-margin-bottom-1">
+         Tier: @Model.Tier
+      </p>
+      <p class="govuk-body govuk-!-margin-bottom-1">
+         Type: @Model.TypeOfSignificantChange
+      </p>
+      <p class="govuk-body govuk-!-margin-bottom-1">
+         Project owner: <stringsummary value="@Model.AssignedUser?.FullName"></stringsummary>
+         <a class="govuk-link govuk-!-padding-left-50" asp-page="@Links.SignificantChange.SignificantChangeProjectAssignment.Page" asp-route-id="@Model.Id">Change</a>
+      </p>
+      <p class="govuk-body govuk-!-margin-bottom-1">
+         Regions Group clearance: <stringsummary value="@Model.RegionsGroupClearance"></stringsummary>
+         <a class="govuk-link govuk-!-padding-left-50" asp-page="@Links.SignificantChange.ClearanceDetails.Page" asp-route-id="@Model.Id" asp-fragment="RegionsGroupClearance">Change<span class="govuk-visually-hidden"> Regions Group clearance</span></a>
+      </p>
+      <p class="govuk-body govuk-!-margin-bottom-5">
+         Trust Regulation (formerly known as SFSO) clearance: <stringsummary value="@Model.TrustRegulationClearance"></stringsummary>
+         <a class="govuk-link govuk-!-padding-left-50" asp-page="@Links.SignificantChange.ClearanceDetails.Page" asp-route-id="@Model.Id" asp-fragment="TrustRegulationClearance">Change<span class="govuk-visually-hidden"> Trust Regulation clearance</span></a>
+      </p>
+      <p class="govuk-!-margin-top-0  govuk-!-margin-bottom-5">
+         <strong class="govuk-tag govuk-tag--@Model.StatusColour" id="project-status-@Model.Id">@Model.Status</strong>
+      </p>
+   </div>
 
    <div class="govuk-grid-column-full">
       <partial name="Shared/SignificantChangeProjects/_SubMenu" model="@Model"/>

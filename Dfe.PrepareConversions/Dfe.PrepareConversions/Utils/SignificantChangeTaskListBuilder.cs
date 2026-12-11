@@ -31,10 +31,10 @@ public static class SignificantChangeTaskListBuilder
          displayOrder,
          [
             new SignificantChangeTaskDefinition(
-               "confirm-project-dates",
-               "Confirm project dates",
+               "decision-and-implementation-dates",
+               "Decision and implementation dates",
                1,
-               Links.SignificantChange.ConfirmProjectDates,
+               Links.SignificantChange.DecisionAndImplementationDates,
                project => GetTaskStatus(project.ProjectDatesStatus))
          ]
       );
@@ -193,17 +193,17 @@ public static class SignificantChangeTaskListBuilder
          displayOrder,
          [
             new SignificantChangeTaskDefinition(
-               "planning-permission",
-               "Planning Permission",
-               1,
-               Links.SignificantChange.PlanningPermission,
-               project => GetTaskStatus(project.PlanningPermissionTaskStatus)),
-            new SignificantChangeTaskDefinition(
                "land-transaction-application",
-               "Land Transaction Application",
-               2,
+               "Land transaction application",
+               1,
                Links.SignificantChange.LandTransactionConsent,
-               project => GetTaskStatus(project.LandTransactionTaskStatus))
+               project => GetTaskStatus(project.LandTransactionTaskStatus)),
+            new SignificantChangeTaskDefinition(
+               "planning-permission",
+               "Planning permission",
+               2,
+               Links.SignificantChange.PlanningPermission,
+               project => GetTaskStatus(project.PlanningPermissionTaskStatus))
          ]
       );
    }
@@ -263,7 +263,7 @@ public static class SignificantChangeTaskListBuilder
                project => GetTaskStatus(project.RecommendationStatus)),
             new SignificantChangeTaskDefinition(
                "admissions-variation-recommendation",
-               "Admission Variation recommendation",
+               "Admissions variation recommendation",
                2,
                Links.SignificantChange.AdmissionsVariationRecommendation,
                project => GetTaskStatus(project.AdmissionsVariationRecommendationStatus)),

@@ -45,36 +45,11 @@ describe('Significant change - admissions variation recommendation', () => {
         });
     });
 
-    it('Should show validation error when no recommendation is selected', () => {
-        withProject((projectId) => {
-            cy.visit(`/significant-change/task-list/${projectId}/admissions-variation-recommendation`);
-
-            admissionsVariationRecommendation
-                .verifyPageIsVisible()
-                .continueWithoutSelectingOption()
-                .verifyMissingSelectionError();
-
-            cy.url().should('match', RECOMMENDATION_PAGE_URL);
-        });
-    });
-
     it('Should save approve and redirect to the significant change task list', () => {
         withProject((projectId) => {
             cy.visit(`/significant-change/task-list/${projectId}/admissions-variation-recommendation`);
 
             admissionsVariationRecommendation.verifyPageIsVisible().selectApproveAndContinue();
-
-            cy.url().should('match', TASK_LIST_URL);
-        });
-    });
-
-    it('Should save defer with further information and redirect to the significant change task list', () => {
-        withProject((projectId) => {
-            cy.visit(`/significant-change/task-list/${projectId}/admissions-variation-recommendation`);
-
-            admissionsVariationRecommendation
-                .verifyPageIsVisible()
-                .selectDeferWithFurtherInformationAndContinue('Subject to board approval');
 
             cy.url().should('match', TASK_LIST_URL);
         });

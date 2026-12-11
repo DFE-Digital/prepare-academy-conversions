@@ -24,7 +24,7 @@ public class PlanningPermissionIntegrationTests(IntegrationTestingWebApplication
 
       await OpenAndConfirmPathAsync($"/significant-change/task-list/{project.Id}/planning-permission");
 
-      Document.QuerySelector<IHtmlHeadingElement>("h1")!.TextContent.Trim().Should().Be("Planning Permission");
+      Document.QuerySelector<IHtmlHeadingElement>("h1")!.TextContent.Trim().Should().Be("Planning permission");
       Document.QuerySelector<IHtmlInputElement>("#planning-permission-no")!.IsChecked.Should().BeTrue();
       Document.QuerySelector<IHtmlTextAreaElement>("[data-test='planning-permission-additional-information']")!.Value
          .Should().Be("Planning permission decision is pending");

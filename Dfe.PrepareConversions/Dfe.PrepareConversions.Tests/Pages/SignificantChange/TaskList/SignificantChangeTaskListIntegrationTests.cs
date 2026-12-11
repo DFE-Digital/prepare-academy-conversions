@@ -107,15 +107,15 @@ public class SignificantChangeTaskListIntegrationTests(IntegrationTestingWebAppl
       religiousBodyConsultationLink.GetAttribute("href").Should().Contain($"/significant-change/task-list/{project.Id}/religious-bodies");
 
       var planningPermissionLink = Document.QuerySelectorAll("a")
-         .SingleOrDefault(a => a.TextContent != null && a.TextContent.Contains("Planning Permission"));
+         .SingleOrDefault(a => a.TextContent != null && a.TextContent.Contains("Planning permission"));
 
       planningPermissionLink.Should().NotBeNull();
       planningPermissionLink.GetAttribute("href").Should().Contain($"/significant-change/task-list/{project.Id}/planning-permission");
-      var confirmProjectDatesLink = Document.QuerySelectorAll("a")
-         .SingleOrDefault(a => a.TextContent != null && a.TextContent.Contains("Confirm project dates"));
-
-      confirmProjectDatesLink.Should().NotBeNull();
-      confirmProjectDatesLink.GetAttribute("href").Should().Contain($"/significant-change/task-list/{project.Id}/confirm-project-dates");
+      
+      var decisionAndImplementationDates = Document.QuerySelectorAll("a")
+         .SingleOrDefault(a => a.TextContent != null && a.TextContent.Contains("Decision and implementation dates"));
+      decisionAndImplementationDates.Should().NotBeNull();
+      decisionAndImplementationDates.GetAttribute("href").Should().Contain($"/significant-change/task-list/{project.Id}/decision-and-implementation-dates");
 
       var ofstedLink = Document.QuerySelectorAll("a")
          .SingleOrDefault(a => a.TextContent != null && a.TextContent.Trim() == "Ofsted");
@@ -146,7 +146,7 @@ public class SignificantChangeTaskListIntegrationTests(IntegrationTestingWebAppl
          .Should().Contain("Not started");
 
       var landTransactionLink = Document.QuerySelectorAll("a")
-         .SingleOrDefault(a => a.TextContent != null && a.TextContent.Contains("Land Transaction Application"));
+         .SingleOrDefault(a => a.TextContent != null && a.TextContent.Contains("Land transaction application"));
 
       landTransactionLink.Should().NotBeNull();
       landTransactionLink.GetAttribute("href").Should().Contain($"/significant-change/task-list/{project.Id}/land-transaction");
@@ -196,7 +196,7 @@ public class SignificantChangeTaskListIntegrationTests(IntegrationTestingWebAppl
       fhaRisksOrIssuesRaisedStatusTag.TextContent.Should().Contain("Not started");
 
       var recommendationLink = Document.QuerySelectorAll("a")
-         .SingleOrDefault(a => a.TextContent != null && a.TextContent.Contains("Admission Variation recommendation"));
+         .SingleOrDefault(a => a.TextContent != null && a.TextContent.Contains("Admissions variation recommendation"));
 
       recommendationLink.Should().NotBeNull();
       recommendationLink.GetAttribute("href").Should().Contain($"/significant-change/task-list/{project.Id}/admissions-variation-recommendation");
