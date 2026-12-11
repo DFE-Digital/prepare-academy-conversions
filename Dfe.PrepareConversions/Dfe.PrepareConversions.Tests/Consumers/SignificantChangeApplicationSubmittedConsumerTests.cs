@@ -43,7 +43,7 @@ public class SignificantChangeApplicationSubmittedConsumerTests
       CreateSignificantProjectCommand expectedCommand = new(123456, 1, "TypeOfSignificantChange A", "10001234", "ID_APP_123", "APP_REF_123")
       {
          SourceMessageId = messageId.ToString(),
-         SourceMessageSchemaVersion = string.Empty,
+         SourceMessageSchemaVersion = null,
          SubmittedByUserId = submittedByUserId,
          SubmittedByEmail = "test.user@education.gov.uk",
          SubmittedByFullName = "Test User",
@@ -270,6 +270,52 @@ public class SignificantChangeApplicationSubmittedConsumerTests
    }
 
    [Fact]
+   public async Task Consume_maps_empty_optional_strings_to_null()
+   {
+      CreateSignificantProjectCommand? capturedCommand = null;
+      var repository = new Mock<ISignificantChangeProjectRepository>();
+      repository
+         .Setup(x => x.CreateProject(It.IsAny<CreateSignificantProjectCommand>()))
+         .Callback<CreateSignificantProjectCommand>(command => capturedCommand = command)
+         .ReturnsAsync(new ApiResponse<SignificantChangeProjectResponse>(HttpStatusCode.Created, BuildProjectResponse()));
+
+      var correlationContext = new Mock<ICorrelationContext>();
+      var logger = new Mock<ILogger<SignificantChangeApplicationSubmittedConsumer>>();
+
+      var sut = new SignificantChangeApplicationSubmittedConsumer(repository.Object, correlationContext.Object, logger.Object);
+      var context = BuildContext(new SchemaEventEnvelope
+      {
+         MessageType = "SignificantChangeApplicationSubmitted",
+         TopicName = "significant-change-application-submitted",
+         Payload = new SchemaEventPayload
+         {
+            ApplicationId = "ID_APP_126",
+            ApplicationReference = "APP_REF_126",
+            Urn = "654323",
+            TrustUkprn = "10009997",
+            Tier = 1,
+            ConsultationOutcomesSummary = "",
+            SpecialistBasePupilOutcomesAndProgress = "",
+            PublicSectorEqualityDutyStatement = ""
+         },
+         Metadata = new SchemaEventMetadata
+         {
+            SubmittedByEmail = "",
+            SubmittedByFullName = ""
+         }
+      });
+
+      await sut.Consume(context.Object);
+
+      Assert.NotNull(capturedCommand);
+      Assert.Null(capturedCommand.SubmittedByEmail);
+      Assert.Null(capturedCommand.SubmittedByFullName);
+      Assert.Null(capturedCommand.ConsultationOutcomesSummary);
+      Assert.Null(capturedCommand.SpecialistBasePupilOutcomesAndProgress);
+      Assert.Null(capturedCommand.PublicSectorEqualityDutyStatement);
+   }
+
+   [Fact]
    public async Task Consume_throws_when_academisation_api_does_not_create_project()
    {
       var repository = new Mock<ISignificantChangeProjectRepository>();
@@ -328,8 +374,8 @@ public class SignificantChangeApplicationSubmittedConsumerTests
             command.ApplicationId == "ID_APP_124" &&
             command.ApplicationReference == "APP_REF_124" &&
             command.SubmittedByUserId == null &&
-            command.SubmittedByEmail == string.Empty &&
-            command.SubmittedByFullName == string.Empty &&
+            command.SubmittedByEmail == null &&
+            command.SubmittedByFullName == null &&
             command.SubmittedOn == null)), Times.Once);
    }
 

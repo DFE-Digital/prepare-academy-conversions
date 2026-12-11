@@ -12,11 +12,23 @@ public class SignificantChangeNarrativeTextNormalizerTests
    [InlineData("First line<br/>Second line", "First line\nSecond line")]
    [InlineData("First line<br />Second line", "First line\nSecond line")]
    [InlineData("First line<BR />Second line", "First line\nSecond line")]
+   [InlineData("First line&lt;br&gt;Second line", "First line\nSecond line")]
+   [InlineData("First line&lt;BR /&gt;Second line", "First line\nSecond line")]
    public void Normalize_replaces_html_line_break_tags(string input, string expected)
    {
       string? result = SignificantChangeNarrativeTextNormalizer.Normalize(input);
 
       Assert.Equal(expected, result);
+   }
+
+   [Fact]
+   public void Normalize_preserves_multiple_paragraph_breaks()
+   {
+      const string input = "Paragraph one&lt;br /&gt;&lt;br /&gt;Paragraph two&lt;br /&gt;&lt;br /&gt;Paragraph three";
+
+      string? result = SignificantChangeNarrativeTextNormalizer.Normalize(input);
+
+      Assert.Equal("Paragraph one\n\nParagraph two\n\nParagraph three", result);
    }
 
    [Fact]
