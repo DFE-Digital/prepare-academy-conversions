@@ -28,7 +28,6 @@ class AdmissionsVariationRecommendation extends BasePage {
         return this;
     }
 
-
     public continueWithoutSelectingOption(): this {
         cy.getByDataCy(this.selectors.saveAndContinueBtn).click();
         return this;
