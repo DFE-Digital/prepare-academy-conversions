@@ -240,6 +240,7 @@ public class Startup
 
       string significantChangeSubscriptionName = Configuration["ServiceBusSubscription:SignificantChangeApplicationSubmitted"];
       bool enableSignificantChangeSubscriber = Configuration.GetValue("ServiceBusSubscription:EnableSignificantChangeApplicationSubmittedSubscriber", true);
+
       if (string.IsNullOrWhiteSpace(significantChangeSubscriptionName))
       {
          significantChangeSubscriptionName = "prepare-significant-change-application-submitted";

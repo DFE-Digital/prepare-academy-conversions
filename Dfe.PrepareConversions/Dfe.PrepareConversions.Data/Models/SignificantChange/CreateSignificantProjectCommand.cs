@@ -85,4 +85,5 @@ public record CreateSignificantProjectCommand(
    public bool? FundingRequired { get; init; }
    public bool? FundingSecured { get; init; }
    public string? FundingDetails { get; init; }
+   public List<SignificantChangeSupplementaryImportIssue>? SupplementaryImportWarnings { get; init; }
 }

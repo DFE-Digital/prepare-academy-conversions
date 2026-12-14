@@ -1,3 +1,5 @@
+#nullable enable
+
 using Dfe.Academisation.CorrelationIdMiddleware;
 using Dfe.PrepareConversions.Data;
 using Dfe.PrepareConversions.Data.Models.SignificantChange;
@@ -7,7 +9,9 @@ using MassTransit;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Logging;
 using System;
+using System.Collections.Generic;
 using System.Net;
+using System.Text.Json;
 using System.Threading.Tasks;
 
 namespace Dfe.PrepareConversions.Consumers;
@@ -50,6 +54,23 @@ public class SignificantChangeApplicationSubmittedConsumer(
       try
       {
          var resolvedPayload = ParsePayload(message.Payload);
+         List<SignificantChangeSupplementaryImportIssue> supplementaryImportWarnings = new();
+         List<string>? draftAdmissionsArrangementsFileIds = ExtractFileIdsFromCollection(
+            message.Payload?.DraftAdmissionsArrangementsFiles ?? BuildLegacyFileCollection(message.Payload?.DraftAdmissionsArrangementsFileIds),
+            "draftAdmissionsArrangementsFiles",
+            supplementaryImportWarnings);
+         List<string>? consultationEvidenceFileIds = ExtractFileIdsFromCollection(
+            message.Payload?.ConsultationEvidenceFiles ?? BuildLegacyFileCollection(message.Payload?.ConsultationEvidenceFileIds),
+            "consultationEvidenceFiles",
+            supplementaryImportWarnings);
+         List<string>? noLocalAuthorityObjectionsEvidenceFileIds = ExtractFileIdsFromCollection(
+            message.Payload?.NoLocalAuthorityObjectionsEvidenceFiles ?? BuildLegacyFileCollection(message.Payload?.NoLocalAuthorityObjectionsEvidenceFileIds),
+            "noLocalAuthorityObjectionsEvidenceFiles",
+            supplementaryImportWarnings);
+         List<string>? religiousBodyConsentSecuredEvidenceFileIds = ExtractFileIdsFromCollection(
+            message.Payload?.ReligiousBodyConsentSecuredEvidenceFiles ?? BuildLegacyFileCollection(message.Payload?.ReligiousBodyConsentSecuredEvidenceFileIds),
+            "religiousBodyConsentSecuredEvidenceFiles",
+            supplementaryImportWarnings);
 
          var command = new CreateSignificantProjectCommand(
             Urn: resolvedPayload.Urn,
@@ -61,27 +82,27 @@ public class SignificantChangeApplicationSubmittedConsumer(
          {
             SourceMessageId = context.MessageId?.ToString(),
             SourceMessageSchemaVersion = NullIfWhiteSpace(message.Version),
-            SubmittedByUserId = message.Metadata?.SubmittedByUserId,
-            SubmittedByEmail = NullIfWhiteSpace(message.Metadata?.SubmittedByEmail),
-            SubmittedByFullName = NullIfWhiteSpace(message.Metadata?.SubmittedByFullName),
-            SubmittedOn = message.Metadata?.SubmittedOn,
+            SubmittedByUserId = message.Payload?.SubmittedByUserId,
+            SubmittedByEmail = NullIfWhiteSpace(message.Payload?.SubmittedByEmail),
+            SubmittedByFullName = NullIfWhiteSpace(message.Payload?.SubmittedByFullName),
+            SubmittedOn = message.Payload?.SubmittedOn,
             SignificantChangeDate = message.Payload?.SignificantChangeDate,
             SignificantChangeAlreadyMade = message.Payload?.SignificantChangeAlreadyMade,
             RequestAdmissionsVariation = message.Payload?.RequestAdmissionsVariation,
             ProposedAdmissionsChanges = NormalizeOptionalNarrative(message.Payload?.ProposedAdmissionsChanges),
-            DraftAdmissionsArrangementsFileIds = message.Payload?.DraftAdmissionsArrangementsFileIds,
+            DraftAdmissionsArrangementsFileIds = draftAdmissionsArrangementsFileIds,
             NewSixthFormWithoutExternalPan = message.Payload?.NewSixthFormWithoutExternalPan,
             ThreeWeekConsultationCompleted = message.Payload?.ThreeWeekConsultationCompleted,
             ConsultationStartDate = message.Payload?.ConsultationStartDate,
             ConsultationEndDate = message.Payload?.ConsultationEndDate,
             ConsultationOutcomesSummary = NormalizeOptionalNarrative(message.Payload?.ConsultationOutcomesSummary),
-            ConsultationEvidenceFileIds = message.Payload?.ConsultationEvidenceFileIds,
+            ConsultationEvidenceFileIds = consultationEvidenceFileIds,
             LocalAuthorityRaisedAnyObjections = message.Payload?.LocalAuthorityRaisedAnyObjections,
             LocalAuthorityObjections = NormalizeOptionalNarrative(message.Payload?.LocalAuthorityObjections),
-            NoLocalAuthorityObjectionsEvidenceFileIds = message.Payload?.NoLocalAuthorityObjectionsEvidenceFileIds,
+            NoLocalAuthorityObjectionsEvidenceFileIds = noLocalAuthorityObjectionsEvidenceFileIds,
             ReligiousBodyConsentRequired = message.Payload?.ReligiousBodyConsentRequired,
             ReligiousBodyConsentSecured = message.Payload?.ReligiousBodyConsentSecured,
-            ReligiousBodyConsentSecuredEvidenceFileIds = message.Payload?.ReligiousBodyConsentSecuredEvidenceFileIds,
+            ReligiousBodyConsentSecuredEvidenceFileIds = religiousBodyConsentSecuredEvidenceFileIds,
             ReligiousBodyConsentNotSecuredReason = NormalizeOptionalNarrative(message.Payload?.ReligiousBodyConsentNotSecuredReason),
             RemovingSixthForm = NormalizeOptionalNarrative(message.Payload?.RemovingSixthForm),
             SpecialistBaseParentalEngagement = NormalizeOptionalNarrative(message.Payload?.SpecialistBaseParentalEngagement),
@@ -130,7 +151,8 @@ public class SignificantChangeApplicationSubmittedConsumer(
             PlanningPermissionNotObtainedReason = NormalizeOptionalNarrative(message.Payload?.PlanningPermissionNotObtainedReason),
             FundingRequired = message.Payload?.FundingRequired,
             FundingSecured = message.Payload?.FundingSecured,
-            FundingDetails = NormalizeOptionalNarrative(message.Payload?.FundingDetails)
+            FundingDetails = NormalizeOptionalNarrative(message.Payload?.FundingDetails),
+            SupplementaryImportWarnings = supplementaryImportWarnings
          };
 
          ApiResponse<SignificantChangeProjectResponse> response = await significantChangeProjectRepository.CreateProject(command);
@@ -142,7 +164,9 @@ public class SignificantChangeApplicationSubmittedConsumer(
 
          if (isInformationEnabled)
          {
-            string applicationReference = message.Payload?.ApplicationReference ?? message.Metadata?.ApplicationReference;
+            string applicationReference = message.Payload?.ApplicationReference
+               ?? message.Metadata?.ApplicationReference
+               ?? "<unknown>";
 
             logger.LogInformation(
                "Created significant change project for application reference {ApplicationReference}, template {TemplateId}, urn {Urn}",
@@ -216,6 +240,95 @@ public class SignificantChangeApplicationSubmittedConsumer(
       bool topicMatches = string.Equals(message.TopicName, ExpectedTopicName, StringComparison.OrdinalIgnoreCase);
 
       return messageTypeMatches || topicMatches;
+   }
+
+   private static List<string>? ExtractFileIdsFromCollection(
+      JsonElement? collection,
+      string propertyName,
+      List<SignificantChangeSupplementaryImportIssue> supplementaryImportWarnings)
+   {
+      if (!collection.HasValue || collection.Value.ValueKind is JsonValueKind.Null or JsonValueKind.Undefined)
+      {
+         return null;
+      }
+
+      if (collection.Value.ValueKind != JsonValueKind.Array)
+      {
+         supplementaryImportWarnings.Add(new SignificantChangeSupplementaryImportIssue(
+            propertyName,
+            "INVALID_FILE_COLLECTION",
+            $"{propertyName} must be an array."));
+         return null;
+      }
+
+      List<string> fileIds = [];
+      int index = 0;
+      foreach (JsonElement element in collection.Value.EnumerateArray())
+      {
+         string? rawId = TryExtractRawFileId(element);
+         if (string.IsNullOrWhiteSpace(rawId))
+         {
+            supplementaryImportWarnings.Add(new SignificantChangeSupplementaryImportIssue(
+               $"{propertyName}[{index}]",
+               "MISSING_FILE_ID",
+               "File entry is missing id/Id."));
+            index++;
+            continue;
+         }
+
+         if (!Guid.TryParse(rawId, out _))
+         {
+            supplementaryImportWarnings.Add(new SignificantChangeSupplementaryImportIssue(
+               $"{propertyName}[{index}]",
+               "INVALID_FILE_ID",
+               $"File id '{rawId}' is not a valid GUID."));
+            index++;
+            continue;
+         }
+
+         fileIds.Add(rawId);
+         index++;
+      }
+
+      return fileIds;
+   }
+
+   private static string? TryExtractRawFileId(JsonElement element)
+   {
+      if (element.ValueKind == JsonValueKind.String)
+      {
+         return element.GetString();
+      }
+
+      if (element.ValueKind != JsonValueKind.Object)
+      {
+         return null;
+      }
+
+      foreach (JsonProperty property in element.EnumerateObject())
+      {
+         if (!string.Equals(property.Name, "id", StringComparison.OrdinalIgnoreCase))
+         {
+            continue;
+         }
+
+         return property.Value.ValueKind == JsonValueKind.String
+            ? property.Value.GetString()
+            : property.Value.ToString();
+      }
+
+      return null;
+   }
+
+   private static JsonElement? BuildLegacyFileCollection(IReadOnlyCollection<string>? fileIds)
+   {
+      if (fileIds is null)
+      {
+         return null;
+      }
+
+      string json = JsonSerializer.Serialize(fileIds);
+      return JsonSerializer.Deserialize<JsonElement>(json);
    }
 
    private void SetCorrelationId(ConsumeContext context, ICorrelationContext correlationContext)

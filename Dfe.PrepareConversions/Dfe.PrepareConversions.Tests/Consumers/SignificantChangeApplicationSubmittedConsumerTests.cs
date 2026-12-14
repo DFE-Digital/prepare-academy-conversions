@@ -14,6 +14,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Text.Json;
 using System.Threading.Tasks;
 using Xunit;
 
@@ -29,10 +30,10 @@ public class SignificantChangeApplicationSubmittedConsumerTests
       DateOnly significantChangeDate = new(2026, 10, 5);
       DateOnly consultationStartDate = new(2026, 10, 1);
       DateOnly consultationEndDate = new(2026, 10, 22);
-      List<string> draftAdmissionsArrangementsFileIds = new() { "file-001", "file-005" };
-      List<string> consultationEvidenceFileIds = new() { "file-002" };
-      List<string> noLocalAuthorityObjectionsEvidenceFileIds = new() { "file-003", "file-006", "file-007" };
-      List<string> religiousBodyConsentSecuredEvidenceFileIds = new() { "file-004" };
+      List<string> draftAdmissionsArrangementsFileIds = new() { "11111111-1111-4111-8111-111111111111", "22222222-2222-4222-8222-222222222222" };
+      List<string> consultationEvidenceFileIds = new() { "33333333-3333-4333-8333-333333333333" };
+      List<string> noLocalAuthorityObjectionsEvidenceFileIds = new() { "44444444-4444-4444-8444-444444444444", "55555555-5555-4555-8555-555555555555", "66666666-6666-4666-8666-666666666666" };
+      List<string> religiousBodyConsentSecuredEvidenceFileIds = new() { "77777777-7777-4777-8777-777777777777" };
       Guid messageId = Guid.Parse("5A0DA3A2-E4D0-4EC9-BCA4-D0A3932AFA7A");
 
       var repository = new Mock<ISignificantChangeProjectRepository>();
@@ -221,8 +222,8 @@ public class SignificantChangeApplicationSubmittedConsumerTests
    [Theory]
    [InlineData(null, null)]
    [InlineData(new string[] { }, "unlikelyDisproportionateImpact")]
-   [InlineData(new[] { "file-001" }, "impactsNotDisproportionateOnBalance")]
-   [InlineData(new[] { "file-001", "file-002", "file-003" }, "likelyDisproportionateImpact")]
+   [InlineData(new[] { "11111111-1111-4111-8111-111111111111" }, "impactsNotDisproportionateOnBalance")]
+   [InlineData(new[] { "11111111-1111-4111-8111-111111111111", "22222222-2222-4222-8222-222222222222", "33333333-3333-4333-8333-333333333333" }, "likelyDisproportionateImpact")]
    public async Task Consume_maps_file_id_lists_and_psed_statement(string[]? fileIds, string? psedStatement)
    {
       CreateSignificantProjectCommand? capturedCommand = null;
@@ -706,12 +707,77 @@ public class SignificantChangeApplicationSubmittedConsumerTests
       Assert.Equal("Schema event payload tier is invalid.", ex.InnerException?.Message);
    }
 
+   [Fact]
+   public async Task Consume_prefers_submitter_metadata_from_payload()
+   {
+      CreateSignificantProjectCommand? capturedCommand = null;
+      var repository = new Mock<ISignificantChangeProjectRepository>();
+      repository.Setup(x => x.CreateProject(It.IsAny<CreateSignificantProjectCommand>()))
+         .Callback<CreateSignificantProjectCommand>(command => capturedCommand = command)
+         .ReturnsAsync(new ApiResponse<SignificantChangeProjectResponse>(HttpStatusCode.Created, BuildProjectResponse()));
+
+      var correlationContext = new Mock<ICorrelationContext>();
+      var logger = new Mock<ILogger<SignificantChangeApplicationSubmittedConsumer>>();
+
+      Guid payloadUserId = Guid.Parse("d95d8254-cf97-4ce8-83e4-d5f9556d95ad");
+      DateTimeOffset payloadSubmittedOn = new(2026, 12, 1, 10, 15, 30, TimeSpan.Zero);
+
+      var message = BuildValidEnvelope();
+      message.Payload.SubmittedByUserId = payloadUserId;
+      message.Payload.SubmittedByEmail = "payload.user@education.gov.uk";
+      message.Payload.SubmittedByFullName = "Payload User";
+      message.Payload.SubmittedOn = payloadSubmittedOn;
+      message.Metadata.SubmittedByUserId = Guid.NewGuid();
+      message.Metadata.SubmittedByEmail = "metadata.user@education.gov.uk";
+      message.Metadata.SubmittedByFullName = "Metadata User";
+      message.Metadata.SubmittedOn = payloadSubmittedOn.AddHours(-2);
+
+      var sut = new SignificantChangeApplicationSubmittedConsumer(repository.Object, correlationContext.Object, logger.Object);
+      var context = BuildContext(message);
+
+      await sut.Consume(context.Object);
+
+      Assert.NotNull(capturedCommand);
+      Assert.Equal(payloadUserId, capturedCommand.SubmittedByUserId);
+      Assert.Equal("payload.user@education.gov.uk", capturedCommand.SubmittedByEmail);
+      Assert.Equal("Payload User", capturedCommand.SubmittedByFullName);
+      Assert.Equal(payloadSubmittedOn, capturedCommand.SubmittedOn);
+   }
+
+   [Fact]
+   public async Task Consume_extracts_valid_file_ids_and_records_invalid_entries_as_warnings()
+   {
+      CreateSignificantProjectCommand? capturedCommand = null;
+      var repository = new Mock<ISignificantChangeProjectRepository>();
+      repository.Setup(x => x.CreateProject(It.IsAny<CreateSignificantProjectCommand>()))
+         .Callback<CreateSignificantProjectCommand>(command => capturedCommand = command)
+         .ReturnsAsync(new ApiResponse<SignificantChangeProjectResponse>(HttpStatusCode.Created, BuildProjectResponse()));
+
+      var correlationContext = new Mock<ICorrelationContext>();
+      var logger = new Mock<ILogger<SignificantChangeApplicationSubmittedConsumer>>();
+
+      var message = BuildValidEnvelope();
+      message.Payload.DraftAdmissionsArrangementsFiles = JsonSerializer.Deserialize<JsonElement>(
+         "[{\"id\":\"22222222-2222-4222-8222-222222222222\"},{\"Id\":\"not-a-guid\"},{\"name\":\"missing-id\"}]");
+
+      var sut = new SignificantChangeApplicationSubmittedConsumer(repository.Object, correlationContext.Object, logger.Object);
+      var context = BuildContext(message);
+
+      await sut.Consume(context.Object);
+
+      Assert.NotNull(capturedCommand);
+      Assert.Equal(new[] { "22222222-2222-4222-8222-222222222222" }, capturedCommand.DraftAdmissionsArrangementsFileIds);
+      Assert.Contains(capturedCommand.SupplementaryImportWarnings, warning => warning.ErrorCode == "INVALID_FILE_ID");
+      Assert.Contains(capturedCommand.SupplementaryImportWarnings, warning => warning.ErrorCode == "MISSING_FILE_ID");
+   }
+
    private static SchemaEventEnvelope BuildValidEnvelope()
    {
       return new SchemaEventEnvelope
       {
          MessageType = "SignificantChangeApplicationSubmitted",
          TopicName = "significant-change-application-submitted",
+         Version = "2.0",
          Payload = new SchemaEventPayload
          {
             ApplicationId = "ID_APP_123",
@@ -771,6 +837,11 @@ public class SignificantChangeApplicationSubmittedConsumerTests
       if (!resolvedMessageId.HasValue && includeGeneratedMessageId)
       {
          resolvedMessageId = Guid.NewGuid();
+      }
+
+      if (message is not null && string.IsNullOrWhiteSpace(message.Version))
+      {
+         message.Version = "2.0";
       }
 
       context.SetupGet(x => x.MessageId).Returns(resolvedMessageId);

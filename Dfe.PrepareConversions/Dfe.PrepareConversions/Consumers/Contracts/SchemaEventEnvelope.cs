@@ -2,6 +2,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace GovUK.Dfe.FlexForms.Domain.Models.Messaging;
@@ -56,6 +57,9 @@ public class SchemaEventPayload
    [JsonPropertyName("proposedAdmissionsChanges")]
    public string ProposedAdmissionsChanges { get; set; } = string.Empty;
 
+   [JsonPropertyName("draftAdmissionsArrangementsFiles")]
+   public JsonElement? DraftAdmissionsArrangementsFiles { get; set; }
+
    [JsonPropertyName("draftAdmissionsArrangementsFileIds")]
    public List<string>? DraftAdmissionsArrangementsFileIds { get; set; }
 
@@ -74,6 +78,9 @@ public class SchemaEventPayload
    [JsonPropertyName("consultationOutcomesSummary")]
    public string ConsultationOutcomesSummary { get; set; } = string.Empty;
 
+   [JsonPropertyName("consultationEvidenceFiles")]
+   public JsonElement? ConsultationEvidenceFiles { get; set; }
+
    [JsonPropertyName("consultationEvidenceFileIds")]
    public List<string>? ConsultationEvidenceFileIds { get; set; }
 
@@ -83,6 +90,9 @@ public class SchemaEventPayload
    [JsonPropertyName("localAuthorityObjections")]
    public string LocalAuthorityObjections { get; set; } = string.Empty;
 
+   [JsonPropertyName("noLocalAuthorityObjectionsEvidenceFiles")]
+   public JsonElement? NoLocalAuthorityObjectionsEvidenceFiles { get; set; }
+
    [JsonPropertyName("noLocalAuthorityObjectionsEvidenceFileIds")]
    public List<string>? NoLocalAuthorityObjectionsEvidenceFileIds { get; set; }
 
@@ -91,6 +101,9 @@ public class SchemaEventPayload
 
    [JsonPropertyName("religiousBodyConsentSecured")]
    public bool? ReligiousBodyConsentSecured { get; set; }
+
+   [JsonPropertyName("religiousBodyConsentSecuredEvidenceFiles")]
+   public JsonElement? ReligiousBodyConsentSecuredEvidenceFiles { get; set; }
 
    [JsonPropertyName("religiousBodyConsentSecuredEvidenceFileIds")]
    public List<string>? ReligiousBodyConsentSecuredEvidenceFileIds { get; set; }
@@ -130,6 +143,15 @@ public class SchemaEventPayload
 
    [JsonPropertyName("satelliteSiteChangeType")]
    public string SatelliteSiteChangeType { get; set; } = string.Empty;
+
+   [JsonPropertyName("boardingProvisionChangeType")]
+   public string BoardingProvisionChangeType { get; set; } = string.Empty;
+
+   [JsonPropertyName("ageRangeChangeType")]
+   public string AgeRangeChangeType { get; set; } = string.Empty;
+
+   [JsonPropertyName("genderCompositionChangeType")]
+   public string GenderCompositionChangeType { get; set; } = string.Empty;
 
    [JsonPropertyName("satelliteSiteUse")]
    public string? SatelliteSiteUse { get; set; }
@@ -241,6 +263,18 @@ public class SchemaEventPayload
 
    [JsonPropertyName("fundingDetails")]
    public string FundingDetails { get; set; } = string.Empty;
+
+   [JsonPropertyName("submittedByUserId")]
+   public Guid? SubmittedByUserId { get; set; }
+
+   [JsonPropertyName("submittedByEmail")]
+   public string? SubmittedByEmail { get; set; }
+
+   [JsonPropertyName("submittedByFullName")]
+   public string? SubmittedByFullName { get; set; }
+
+   [JsonPropertyName("submittedOn")]
+   public DateTimeOffset? SubmittedOn { get; set; }
 }
 
 public class SchemaEventMetadata
@@ -258,11 +292,12 @@ public class SchemaEventMetadata
    public Guid? SubmittedByUserId { get; set; }
 
    [JsonPropertyName("submittedByEmail")]
-   public string SubmittedByEmail { get; set; } = string.Empty;
+   public string? SubmittedByEmail { get; set; }
 
    [JsonPropertyName("submittedByFullName")]
-   public string SubmittedByFullName { get; set; } = string.Empty;
+   public string? SubmittedByFullName { get; set; }
 
    [JsonPropertyName("submittedOn")]
    public DateTimeOffset? SubmittedOn { get; set; }
+
 }
