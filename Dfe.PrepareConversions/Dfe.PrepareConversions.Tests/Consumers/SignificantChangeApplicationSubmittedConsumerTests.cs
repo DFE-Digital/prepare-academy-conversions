@@ -36,15 +36,17 @@ public class SignificantChangeApplicationSubmittedConsumerTests
       List<string> religiousBodyConsentSecuredEvidenceFileIds = new() { "77777777-7777-4777-8777-777777777777" };
       Guid messageId = Guid.Parse("5A0DA3A2-E4D0-4EC9-BCA4-D0A3932AFA7A");
 
+      CreateSignificantProjectCommand? capturedCommand = null;
       var repository = new Mock<ISignificantChangeProjectRepository>();
       repository
          .Setup(x => x.CreateProject(It.IsAny<CreateSignificantProjectCommand>()))
+         .Callback<CreateSignificantProjectCommand>(command => capturedCommand = command)
          .ReturnsAsync(new ApiResponse<SignificantChangeProjectResponse>(HttpStatusCode.Created, BuildProjectResponse()));
 
-      CreateSignificantProjectCommand expectedCommand = new(123456, 1, "TypeOfSignificantChange A", "10001234", "ID_APP_123", "APP_REF_123")
+      CreateSignificantProjectCommand expectedCommand = new(123456, 1, "TypeOfSignificantChange A", "ID_APP_123", "APP_REF_123")
       {
          SourceMessageId = messageId.ToString(),
-         SourceMessageSchemaVersion = null,
+         SourceMessageSchemaVersion = "2.0",
          SubmittedByUserId = submittedByUserId,
          SubmittedByEmail = "test.user@education.gov.uk",
          SubmittedByFullName = "Test User",
@@ -114,7 +116,8 @@ public class SignificantChangeApplicationSubmittedConsumerTests
          PlanningPermissionNotObtainedReason = "Application in progress",
          FundingRequired = true,
          FundingSecured = false,
-         FundingDetails = "Funding from trust reserves"
+         FundingDetails = "Funding from trust reserves",
+         SupplementaryImportWarnings = new List<SignificantChangeSupplementaryImportIssue>()
       };
 
       var correlationContext = new Mock<ICorrelationContext>();
@@ -213,8 +216,9 @@ public class SignificantChangeApplicationSubmittedConsumerTests
 
       await sut.Consume(context.Object);
 
-      repository.Verify(x => x.CreateProject(
-         It.Is<CreateSignificantProjectCommand>(command => command == expectedCommand)), Times.Once);
+      repository.Verify(x => x.CreateProject(It.IsAny<CreateSignificantProjectCommand>()), Times.Once);
+      Assert.NotNull(capturedCommand);
+      Assert.Equivalent(expectedCommand, capturedCommand);
       correlationContext.Verify(x => x.SetContext(It.IsAny<Guid>()), Times.Once);
    }
 
