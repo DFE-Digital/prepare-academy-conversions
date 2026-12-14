@@ -22,9 +22,6 @@
       "typeOfSignificantChange": {
         "type": "string"
       },
-      "trustUkprn": {
-        "type": "string"
-      },
       "significantChangeDate": {
         "type": [
           "string",
@@ -394,8 +391,7 @@
       "applicationId",
       "applicationReference",
       "tier",
-      "typeOfSignificantChange",
-      "trustUkprn"
+    "typeOfSignificantChange"
     ]
   }
 }

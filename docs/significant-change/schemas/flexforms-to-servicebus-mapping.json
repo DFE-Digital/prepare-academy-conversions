@@ -24,11 +24,6 @@
       "sourceFieldId": "significantChangeType",
       "sourceType": "DirectField"
     },
-    "trustUkprn": {
-      "sourceFieldId": "sigT1TrustSearch",
-      "sourceType": "ComplexFieldProperty",
-      "nestedPath": "ukprn"
-    },
     "significantChangeDate": {
       "sourceFieldId": "effectiveChangeDate",
       "sourceType": "DirectField"

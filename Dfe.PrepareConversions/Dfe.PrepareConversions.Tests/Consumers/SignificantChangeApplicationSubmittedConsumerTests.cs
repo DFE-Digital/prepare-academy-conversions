@@ -131,7 +131,6 @@ public class SignificantChangeApplicationSubmittedConsumerTests
             ApplicationId = "ID_APP_123",
             ApplicationReference = "APP_REF_123",
             Urn = "123456",
-            TrustUkprn = "10001234",
             Tier = 1,
             TypeOfSignificantChange = "TypeOfSignificantChange A",
             SignificantChangeDate = significantChangeDate,
@@ -246,7 +245,6 @@ public class SignificantChangeApplicationSubmittedConsumerTests
             ApplicationId = "ID_APP_125",
             ApplicationReference = "APP_REF_125",
             Urn = "654322",
-            TrustUkprn = "10009998",
             Tier = 1,
             DraftAdmissionsArrangementsFileIds = fileIds?.ToList(),
             ConsultationEvidenceFileIds = fileIds?.ToList(),
@@ -293,7 +291,6 @@ public class SignificantChangeApplicationSubmittedConsumerTests
             ApplicationId = "ID_APP_126",
             ApplicationReference = "APP_REF_126",
             Urn = "654323",
-            TrustUkprn = "10009997",
             Tier = 1,
             ConsultationOutcomesSummary = "",
             SpecialistBasePupilOutcomesAndProgress = "",
@@ -354,7 +351,6 @@ public class SignificantChangeApplicationSubmittedConsumerTests
             ApplicationId = "ID_APP_124",
             ApplicationReference = "APP_REF_124",
             Urn = "654321",
-            TrustUkprn = "10009999",
             Tier = 1,
             TypeOfSignificantChange = "TypeOfSignificantChange A"
          },
@@ -369,7 +365,6 @@ public class SignificantChangeApplicationSubmittedConsumerTests
       repository.Verify(x => x.CreateProject(
          It.Is<CreateSignificantProjectCommand>(command =>
             command.Urn == 654321 &&
-            command.TrustUkprn == "10009999" &&
             command.Tier == 1 &&
             command.Route == "TypeOfSignificantChange A" &&
             command.ApplicationId == "ID_APP_124" &&
@@ -401,7 +396,6 @@ public class SignificantChangeApplicationSubmittedConsumerTests
             ApplicationReference = "SIG-20260916-047",
             ApplicationId = "ID_APP_MISSING_TIER",
             Urn = "100010",
-            TrustUkprn = "10061000"
          },
          Metadata = new SchemaEventMetadata
          {
@@ -457,7 +451,6 @@ public class SignificantChangeApplicationSubmittedConsumerTests
             ApplicationId = "ID_APP_123",
             ApplicationReference = "APP_REF_123",
             Urn = "123456",
-            TrustUkprn = "10001234",
             Tier = 1,
             TypeOfSignificantChange = "TypeOfSignificantChange A"
          },
@@ -494,7 +487,6 @@ public class SignificantChangeApplicationSubmittedConsumerTests
             ApplicationId = "ID_APP_123",
             ApplicationReference = "APP_REF_123",
             Urn = "123456",
-            TrustUkprn = "10001234",
             Tier = 1
          },
          Metadata = new SchemaEventMetadata
@@ -672,21 +664,23 @@ public class SignificantChangeApplicationSubmittedConsumerTests
    }
 
    [Fact]
-   public async Task Consume_throws_when_trust_ukprn_is_missing()
+   public async Task Consume_allows_missing_trust_ukprn()
    {
       var repository = new Mock<ISignificantChangeProjectRepository>();
+      repository
+         .Setup(x => x.CreateProject(It.IsAny<CreateSignificantProjectCommand>()))
+         .ReturnsAsync(new ApiResponse<SignificantChangeProjectResponse>(HttpStatusCode.Created, BuildProjectResponse()));
       var correlationContext = new Mock<ICorrelationContext>();
       var logger = new Mock<ILogger<SignificantChangeApplicationSubmittedConsumer>>();
 
       var message = BuildValidEnvelope();
-      message.Payload.TrustUkprn = null!;
 
       var sut = new SignificantChangeApplicationSubmittedConsumer(repository.Object, correlationContext.Object, logger.Object);
       var context = BuildContext(message);
 
-      var ex = await Assert.ThrowsAsync<InvalidOperationException>(() => sut.Consume(context.Object));
+      await sut.Consume(context.Object);
 
-      Assert.Equal("Schema event payload trustUkprn is missing.", ex.InnerException?.Message);
+      repository.Verify(x => x.CreateProject(It.IsAny<CreateSignificantProjectCommand>()), Times.Once);
    }
 
    [Fact]
@@ -783,7 +777,6 @@ public class SignificantChangeApplicationSubmittedConsumerTests
             ApplicationId = "ID_APP_123",
             ApplicationReference = "APP_REF_123",
             Urn = "123456",
-            TrustUkprn = "10001234",
             Tier = 1
          },
          Metadata = new SchemaEventMetadata

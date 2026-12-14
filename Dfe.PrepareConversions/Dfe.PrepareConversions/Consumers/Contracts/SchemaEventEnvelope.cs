@@ -42,9 +42,6 @@ public class SchemaEventPayload
    [JsonPropertyName("typeOfSignificantChange")]
    public string TypeOfSignificantChange { get; set; } = string.Empty;
 
-   [JsonPropertyName("trustUkprn")]
-   public string TrustUkprn { get; set; } = string.Empty;
-
    [JsonPropertyName("significantChangeDate")]
    public DateOnly? SignificantChangeDate { get; set; }
 

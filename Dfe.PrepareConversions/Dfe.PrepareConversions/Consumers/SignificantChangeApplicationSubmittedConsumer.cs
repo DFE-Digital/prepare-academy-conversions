@@ -25,7 +25,6 @@ public class SignificantChangeApplicationSubmittedConsumer(
       string ApplicationReference,
       string ApplicationId,
       int Urn,
-      string TrustUkprn,
       byte Tier,
       string TypeOfSignificantChange);
 
@@ -76,7 +75,6 @@ public class SignificantChangeApplicationSubmittedConsumer(
             Urn: resolvedPayload.Urn,
             Tier: resolvedPayload.Tier,
             Route: resolvedPayload.TypeOfSignificantChange,
-            TrustUkprn: resolvedPayload.TrustUkprn,
             ApplicationId: resolvedPayload.ApplicationId,
             ApplicationReference: resolvedPayload.ApplicationReference)
          {
@@ -210,9 +208,6 @@ public class SignificantChangeApplicationSubmittedConsumer(
       if (!int.TryParse(payload.Urn, out int urn))
          throw new InvalidOperationException("Schema event payload urn is missing or invalid.");
 
-      if (string.IsNullOrWhiteSpace(payload.TrustUkprn))
-         throw new InvalidOperationException("Schema event payload trustUkprn is missing.");
-      
       if (!payload.Tier.HasValue)
          throw new InvalidOperationException("Schema event payload tier is missing.");
       
@@ -224,7 +219,6 @@ public class SignificantChangeApplicationSubmittedConsumer(
          ApplicationId: payload.ApplicationId,
          ApplicationReference: payload.ApplicationReference,
          Urn: urn,
-         TrustUkprn: payload.TrustUkprn,
          Tier: payload.Tier.Value,
          TypeOfSignificantChange: payload.TypeOfSignificantChange);
    }
