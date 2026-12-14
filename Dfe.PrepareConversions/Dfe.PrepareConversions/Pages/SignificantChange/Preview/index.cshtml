@@ -79,29 +79,93 @@
             <section aria-labelledby="admissions-variation">
                 <h2 class="govuk-heading-l govuk-!-margin-top-8" id="admissions-variation">Admissions variation</h2>
                 <dl class="govuk-summary-list">
-                    <div class="govuk-summary-list__row">
-                        <dt class="govuk-summary-list__key">Is an admissions variation required for this significant change?</dt>
-                        <dd class="govuk-summary-list__value"><stringsummary value="@(Model.Project.ConsultationIncludeAdmissionVariation == true ? "Yes" : Model.Project.ConsultationIncludeAdmissionVariation == false ? "No" : null)"></stringsummary></dd>
-                        <dd class="govuk-summary-list__actions">
-                            <a class="govuk-link" asp-page="@Links.SignificantChange.AdmissionVariationConsultation.Page" asp-route-id="@Model.Project.Id" asp-route-returnToPreview="true">
-                                Change<span class="govuk-visually-hidden"> whether an admissions variation is required</span>
+                   <div class="govuk-summary-list__row">
+                      <dt class="govuk-summary-list__key">Is an admissions variation required for this significant change?</dt>
+                      <dd class="govuk-summary-list__value"><stringsummary value="@(Model.Project.AdmissionsVariationRequired == true ? "Yes" : Model.Project.AdmissionsVariationRequired == false ? "No" : null)"></stringsummary></dd>
+                      <dd class="govuk-summary-list__actions">
+                         <a class="govuk-link" asp-page="@Links.SignificantChange.AdmissionsVariationDetails.Page" asp-route-id="@Model.Project.Id" asp-route-returnToPreview="true">
+                            Change<span class="govuk-visually-hidden"> whether an admissions variation is required</span>
+                         </a>
+                      </dd>
+                   </div>
+
+                   @if (Model.Project.AdmissionsVariationRequired is true)
+                   {
+                      <div class="govuk-summary-list__row">
+                         <dt class="govuk-summary-list__key">Is the local authority supportive of the admissions variation?</dt>
+                         <dd class="govuk-summary-list__value"><stringsummary value="@(Model.Project.AdmissionsVariationLocalAuthoritySupportive == true ? "Yes" : Model.Project.AdmissionsVariationLocalAuthoritySupportive == false ? "No" : null)"></stringsummary></dd>
+                         <dd class="govuk-summary-list__actions">
+                            <a class="govuk-link" asp-page="@Links.SignificantChange.AdmissionsVariationDetails.Page" asp-route-id="@Model.Project.Id" asp-route-returnToPreview="true">
+                               Change<span class="govuk-visually-hidden"> whether the local authority is supportive</span>
                             </a>
-                        </dd>
-                    </div>
-                    <div class="govuk-summary-list__row">
-                        <dt class="govuk-summary-list__key">Additional information</dt>
-                        <dd class="govuk-summary-list__value"><stringsummary value="@Model.Project.ConsultationNoAdmissionVariationReason"></stringsummary></dd>
-                        <dd class="govuk-summary-list__actions">
-                            <a class="govuk-link" asp-page="@Links.SignificantChange.AdmissionVariationConsultation.Page" asp-route-id="@Model.Project.Id" asp-route-returnToPreview="true">
-                                Change<span class="govuk-visually-hidden"> admissions variation additional information</span>
+                         </dd>
+                      </div>
+
+                        @if (Model.Project.AdmissionsVariationLocalAuthoritySupportive is false)
+                        {
+                           <div class="govuk-summary-list__row">
+                                <dt class="govuk-summary-list__key">Give details</dt>
+                              <dd class="govuk-summary-list__value"><stringsummary value="@Model.Project.AdmissionsVariationLocalAuthoritySupportiveAdditionalInformation"></stringsummary></dd>
+                              <dd class="govuk-summary-list__actions">
+                                 <a class="govuk-link" asp-page="@Links.SignificantChange.AdmissionsVariationDetails.Page" asp-route-id="@Model.Project.Id" asp-route-returnToPreview="true">
+                                        Change<span class="govuk-visually-hidden"> why the LA is not supportive</span>
+                                 </a>
+                              </dd>
+                           </div>
+                        }
+
+                      <div class="govuk-summary-list__row">
+                            <dt class="govuk-summary-list__key">Is the Pupil Place Planning Team supportive of the admissions variation?</dt>
+                            <dd class="govuk-summary-list__value"><stringsummary value="@(Model.Project.AdmissionsVariationPupilPlacePlanningTeamSupportive == true ? "Yes" : Model.Project.AdmissionsVariationPupilPlacePlanningTeamSupportive == false ? "No" : null)"></stringsummary></dd>
+                         <dd class="govuk-summary-list__actions">
+                            <a class="govuk-link" asp-page="@Links.SignificantChange.AdmissionsVariationDetails.Page" asp-route-id="@Model.Project.Id" asp-route-returnToPreview="true">
+                                    Change<span class="govuk-visually-hidden"> whether the Pupil Place Planning Team is supportive</span>
                             </a>
-                        </dd>
-                    </div>
+                         </dd>
+                      </div>
+
+                      @if (Model.Project.AdmissionsVariationPupilPlacePlanningTeamSupportive is false)
+                      {
+                         <div class="govuk-summary-list__row">
+                            <dt class="govuk-summary-list__key">Give details</dt>
+                            <dd class="govuk-summary-list__value"><stringsummary value="@Model.Project.AdmissionsVariationPupilPlacePlanningSupportiveAdditionalInformation"></stringsummary></dd>
+                            <dd class="govuk-summary-list__actions">
+                               <a class="govuk-link" asp-page="@Links.SignificantChange.AdmissionsVariationDetails.Page" asp-route-id="@Model.Project.Id" asp-route-returnToPreview="true">
+                                        Change<span class="govuk-visually-hidden"> why the Pupil Place Planning Team is not supportive</span>
+                               </a>
+                            </dd>
+                         </div>
+                      }
+
+                      <div class="govuk-summary-list__row">
+                            <dt class="govuk-summary-list__key">Is the Admissions Team supportive of the admissions variation?</dt>
+                            <dd class="govuk-summary-list__value"><stringsummary value="@(Model.Project.AdmissionsVariationAdmissionsTeamSupportive == true ? "Yes" : Model.Project.AdmissionsVariationAdmissionsTeamSupportive == false ? "No" : null)"></stringsummary></dd>
+                         <dd class="govuk-summary-list__actions">
+                            <a class="govuk-link" asp-page="@Links.SignificantChange.AdmissionsVariationDetails.Page" asp-route-id="@Model.Project.Id" asp-route-returnToPreview="true">
+                                    Change<span class="govuk-visually-hidden"> whether the Admissions Team is supportive</span>
+                            </a>
+                         </dd>
+                      </div>
+
+                      @if (Model.Project.AdmissionsVariationAdmissionsTeamSupportive is false)
+                      {
+                         <div class="govuk-summary-list__row">
+                            <dt class="govuk-summary-list__key">Give details</dt>
+                            <dd class="govuk-summary-list__value"><stringsummary value="@Model.Project.AdmissionsVariationAdmissionsTeamSupportiveAdditionalInformation"></stringsummary></dd>
+                            <dd class="govuk-summary-list__actions">
+                               <a class="govuk-link" asp-page="@Links.SignificantChange.AdmissionsVariationDetails.Page" asp-route-id="@Model.Project.Id" asp-route-returnToPreview="true">
+                                        Change<span class="govuk-visually-hidden"> why the Admissions Team is not supportive</span>
+                               </a>
+                            </dd>
+                         </div>
+                      }
+                    }
+
                     <div class="govuk-summary-list__row">
                         <dt class="govuk-summary-list__key">Supporting evidence</dt>
-                        <dd class="govuk-summary-list__value"><stringsummary value=""></stringsummary></dd>
+                        <dd class="govuk-summary-list__value"><stringsummary value="@Model.Project.AdmissionsVariationSupportingEvidence"></stringsummary></dd>
                         <dd class="govuk-summary-list__actions">
-                            <a class="govuk-link" asp-page="@Links.SignificantChange.AdmissionVariationConsultation.Page" asp-route-id="@Model.Project.Id" asp-route-returnToPreview="true">
+                            <a class="govuk-link" asp-page="@Links.SignificantChange.AdmissionsVariationDetails.Page" asp-route-id="@Model.Project.Id" asp-route-returnToPreview="true">
                                 Change<span class="govuk-visually-hidden"> admissions variation supporting evidence</span>
                             </a>
                         </dd>
@@ -139,7 +203,7 @@
                             </a>
                         </dd>
                     </div>
-                    <div class="govuk-summary-list__row">
+@*                     <div class="govuk-summary-list__row">
                         <dt class="govuk-summary-list__key">Has the trust consulted stakeholders about the planned significant change?</dt>
                         <dd class="govuk-summary-list__value"><stringsummary value="@(Model.Project.StakeholderConsultationTrustConsultedStakeholders == true ? "Yes" : Model.Project.StakeholderConsultationTrustConsultedStakeholders == false ? "No" : null)"></stringsummary></dd>
                         <dd class="govuk-summary-list__actions">
@@ -219,7 +283,7 @@
                                 Change<span class="govuk-visually-hidden"> religious body consultation</span>
                             </a>
                         </dd>
-                    </div>
+                    </div> *@
                     <div class="govuk-summary-list__row">
                         <dt class="govuk-summary-list__key">Has a religious body raised an objection to this significant change?</dt>
                         <dd class="govuk-summary-list__value"><stringsummary value=""></stringsummary></dd>
@@ -247,7 +311,7 @@
                             </a>
                         </dd>
                     </div>
-                    <div class="govuk-summary-list__row">
+@*                     <div class="govuk-summary-list__row">
                         <dt class="govuk-summary-list__key">Reason the religious body was not consulted</dt>
                         <dd class="govuk-summary-list__value"><stringsummary value="@Model.Project.ReligiousBodyConsultationTrustConsultedReligiousBodyNotConsultedReason"></stringsummary></dd>
                         <dd class="govuk-summary-list__actions">
@@ -255,7 +319,7 @@
                                 Change<span class="govuk-visually-hidden"> religious body consultation additional information</span>
                             </a>
                         </dd>
-                    </div>
+                    </div> *@
                 </dl>
             </section>
 
