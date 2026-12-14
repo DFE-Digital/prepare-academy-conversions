@@ -1,3 +1,4 @@
+@using Dfe.PrepareConversions.Data.Models.SignificantChange
 @using Dfe.Academisation.ExtensionMethods
 @model SignificantChangeProjectViewBaseModel
 
@@ -18,6 +19,10 @@
       </p>
       <p class="govuk-body govuk-!-margin-bottom-1">
          Type: @Model.TypeOfSignificantChange
+      </p>
+      <p class="govuk-body govuk-!-margin-bottom-1" data-test="subtype-summary">
+         Subtype: <stringsummary value="@(Model.Subtype?.ToDisplayText())"></stringsummary>
+         <a class="govuk-link govuk-!-padding-left-50" asp-page="@Links.SignificantChange.Subtype.Page" asp-route-id="@Model.Id" data-test="subtype-link">Change<span class="govuk-visually-hidden"> Subtype</span></a>
       </p>
       <p class="govuk-body govuk-!-margin-bottom-1">
          Project owner: <stringsummary value="@Model.AssignedUser?.FullName"></stringsummary>

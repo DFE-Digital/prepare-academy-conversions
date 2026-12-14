@@ -18,4 +18,5 @@ public class SignificantChangeProjectSearchResponse
    public required string LocalAuthorityName { get; set; }
    public string RegionName { get; set; } = string.Empty;
    public DateTime? ProposedDecisionDate { get; set; }
+   public SignificantChangeSubtype? SignificantChangeSubtype { get; set; }
 }
