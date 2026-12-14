@@ -25,7 +25,7 @@ public class IndexModel(ISignificantChangeProjectRepository repository, ErrorSer
    [Display(Name = "Supporting Evidence")]
    public string PlanningPermissionSupportingEvidence { get; set; }
 
-   protected override string TaskTitle => "Planning Permission";
+   protected override string TaskTitle => "Planning permission";
 
    public override async Task<IActionResult> OnGetAsync(int id)
    {

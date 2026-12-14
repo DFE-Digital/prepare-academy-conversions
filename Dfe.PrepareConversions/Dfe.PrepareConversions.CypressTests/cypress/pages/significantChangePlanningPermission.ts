@@ -7,7 +7,7 @@ class SignificantChangePlanningPermission extends BasePage {
     public supportingEvidenceSelector = '[data-test="planning-permission-supporting-evidence"]';
 
     public verifyPageLoaded(): this {
-        return this.verifyPageLoadedWithLegend('Planning Permission', 'Has planning permission been secured?');
+        return this.verifyPageLoadedWithLegend('Planning permission', 'Has planning permission been secured?');
     }
 
     public verifyAllOptionsPresent(): this {

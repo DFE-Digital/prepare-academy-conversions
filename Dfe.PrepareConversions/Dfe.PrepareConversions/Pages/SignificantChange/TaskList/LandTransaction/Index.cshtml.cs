@@ -32,7 +32,7 @@ public class IndexModel(ISignificantChangeProjectRepository repository, ErrorSer
    [Display(Name = "Supporting Evidence")]
    public string LandTransactionSupportingEvidence { get; set; }
   
-   protected override string TaskTitle => "Land Transaction Application";
+   protected override string TaskTitle => "Land transaction application";
 
    public override async Task<IActionResult> OnGetAsync(int id)
    {
