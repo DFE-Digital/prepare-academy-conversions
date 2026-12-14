@@ -17,9 +17,6 @@ public abstract class BaseSignificantChangeTaskPageModel(ISignificantChangeProje
    [BindProperty(SupportsGet = true)]
    public bool ReturnToPreview { get; set; }
 
-   [BindProperty(SupportsGet = true)]
-   public bool ReturnToPreview { get; set; }
-
    public string ReturnPage => Request.Query.TryGetValue("return", out StringValues returnPage)
       ? returnPage.ToString()
       : null;
