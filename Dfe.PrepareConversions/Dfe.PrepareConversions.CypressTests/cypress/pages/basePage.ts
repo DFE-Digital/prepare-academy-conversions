@@ -1,10 +1,44 @@
 export default class BasePage {
     public path: string = '';
+    public additionalInformationSelector: string = '[data-test="additional-information"]';
+    public supportingEvidenceSelector: string = '[data-test="supporting-evidence"]';
 
     public checkPath(): this {
         if (this.path) {
             cy.checkPath(this.path);
         }
+        return this;
+    }
+
+    public openTask(title: string): this {
+        cy.contains('a', title).click();
+        return this;
+    }
+
+    public verifyAllOptionsPresent(options: string[]): this {
+        options.forEach((option) => {
+            cy.getByDataTest(option).should('exist');
+        });
+        return this;
+    }
+
+    public selectNo(): this {
+        cy.getByDataTest('answer-no').check();
+        return this;
+    }
+
+    public selectYes(): this {
+        cy.getByDataTest('answer-yes').check();
+        return this;
+    }
+
+    public verifyErrorSummaryContains(message: string): this {
+        cy.get('.govuk-error-summary').should('be.visible').and('contain.text', message);
+        return this;
+    }
+
+    public verifyInlineError(field: string, message: string): this {
+        cy.getById(`${field}-error`).should('contain.text', message);
         return this;
     }
 
@@ -95,6 +129,28 @@ export default class BasePage {
 
     public verifyHeading(expectedText: string): this {
         cy.get('h1').should('contain.text', expectedText);
+        return this;
+    }
+
+    public verifySupportingEvidencePresent(): this {
+        cy.get(this.supportingEvidenceSelector).should('exist');
+        return this;
+    }
+
+    public enterAdditionalInformation(value: string): this {
+        cy.get(this.additionalInformationSelector).clear().type(value);
+        return this;
+    }
+
+    public enterSupportingEvidence(value: string): this {
+        cy.get(this.supportingEvidenceSelector).clear().type(value);
+        return this;
+    }
+
+    public verifyPageLoadedWithLegend(heading: string, legend: string): this {
+        this.checkPath();
+        this.verifyHeading(heading);
+        cy.contains('legend', legend).should('be.visible');
         return this;
     }
 }

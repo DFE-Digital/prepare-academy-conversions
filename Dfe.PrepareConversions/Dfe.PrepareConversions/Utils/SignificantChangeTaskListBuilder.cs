@@ -15,11 +15,12 @@ public static class SignificantChangeTaskListBuilder
       AdmissionsVariationSection(2),
       ConsultationDetailsSection(3),
       AcademyPerformanceSection(4),
-      PublicSectorEqualityDutySection(5),
-      LandTransactionAndPlanningPermissionSection(6),
-      FinancialDetailsSection(7),
-      HighQualityTrustFrameworkSection(8),
-      RecommendationOnHowToProceedSection(9),
+      SenConsiderationsSection(5),
+      PublicSectorEqualityDutySection(6),
+      LandTransactionAndPlanningPermissionSection(7),
+      FinancialDetailsSection(8),
+      HighQualityTrustFrameworkSection(9),
+      RecommendationOnHowToProceedSection(10),
    ];
 
    private static SignificantChangeTaskSectionDefinition KeyProjectsDatesSection(int displayOrder)
@@ -45,7 +46,14 @@ public static class SignificantChangeTaskListBuilder
          "admissions-variation",
          "Admissions variation",
          displayOrder,
-         []
+         [
+            new SignificantChangeTaskDefinition(
+               "admissions-variation-details",
+               "Admissions variation details",
+               1,
+               Links.SignificantChange.AdmissionsVariationDetails,
+               project => GetTaskStatus(project.AdmissionsVariationStatus))
+         ]
       );
    }
 
@@ -57,35 +65,27 @@ public static class SignificantChangeTaskListBuilder
          displayOrder,
          [
             new SignificantChangeTaskDefinition(
-               "stakeholder-consultation",
-               "Stakeholder consultation",
+               "consultation",
+               "Consultation",
                1,
-               Links.SignificantChange.StakeholderConsultation,
-               project => GetTaskStatus(project.StakeholderConsultationStatus)),
-            new SignificantChangeTaskDefinition(
-               "consultation-duration",
-               "Consultation duration",
-               2,
                Links.SignificantChange.ConsultationDuration,
                project => GetTaskStatus(project.ConsultationDurationStatus)),
             new SignificantChangeTaskDefinition(
-               "admission-variation-consultation",
-               "Admission variation consultation",
-               3,
-               Links.SignificantChange.AdmissionVariationConsultation,
-               project => GetTaskStatus(project.AdmissionVariationStatus)),
-
+               "local-authority-objections",
+               "Local authority objections",
+               2,
+               Links.SignificantChange.LocalAuthorityObjections,
+               project => GetTaskStatus(project.LocalAuthorityObjectionsStatus)),
             new SignificantChangeTaskDefinition(
-               "stakeholder-objections",
-               "Stakeholder objections",
+               "other-stakeholder-engagement",
+               "Other stakeholder engagement",
                4,
-               Links.SignificantChange.StakeholderObjections,
-               project => GetTaskStatus(project.StakeholderObjectionsStatus)),
-
+               Links.SignificantChange.OtherStakeholderEngagement,
+               project => GetTaskStatus(project.OtherStakeholderEngagementStatus)),
             new SignificantChangeTaskDefinition(
-               "religious-body-consultation",
-               "Religious body consultation",
-               5,
+               "religious-bodies",
+               "Religious bodies",
+               3,
                Links.SignificantChange.ReligiousBodyConsultation,
                project => GetTaskStatus(project.ReligiousBodyConsultationStatus))
          ]
@@ -98,7 +98,73 @@ public static class SignificantChangeTaskListBuilder
          "academy-performance",
          "Academy performance",
          displayOrder,
-         []
+         [
+            new SignificantChangeTaskDefinition(
+               "ofsted",
+               "Ofsted",
+               1,
+               Links.SignificantChange.OfstedInspection,
+               project => GetTaskStatus(project.OfstedInspectionStatus))
+         ]
+      );
+   }
+
+   private static SignificantChangeTaskSectionDefinition SenConsiderationsSection(int displayOrder)
+   {
+      return new SignificantChangeTaskSectionDefinition(
+         "sen-considerations",
+         "SEN and alternative provision considerations",
+         displayOrder,
+         [
+            new SignificantChangeTaskDefinition(
+               "impact-on-sen-provision",
+               "Impact on SEN provision",
+               1,
+               Links.SignificantChange.ImpactOnSenProvision,
+               project => GetTaskStatus(project.ImpactOnSenProvisionStatus)),
+            new SignificantChangeTaskDefinition(
+               "local-sen-plans",
+               "Local SEN plans",
+               2,
+               Links.SignificantChange.LocalSenPlans,
+               project => GetTaskStatus(project.LocalSenPlansStatus)),
+            new SignificantChangeTaskDefinition(
+               "satellite-site-arrangement",
+               "Satellite site arrangement",
+               3,
+               Links.SignificantChange.SatelliteSiteArrangement,
+               project => GetTaskStatus(project.SatelliteSiteArrangementStatus)),
+            new SignificantChangeTaskDefinition(
+               "special-school-satellite-site-considerations",
+               "Special school satellite site considerations",
+               4,
+               Links.SignificantChange.SpecialSchoolSatelliteConsiderations,
+               project => GetTaskStatus(project.SpecialSchoolSatelliteConsiderationsStatus)),
+             new SignificantChangeTaskDefinition(
+               "mainstream-school-satellite-considerations",
+               "Mainstream school satellite considerations",
+               5,
+               Links.SignificantChange.MainstreamSchoolSatelliteConsiderations,
+               project => GetTaskStatus(project.MainstreamSchoolSatelliteConsiderationsStatus)),
+            new SignificantChangeTaskDefinition(
+               "trust-experience-and-governance",
+               "Trust experience and governance",
+               6,
+               Links.SignificantChange.TrustExperienceAndGovernance,
+               project => GetTaskStatus(project.TrustExperienceAndGovernanceStatus)),
+            new SignificantChangeTaskDefinition(
+               "specialist-base-considerations",
+               "Specialist base considerations",
+               7,
+               Links.SignificantChange.SpecialistBaseConsiderations,
+               project => GetTaskStatus(project.SpecialistBaseConsiderationsStatus)),
+            new SignificantChangeTaskDefinition(
+               "academy-performance-concerns",
+               "Academy performance concerns",
+               8,
+               Links.SignificantChange.AcademyPerformanceConcerns,
+               project => GetTaskStatus(project.AcademyPerformanceConcernsStatus))
+         ]
       );
    }
 
@@ -131,7 +197,13 @@ public static class SignificantChangeTaskListBuilder
                "Planning Permission",
                1,
                Links.SignificantChange.PlanningPermission,
-               project => GetTaskStatus(project.PlanningPermissionTaskStatus))
+               project => GetTaskStatus(project.PlanningPermissionTaskStatus)),
+            new SignificantChangeTaskDefinition(
+               "land-transaction-application",
+               "Land Transaction Application",
+               2,
+               Links.SignificantChange.LandTransactionConsent,
+               project => GetTaskStatus(project.LandTransactionTaskStatus))
          ]
       );
    }
@@ -148,7 +220,13 @@ public static class SignificantChangeTaskListBuilder
                "Funding",
                1,
                Links.SignificantChange.Funding,
-               project => GetTaskStatus(project.FundingStatus))
+               project => GetTaskStatus(project.FundingStatus)),
+            new SignificantChangeTaskDefinition(
+               "fha-risks-or-issues-raised",
+               "Financial Health Assessment (FHA) outcomes",
+               2,
+               Links.SignificantChange.FhaRisksOrIssuesRaised,
+               project => GetTaskStatus(project.FHARisksOrIssuesRaisedStatus))
          ]
       );
    }
@@ -173,10 +251,29 @@ public static class SignificantChangeTaskListBuilder
    private static SignificantChangeTaskSectionDefinition RecommendationOnHowToProceedSection(int displayOrder)
    {
       return new SignificantChangeTaskSectionDefinition(
-         "recommendation-on-how-to-proceed",
-         "Recommendation on how to proceed",
+         "clearance-and-recommendations",
+         "Clearance and recommendations",
          displayOrder,
-         []
+         [
+            new SignificantChangeTaskDefinition(
+               "significant-change-recommendation",
+               "Significant change recommendation",
+               1,
+               Links.SignificantChange.SignificantChangeRecommendation,
+               project => GetTaskStatus(project.RecommendationStatus)),
+            new SignificantChangeTaskDefinition(
+               "admissions-variation-recommendation",
+               "Admission Variation recommendation",
+               2,
+               Links.SignificantChange.AdmissionsVariationRecommendation,
+               project => GetTaskStatus(project.AdmissionsVariationRecommendationStatus)),
+            new SignificantChangeTaskDefinition(
+               "clearance-details",
+               "Clearance Details",
+               3,
+               Links.SignificantChange.ClearanceDetails,
+               project => GetTaskStatus(project.ClearanceStatus))
+         ]
       );
    }
 

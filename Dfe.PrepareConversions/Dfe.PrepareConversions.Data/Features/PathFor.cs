@@ -50,15 +50,29 @@ public class PathFor
    public static string SetSignificantChangeAssignedUser => "/significant-change/{0}/SetAssignedUser";
    public static string RecordSignificantChangeDecision => "/significant-change/decision";
    public static string GetSignificantChangeDecision => "/significant-change/decision/{0}";
-   public static string SetSignificantChangeStakeholderConsultation => "/significant-change/{0}/SetStakeholderConsultation";
-   public static string SetSignificantChangeStakeholderObjections => "/significant-change/{0}/SetStakeholderObjections";
+   public static string SetSignificantChangeOtherStakeholderEngagement => "/significant-change/{0}/SetOtherStakeholderEngagement";
    public static string SetSignificantChangeConsultationDuration => "/significant-change/{0}/SetConsultationDuration";
-   public static string SetAdmissionVariationConsultation => "/significant-change/{0}/SetSignificantChangeAdmissionVariationConsultation";
    public static string SetSignificantChangeEqualitiesImpactAssessment => "/significant-change/{0}/SetEqualitiesImpactAssessment";
    public static string SetSignificantChangeReligiousBodyConsultation => "/significant-change/{0}/SetReligiousBodyConsultation";
+   public static string SetSignificantChangeLocalAuthorityObjections => "/significant-change/{0}/SetLocalAuthorityObjections";
    public static string SetSignificantChangeProjectDates => "/significant-change/{0}/SetSignificantChangeProjectDates";
+   public static string SetSignificantChangeLandTransaction => "/significant-change/{0}/SetSignificantChangeLandTransaction";
    public static string SetSignificantChangeFunding => "/significant-change/{0}/SetFunding";
    public static string SetSignificantChangePlanningPermission => "/significant-change/{0}/SetPlanningPermission";
+   public static string SetSignificantChangeOfstedInspection => "/significant-change/{0}/SetOfstedInspection";
+   public static string AdmissionsVariationRecommendation => "/significant-change/{0}/AdmissionsVariationRecommendation";
+   public static string SetSignificantChangeRecommendation => "/significant-change/{0}/SetRecommendation";
+   public static string SetSignificantChangeClearance => "/significant-change/{0}/SetClearance";
    public static string SetSignificantChangeHqtfConsideration => "/significant-change/{0}/SetHQTFConsideration";
+   public static string SetSignificantChangeFhaRisksOrIssuesRaised => "/significant-change/{0}/SetFHARisksOrIssuesRaised";
+   public static string SetSignificantChangeAdmissionsVariation => "/significant-change/{0}/SetAdmissionsVariation";
+   public static string SetSignificantChangeSpecialSchoolSatelliteConsiderations => "/significant-change/{0}/SpecialSchoolSatelliteConsiderations";
+   public static string SetSignificantChangeSatelliteSiteArrangement => "/significant-change/{0}/SatelliteSiteArrangement";
+   public static string SetSignificantChangeMainstreamSchoolSatelliteConsiderations => "/significant-change/{0}/MainstreamSchoolSatelliteConsiderations";
+   public static string SetSignificantChangeSpecialistBaseConsiderations => "/significant-change/{0}/SpecialistBaseConsiderations";
+   public static string SetSignificantChangeTrustExperienceAndGovernance => "/significant-change/{0}/TrustExperienceAndGovernance";
+   public static string SetSignificantChangeImpactOnSenProvision => "/significant-change/{0}/ImpactOnSenProvision";
+   public static string SetSignificantChangeLocalSenPlans => "/significant-change/{0}/LocalSenPlans";
+   public static string SetSignificantChangeAcademyPerformanceConcerns => "/significant-change/{0}/AcademyPerformanceConcerns";
 
 }

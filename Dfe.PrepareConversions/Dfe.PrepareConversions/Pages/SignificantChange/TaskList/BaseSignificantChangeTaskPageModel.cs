@@ -4,6 +4,7 @@ using Dfe.PrepareConversions.Utils;
 using Dfe.PrepareConversions.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.Extensions.Primitives;
 using System.Net;
 using System.Threading.Tasks;
 
@@ -15,6 +16,13 @@ public abstract class BaseSignificantChangeTaskPageModel(ISignificantChangeProje
 
    [BindProperty(SupportsGet = true)]
    public bool ReturnToPreview { get; set; }
+
+   [BindProperty(SupportsGet = true)]
+   public bool ReturnToPreview { get; set; }
+
+   public string ReturnPage => Request.Query.TryGetValue("return", out StringValues returnPage)
+      ? returnPage.ToString()
+      : null;
 
    protected abstract string TaskTitle { get; }
 
@@ -39,7 +47,7 @@ public abstract class BaseSignificantChangeTaskPageModel(ISignificantChangeProje
       return Page();
    }
 
-   protected IActionResult RedirectToTaskList(int id)
+   protected IActionResult RedirectToTaskListOrReturnPage(int id)
    {
       if (ReturnToPreview)
          return RedirectToPage(Links.SignificantChangePreview.Index.Page, new { id });

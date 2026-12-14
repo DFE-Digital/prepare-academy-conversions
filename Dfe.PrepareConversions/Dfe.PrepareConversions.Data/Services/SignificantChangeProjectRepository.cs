@@ -5,6 +5,7 @@ using Dfe.PrepareConversions.Data.Features;
 using Dfe.PrepareConversions.Data.Models.SignificantChange;
 using Dfe.PrepareConversions.Data.Services.Interfaces;
 using System.Collections.Generic;
+using System.Data.Common;
 using System.Linq;
 using System.Net.Http;
 using System.Threading.Tasks;
@@ -175,12 +176,12 @@ public class SignificantChangeProjectRepository(
       return new ApiResponse<SignificantChangeDecision>(result.StatusCode, result.Body);
    }
 
-   public async Task SetStakeholderConsultation(int id, SetSignificantChangeStakeholderConsultationCommand command)
+   public async Task SetReligiousBodyConsultation(int id, SetSignificantChangeReligiousBodyConsultationCommand command)
    {
       HttpClient httpClient = httpClientFactory.CreateAcademisationClient();
-      string path = string.Format(PathFor.SetSignificantChangeStakeholderConsultation, id);
+      string path = string.Format(PathFor.SetSignificantChangeReligiousBodyConsultation, id);
 
-      var result = await httpClientService.Put<SetSignificantChangeStakeholderConsultationCommand, object>(
+      var result = await httpClientService.Put<SetSignificantChangeReligiousBodyConsultationCommand, object>(
          httpClient,
          path,
          command);
@@ -191,12 +192,12 @@ public class SignificantChangeProjectRepository(
       }
    }
 
-   public async Task SetReligiousBodyConsultation(int id, SetSignificantChangeReligiousBodyConsultationCommand command)
+   public async Task SetLocalAuthorityObjections(int id, SetSignificantChangeLocalAuthorityObjectionsCommand command)
    {
       HttpClient httpClient = httpClientFactory.CreateAcademisationClient();
-      string path = string.Format(PathFor.SetSignificantChangeReligiousBodyConsultation, id);
+      string path = string.Format(PathFor.SetSignificantChangeLocalAuthorityObjections, id);
 
-      var result = await httpClientService.Put<SetSignificantChangeReligiousBodyConsultationCommand, object>(
+      var result = await httpClientService.Put<SetSignificantChangeLocalAuthorityObjectionsCommand, object>(
          httpClient,
          path,
          command);
@@ -255,29 +256,13 @@ public class SignificantChangeProjectRepository(
       }
    }
       
-   public async Task SetAdmissionVariationConsultation(int id, SetSignificantChangeAdmissionVariationConsultationCommand command)
+   public async Task SetOtherStakeholderEngagement(int id, SetSignificantChangeOtherStakeholderEngagementCommand command)
    {
       HttpClient httpClient = httpClientFactory.CreateAcademisationClient();
-      string path = string.Format(PathFor.SetAdmissionVariationConsultation, id);
+      string path = string.Format(PathFor.SetSignificantChangeOtherStakeholderEngagement, id);
 
-      var result = await httpClientService.Put<SetSignificantChangeAdmissionVariationConsultationCommand, object>(
+      var result = await httpClientService.Put<SetSignificantChangeOtherStakeholderEngagementCommand, object>(
          httpClient,
-         path,
-         command);
-
-      if (!result.Success)
-      {
-         throw new ApiResponseException($"Request to Api failed | StatusCode - {result.StatusCode}");
-      }
-   }
-
-   public async Task SetStakeholderObjections(int id, SetSignificantChangeStakeholderObjectionsCommand command)
-   {
-      HttpClient httpClient = httpClientFactory.CreateAcademisationClient();
-      string path = string.Format(PathFor.SetSignificantChangeStakeholderObjections, id);
-
-      var result = await httpClientService.Put<SetSignificantChangeStakeholderObjectionsCommand, object>(
-           httpClient,
          path,
          command);
 
@@ -303,12 +288,77 @@ public class SignificantChangeProjectRepository(
       }
    }
 
+   public async Task SetLandTransaction(int id, SetSignificantChangeLandTransactionCommand command)
+   {
+      HttpClient httpClient = httpClientFactory.CreateAcademisationClient();
+      string path = string.Format(PathFor.SetSignificantChangeLandTransaction, id);
+
+      
+      var result = await httpClientService.Put<SetSignificantChangeLandTransactionCommand, object>(
+          httpClient,
+         path,
+         command);
+
+      if (!result.Success)
+      {
+         throw new ApiResponseException($"Request to Api failed | StatusCode - {result.StatusCode}");
+      }
+   }
+   
    public async Task SetFunding(int id, SetSignificantChangeFundingCommand command)
    {
       HttpClient httpClient = httpClientFactory.CreateAcademisationClient();
       string path = string.Format(PathFor.SetSignificantChangeFunding, id);
 
       var result = await httpClientService.Put<SetSignificantChangeFundingCommand, object>(
+         httpClient,
+         path,
+         command);
+
+      if (!result.Success)
+      {
+         throw new ApiResponseException($"Request to Api failed | StatusCode - {result.StatusCode}");
+      }
+   }
+
+   public async Task SetRecommendation(int id, SetSignificantChangeRecommendationCommand command)
+   {
+      HttpClient httpClient = httpClientFactory.CreateAcademisationClient();
+      string path = string.Format(PathFor.SetSignificantChangeRecommendation, id);
+
+      var result = await httpClientService.Put<SetSignificantChangeRecommendationCommand, object>(
+         httpClient,
+         path,
+         command);
+
+      if (!result.Success)
+      {
+         throw new ApiResponseException($"Request to Api failed | StatusCode - {result.StatusCode}");
+      }
+   }
+
+   public async Task SetClearance(int id, SetSignificantChangeClearanceCommand command)
+   {
+      HttpClient httpClient = httpClientFactory.CreateAcademisationClient();
+      string path = string.Format(PathFor.SetSignificantChangeClearance, id);
+
+      var result = await httpClientService.Put<SetSignificantChangeClearanceCommand, object>(
+         httpClient,
+         path,
+         command);
+
+      if (!result.Success)
+      {
+         throw new ApiResponseException($"Request to Api failed | StatusCode - {result.StatusCode}");
+      }
+   }
+
+   public async Task SetOfstedInspection(int id, SetSignificantChangeOfstedInspectionCommand command)
+   {
+      HttpClient httpClient = httpClientFactory.CreateAcademisationClient();
+      string path = string.Format(PathFor.SetSignificantChangeOfstedInspection, id);
+
+      var result = await httpClientService.Put<SetSignificantChangeOfstedInspectionCommand, object>(
          httpClient,
          path,
          command);
@@ -334,4 +384,181 @@ public class SignificantChangeProjectRepository(
          throw new ApiResponseException($"Request to Api failed | StatusCode - {result.StatusCode}");
       }
    }
+
+   public async Task SetFhaRisksOrIssuesRaised(int id, SetSignificantChangeFhaRisksOrIssuesRaisedCommand command)
+   {
+      HttpClient httpClient = httpClientFactory.CreateAcademisationClient();
+      string path = string.Format(PathFor.SetSignificantChangeFhaRisksOrIssuesRaised, id);
+
+      var result = await httpClientService.Put<SetSignificantChangeFhaRisksOrIssuesRaisedCommand, object>(
+         httpClient,
+         path,
+         command);
+
+      if (!result.Success)
+      {
+         throw new ApiResponseException($"Request to Api failed | StatusCode - {result.StatusCode}");
+      }
+   }
+
+   public async Task SetAdmissionsVariation(int id, SetSignificantChangeAdmissionsVariationCommand command)
+   {
+      HttpClient httpClient = httpClientFactory.CreateAcademisationClient();
+      string path = string.Format(PathFor.SetSignificantChangeAdmissionsVariation, id);
+
+      var result = await httpClientService.Put<SetSignificantChangeAdmissionsVariationCommand, object>(
+         httpClient,
+         path,
+         command);
+
+      if (!result.Success)
+      {
+         throw new ApiResponseException($"Request to Api failed | StatusCode - {result.StatusCode}");
+      }
+   }
+
+   public async Task SetAdmissionsVariationRecommendation(int id, SetAdmissionsVariationRecommendationCommand command)
+   {
+      HttpClient httpClient = httpClientFactory.CreateAcademisationClient();
+      string path = string.Format(PathFor.AdmissionsVariationRecommendation, id);
+
+      var result = await httpClientService.Put<SetAdmissionsVariationRecommendationCommand, object>(
+         httpClient,
+         path,
+         command);
+
+      if (!result.Success)
+      {
+         throw new ApiResponseException($"Request to Api failed | StatusCode - {result.StatusCode}");
+      }
+   }
+
+   public async Task SetSatelliteSiteArrangement(int id, SetSignificantChangeSatelliteSiteArrangementCommand command)
+   {
+      HttpClient httpClient = httpClientFactory.CreateAcademisationClient();
+      string path = string.Format(PathFor.SetSignificantChangeSatelliteSiteArrangement, id);
+
+      var result = await httpClientService.Put<SetSignificantChangeSatelliteSiteArrangementCommand, object>(
+         httpClient,
+         path,
+         command);
+
+      if (!result.Success)
+      {
+         throw new ApiResponseException($"Request to Api failed | StatusCode - {result.StatusCode}");
+      }
+   }
+
+   public async Task SetSpecialSchoolSatelliteConsiderations(int id, SetSignificantChangeSpecialSchoolSatelliteConsiderationsCommand command)
+   {
+      HttpClient httpClient = httpClientFactory.CreateAcademisationClient();
+      string path = string.Format(PathFor.SetSignificantChangeSpecialSchoolSatelliteConsiderations, id);
+
+      var result = await httpClientService.Put<SetSignificantChangeSpecialSchoolSatelliteConsiderationsCommand, object>(
+         httpClient,
+         path,
+         command);
+
+      if (!result.Success)
+      {
+         throw new ApiResponseException($"Request to Api failed | StatusCode - {result.StatusCode}");
+      }
+   }
+
+   public async Task SetMainstreamSchoolSatelliteConsiderations(int id, SetSignificantChangeMainstreamSchoolSatelliteConsiderationsCommand command)
+   {
+      HttpClient httpClient = httpClientFactory.CreateAcademisationClient();
+      string path = string.Format(PathFor.SetSignificantChangeMainstreamSchoolSatelliteConsiderations, id);
+
+      var result = await httpClientService.Put<SetSignificantChangeMainstreamSchoolSatelliteConsiderationsCommand, object>(
+         httpClient,
+         path,
+         command);
+
+      if (!result.Success)
+      {
+         throw new ApiResponseException($"Request to Api failed | StatusCode - {result.StatusCode}");
+      }
+   }
+
+   public async Task SetSpecialistBaseConsiderations(int id, SetSignificantChangeSpecialistBaseConsiderationsCommand command)
+   {
+      HttpClient httpClient = httpClientFactory.CreateAcademisationClient();
+      string path = string.Format(PathFor.SetSignificantChangeSpecialistBaseConsiderations, id);
+
+      var result = await httpClientService.Put<SetSignificantChangeSpecialistBaseConsiderationsCommand, object>(
+         httpClient,
+         path,
+         command);
+
+      if (!result.Success)
+      {
+         throw new ApiResponseException($"Request to Api failed | StatusCode - {result.StatusCode}");
+      }
+   }
+
+   public async Task SetTrustExperienceAndGovernance(int id, SetSignificantChangeTrustExperienceAndGovernanceCommand command)
+   {
+      HttpClient httpClient = httpClientFactory.CreateAcademisationClient();
+      string path = string.Format(PathFor.SetSignificantChangeTrustExperienceAndGovernance, id);
+
+      var result = await httpClientService.Put<SetSignificantChangeTrustExperienceAndGovernanceCommand, object>(
+         httpClient,
+         path,
+         command);
+
+      if (!result.Success)
+      {
+         throw new ApiResponseException($"Request to Api failed | StatusCode - {result.StatusCode}");
+      }
+   }
+
+   public async Task SetImpactOnSenProvision(int id, SetSignificantChangeImpactOnSenProvisionCommand command)
+   {
+      HttpClient httpClient = httpClientFactory.CreateAcademisationClient();
+      string path = string.Format(PathFor.SetSignificantChangeImpactOnSenProvision, id);
+
+      var result = await httpClientService.Put<SetSignificantChangeImpactOnSenProvisionCommand, object>(
+         httpClient,
+         path,
+         command);
+
+      if (!result.Success)
+      {
+         throw new ApiResponseException($"Request to Api failed | StatusCode - {result.StatusCode}");
+      }
+   }
+
+   public async Task SetLocalSenPlans(int id, SetSignificantChangeLocalSenPlansCommand command)
+   {
+      HttpClient httpClient = httpClientFactory.CreateAcademisationClient();
+      string path = string.Format(PathFor.SetSignificantChangeLocalSenPlans, id);
+
+      var result = await httpClientService.Put<SetSignificantChangeLocalSenPlansCommand, object>(
+         httpClient,
+         path,
+         command);
+
+      if (!result.Success)
+      {
+         throw new ApiResponseException($"Request to Api failed | StatusCode - {result.StatusCode}");
+      }
+   }
+
+   public async Task SetAcademyPerformanceConcerns(int id, SetSignificantChangeAcademyPerformanceConcernsCommand command)
+   {
+      HttpClient httpClient = httpClientFactory.CreateAcademisationClient();
+      string path = string.Format(PathFor.SetSignificantChangeAcademyPerformanceConcerns, id);
+
+      var result = await httpClientService.Put<SetSignificantChangeAcademyPerformanceConcernsCommand, object>(
+         httpClient,
+         path,
+         command);
+
+      if (!result.Success)
+      {
+         throw new ApiResponseException($"Request to Api failed | StatusCode - {result.StatusCode}");
+      }
+   }
+
 }

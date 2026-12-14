@@ -28,7 +28,7 @@ public class FundingModelTests
       SignificantChangeProjectResponse project = BuildProject(id);
       project.Funding.FundingAnswer = FundingAnswer.No;
       project.Funding.AdditionalInformation = "Funding gap identified";
-      project.Funding.SupportingEvidence = "Board minutes link";
+      project.Funding.SupportingEvidence = "https://educationgovuk.sharepoint.com/sites/funding/board-minutes";
 
       Mock<ISignificantChangeProjectRepository> repository = BuildRepository(id, project);
 
@@ -39,14 +39,17 @@ public class FundingModelTests
       result.Should().BeOfType<PageResult>();
       sut.FundingAnswer.Should().Be(FundingAnswer.No);
       sut.AdditionalInformation.Should().Be("Funding gap identified");
-      sut.SupportingEvidence.Should().Be("Board minutes link");
+      sut.SupportingEvidence.Should().Be("https://educationgovuk.sharepoint.com/sites/funding/board-minutes");
       repository.Verify(x => x.GetProjectById(id), Times.Once);
    }
 
    [Theory]
-   [InlineData(FundingAnswer.Yes)]
-   [InlineData(FundingAnswer.NotApplicable)]
-   public async Task OnPostAsync_WhenAnswerIsNotNo_ShouldSaveWithoutAdditionalInformationAndRedirect(FundingAnswer answer)
+   [InlineData(FundingAnswer.Yes, false)]
+   [InlineData(FundingAnswer.Yes, true)]
+   [InlineData(FundingAnswer.NotApplicable, false)]
+   [InlineData(FundingAnswer.NotApplicable, true)]
+   public async Task OnPostAsync_WhenAnswerIsNotNo_ShouldSaveWithoutAdditionalInformationAndRedirect(
+      FundingAnswer answer, bool returnToDecision)
    {
       const int id = 613;
 
@@ -56,14 +59,20 @@ public class FundingModelTests
          .Returns(Task.CompletedTask);
 
       IndexModel sut = BuildModel(repository.Object);
+      if (returnToDecision)
+      {
+         sut.Request.QueryString = QueryString.Create("return", Links.SignificantChangeDecision.RecordDecision.Page);
+      }
       sut.FundingAnswer = answer;
       sut.AdditionalInformation = "This should be cleared";
-      sut.SupportingEvidence = "Supporting evidence";
+      sut.SupportingEvidence = "https://educationgovuk.sharepoint.com/sites/funding/evidence";
 
       IActionResult result = await sut.OnPostAsync(id);
 
       RedirectToPageResult redirect = Assert.IsType<RedirectToPageResult>(result);
-      redirect.PageName.Should().Be(Links.SignificantChange.SignificantChangeTaskList.Page);
+      redirect.PageName.Should().Be(returnToDecision
+         ? Links.SignificantChangeDecision.RecordDecision.Page
+         : Links.SignificantChange.SignificantChangeTaskList.Page);
       redirect.RouteValues.Should().ContainKey("id").WhoseValue.Should().Be(id);
 
       repository.Verify(x => x.SetFunding(
@@ -71,7 +80,7 @@ public class FundingModelTests
          It.Is<SetSignificantChangeFundingCommand>(command =>
             command.FundingAnswer == answer
             && command.AdditionalInformation == null
-            && command.SupportingEvidence == "Supporting evidence")), Times.Once);
+            && command.SupportingEvidenceSharepointLink == "https://educationgovuk.sharepoint.com/sites/funding/evidence")), Times.Once);
    }
 
    [Fact]
@@ -87,7 +96,7 @@ public class FundingModelTests
       IndexModel sut = BuildModel(repository.Object);
       sut.FundingAnswer = FundingAnswer.No;
       sut.AdditionalInformation = "Funding gap identified";
-      sut.SupportingEvidence = "Board minutes link";
+      sut.SupportingEvidence = "https://educationgovuk.sharepoint.com/sites/funding/board-minutes";
 
       IActionResult result = await sut.OnPostAsync(id);
 
@@ -98,7 +107,7 @@ public class FundingModelTests
          It.Is<SetSignificantChangeFundingCommand>(command =>
             command.FundingAnswer == FundingAnswer.No
             && command.AdditionalInformation == "Funding gap identified"
-            && command.SupportingEvidence == "Board minutes link")), Times.Once);
+            && command.SupportingEvidenceSharepointLink == "https://educationgovuk.sharepoint.com/sites/funding/board-minutes")), Times.Once);
    }
 
    [Fact]

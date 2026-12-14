@@ -1,7 +1,11 @@
+using Dfe.Academisation.ExtensionMethods;
 using Dfe.PrepareConversions.Data.Models.SignificantChange;
 using Dfe.PrepareConversions.Data.Services.Interfaces;
+using Dfe.PrepareConversions.Models;
 using Dfe.PrepareConversions.Services;
+using Dfe.PrepareConversions.Utils;
 using Microsoft.AspNetCore.Mvc;
+using System.ComponentModel.DataAnnotations;
 using System.Threading.Tasks;
 using FundingAnswerType = Dfe.PrepareConversions.Data.Models.SignificantChange.FundingAnswer;
 
@@ -18,6 +22,8 @@ public class IndexModel(ISignificantChangeProjectRepository repository, ErrorSer
    public string AdditionalInformation { get; set; }
 
    [BindProperty]
+   [SharePointLink]
+   [Display(Name = "Supporting Evidence")]
    public string SupportingEvidence { get; set; }
 
    protected override string TaskTitle => "Funding";
@@ -52,7 +58,7 @@ public class IndexModel(ISignificantChangeProjectRepository repository, ErrorSer
       if (!ModelState.IsValid)
       {
          errorService.AddErrors(
-            [nameof(FundingAnswer), nameof(AdditionalInformation)],
+            [nameof(FundingAnswer), nameof(AdditionalInformation), nameof(SupportingEvidence)],
             ModelState);
 
          return Page();
@@ -65,7 +71,7 @@ public class IndexModel(ISignificantChangeProjectRepository repository, ErrorSer
 
       await _repository.SetFunding(id, command);
 
-      return RedirectToTaskList(id);
+      return RedirectToTaskListOrReturnPage(id);
    }
 
    private void Validate()

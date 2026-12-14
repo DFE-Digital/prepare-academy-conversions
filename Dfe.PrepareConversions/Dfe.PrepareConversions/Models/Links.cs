@@ -102,16 +102,31 @@ public static class Links
       public static readonly LinkItem ListView = AddLinkItem(backText: "Back", page: "/SignificantChange/ProjectList/Index");
       public static readonly LinkItem SignificantChangeTaskList = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/Index");
       public static readonly LinkItem SignificantChangeProjectAssignment = AddLinkItem(backText: "Back", page: "/SignificantChange/ProjectAssignment/Index");
-      public static readonly LinkItem StakeholderConsultation = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/StakeholderConsultation/Index");
-      public static readonly LinkItem StakeholderObjections = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/StakeholderObjections/Index");
-      public static readonly LinkItem AdmissionVariationConsultation = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/AdmissionVariationConsultation/Index");
+      public static readonly LinkItem OtherStakeholderEngagement = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/StakeholderObjections/Index");
       public static readonly LinkItem ConsultationDuration = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/ConsultationDuration/Index");
       public static readonly LinkItem PublicSectorEqualityDuty = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/PublicSectorEqualityDuty/Index");
       public static readonly LinkItem ReligiousBodyConsultation = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/ReligiousBodyConsultation/Index");
+      public static readonly LinkItem LocalAuthorityObjections = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/LocalAuthorityObjections/Index");
       public static readonly LinkItem ConfirmProjectDates = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/ConfirmProjectDates/Index");
+      public static readonly LinkItem LandTransactionConsent = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/LandTransaction/Index");
+      public static readonly LinkItem AdmissionsVariationDetails = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/AdmissionsVariationDetails/Index");
       public static readonly LinkItem Funding = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/Funding/Index");
       public static readonly LinkItem PlanningPermission = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/PlanningPermission/Index");
+      public static readonly LinkItem OfstedInspection = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/Ofsted/Index");
+      public static readonly LinkItem OfstedInspectionQuestion = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/Ofsted/InspectionQuestion");
+      public static readonly LinkItem AdmissionsVariationRecommendation = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/AdmissionsVariationRecommendation/Index");
+      public static readonly LinkItem SignificantChangeRecommendation = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/Recommendation/Index");
+      public static readonly LinkItem ClearanceDetails = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/Clearance/Index");
       public static readonly LinkItem HqtfConsideration = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/HqtfConsideration/Index");
+      public static readonly LinkItem FhaRisksOrIssuesRaised = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/FhaRisksOrIssuesRaised/Index");
+      public static readonly LinkItem SpecialSchoolSatelliteConsiderations = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/SpecialSchoolSatelliteConsiderations/Index");
+      public static readonly LinkItem SatelliteSiteArrangement = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/SatelliteSiteArrangement/Index");
+      public static readonly LinkItem MainstreamSchoolSatelliteConsiderations = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/MainstreamSchoolSatelliteConsiderations/Index");
+      public static readonly LinkItem SpecialistBaseConsiderations = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/SpecialistBaseConsiderations/Index");
+      public static readonly LinkItem TrustExperienceAndGovernance = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/TrustExperienceAndGovernance/Index");
+      public static readonly LinkItem ImpactOnSenProvision = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/ImpactOnSenProvision/Index");
+      public static readonly LinkItem LocalSenPlans = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/LocalSenPlans/Index");
+      public static readonly LinkItem AcademyPerformanceConcerns = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/AcademyPerformanceConcerns/Index");
    }
 
    public static class SignificantChangePreview

@@ -20,6 +20,83 @@ public class SignificantChangeProjectRepositoryTests
 {
    [Theory]
    [AutoMoqData]
+   public async Task SetSatelliteSiteArrangement_PutsToExpectedPath(
+      [Frozen] Mock<IHttpClientService> httpClientService,
+      [Frozen] Mock<IDfeHttpClientFactory> httpClientFactory,
+      SignificantChangeProjectRepository sut)
+   {
+      HttpClient client = new();
+      SetSignificantChangeSatelliteSiteArrangementCommand command = new(YesNoNotApplicableAnswer.No, "Mitigation", "Evidence");
+      httpClientFactory.Setup(x => x.CreateAcademisationClient()).Returns(client);
+      httpClientService.Setup(x => x.Put<SetSignificantChangeSatelliteSiteArrangementCommand, object>(
+            client, "/significant-change/82/SatelliteSiteArrangement", command))
+         .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.OK, new object()));
+
+      await sut.SetSatelliteSiteArrangement(82, command);
+
+      httpClientService.Verify(x => x.Put<SetSignificantChangeSatelliteSiteArrangementCommand, object>(
+         client, "/significant-change/82/SatelliteSiteArrangement", command), Times.Once);
+   }
+
+   [Theory]
+   [AutoMoqData]
+   public async Task SetSatelliteSiteArrangement_WhenApiFails_Throws(
+      [Frozen] Mock<IHttpClientService> httpClientService,
+      SignificantChangeProjectRepository sut)
+   {
+      httpClientService.Setup(x => x.Put<SetSignificantChangeSatelliteSiteArrangementCommand, object>(
+            It.IsAny<HttpClient>(), "/significant-change/82/SatelliteSiteArrangement",
+            It.IsAny<SetSignificantChangeSatelliteSiteArrangementCommand>()))
+         .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.InternalServerError, null));
+
+      await Assert.ThrowsAsync<ApiResponseException>(() => sut.SetSatelliteSiteArrangement(82,
+         new SetSignificantChangeSatelliteSiteArrangementCommand(YesNoNotApplicableAnswer.Yes, null, null)));
+   }
+
+   [Theory]
+   [AutoMoqData]
+   public async Task SetClearance_WhenApiCallSucceeds_ShouldPutToExpectedPath(
+      [Frozen] Mock<IHttpClientService> httpClientService,
+      [Frozen] Mock<IDfeHttpClientFactory> httpClientFactory,
+      SignificantChangeProjectRepository sut)
+   {
+      const int id = 82;
+      string expectedPath = string.Format(PathFor.SetSignificantChangeClearance, id);
+      HttpClient httpClient = new();
+      SetSignificantChangeClearanceCommand command = new("Regions Group clearer", "Trust Regulation clearer");
+
+      httpClientFactory
+         .Setup(x => x.CreateAcademisationClient())
+         .Returns(httpClient);
+
+      httpClientService
+         .Setup(x => x.Put<SetSignificantChangeClearanceCommand, object>(httpClient, expectedPath, command))
+         .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.OK, new object()));
+
+      await sut.SetClearance(id, command);
+
+      httpClientService.Verify(
+         x => x.Put<SetSignificantChangeClearanceCommand, object>(httpClient, expectedPath, command),
+         Times.Once);
+   }
+
+   [Theory]
+   [AutoMoqData]
+   public async Task SetClearance_WhenApiCallFails_ShouldThrowApiResponseException(
+      [Frozen] Mock<IHttpClientService> httpClientService,
+      SignificantChangeProjectRepository sut)
+   {
+      httpClientService
+         .Setup(x => x.Put<SetSignificantChangeClearanceCommand, object>(
+            It.IsAny<HttpClient>(), It.IsAny<string>(), It.IsAny<SetSignificantChangeClearanceCommand>()))
+         .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.InternalServerError, null));
+
+      await Assert.ThrowsAsync<ApiResponseException>(() => sut.SetClearance(82,
+         new SetSignificantChangeClearanceCommand("Regions Group clearer", "Trust Regulation clearer")));
+   }
+
+   [Theory]
+   [AutoMoqData]
    public async Task CreateProject_ShouldPostToApiAndReturnResponse(
       [Frozen] Mock<IHttpClientService> httpClientService,
       [Frozen] Mock<IDfeHttpClientFactory> httpClientFactory,
@@ -360,33 +437,6 @@ public class SignificantChangeProjectRepositoryTests
 
    [Theory]
    [AutoMoqData]
-   public async Task SetStakeholderConsultation_WhenApiCallSucceeds_ShouldPutToExpectedPath(
-      [Frozen] Mock<IHttpClientService> httpClientService,
-      [Frozen] Mock<IDfeHttpClientFactory> httpClientFactory,
-      SignificantChangeProjectRepository sut)
-   {
-      const int id = 77;
-      string expectedPath = string.Format(PathFor.SetSignificantChangeStakeholderConsultation, id);
-      HttpClient httpClient = new();
-      SetSignificantChangeStakeholderConsultationCommand command = new(false, "Consultation is scheduled next week");
-
-      httpClientFactory
-         .Setup(x => x.CreateAcademisationClient())
-         .Returns(httpClient);
-
-      httpClientService
-         .Setup(x => x.Put<SetSignificantChangeStakeholderConsultationCommand, object>(httpClient, expectedPath, command))
-         .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.OK, new object()));
-
-      await sut.SetStakeholderConsultation(id, command);
-
-      httpClientService.Verify(
-         x => x.Put<SetSignificantChangeStakeholderConsultationCommand, object>(httpClient, expectedPath, command),
-         Times.Once);
-   }
-
-   [Theory]
-   [AutoMoqData]
    public async Task RecordDecision_ShouldThrow_WhenApiCallFails(
       [Frozen] Mock<IHttpClientService> httpClientService,
       [Frozen] Mock<IDfeHttpClientFactory> httpClientFactory,
@@ -404,25 +454,6 @@ public class SignificantChangeProjectRepositoryTests
 
       await sut.Invoking(s => s.RecordDecision(decision))
          .Should().ThrowAsync<ApiResponseException>();
-   }
-
-   [Theory]
-   [AutoMoqData]
-   public async Task SetStakeholderConsultation_WhenApiCallFails_ShouldThrowApiResponseException(
-      [Frozen] Mock<IHttpClientService> httpClientService,
-      SignificantChangeProjectRepository sut)
-   {
-      const int id = 77;
-      string expectedPath = string.Format(PathFor.SetSignificantChangeStakeholderConsultation, id);
-      SetSignificantChangeStakeholderConsultationCommand command = new(false, "Reason");
-
-      httpClientService
-         .Setup(x => x.Put<SetSignificantChangeStakeholderConsultationCommand, object>(It.IsAny<HttpClient>(), expectedPath, command))
-         .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.InternalServerError, null));
-
-      ApiResponseException exception = await Assert.ThrowsAsync<ApiResponseException>(() => sut.SetStakeholderConsultation(id, command));
-
-      exception.Message.Should().Be("Request to Api failed | StatusCode - InternalServerError");
    }
 
    [Theory]
@@ -481,7 +512,14 @@ public class SignificantChangeProjectRepositoryTests
       const int id = 78;
       string expectedPath = string.Format(PathFor.SetSignificantChangeReligiousBodyConsultation, id);
       HttpClient httpClient = new();
-      SetSignificantChangeReligiousBodyConsultationCommand command = new(false, "Further evidence is being gathered");
+      SetSignificantChangeReligiousBodyConsultationCommand command = new(
+         YesNoNotApplicableAnswer.No,
+         "Further evidence is being gathered",
+         YesNoNotApplicableAnswer.Yes,
+         null,
+         YesNoNotApplicableAnswer.NotApplicable,
+         null,
+         "https://example.test/evidence");
 
       httpClientFactory
          .Setup(x => x.CreateAcademisationClient())
@@ -506,7 +544,14 @@ public class SignificantChangeProjectRepositoryTests
    {
       const int id = 78;
       string expectedPath = string.Format(PathFor.SetSignificantChangeReligiousBodyConsultation, id);
-      SetSignificantChangeReligiousBodyConsultationCommand command = new(false, "Reason");
+      SetSignificantChangeReligiousBodyConsultationCommand command = new(
+         YesNoNotApplicableAnswer.No,
+         "Reason",
+         YesNoNotApplicableAnswer.Yes,
+         null,
+         YesNoNotApplicableAnswer.NotApplicable,
+         null,
+         string.Empty);
 
       httpClientService
          .Setup(x => x.Put<SetSignificantChangeReligiousBodyConsultationCommand, object>(It.IsAny<HttpClient>(), expectedPath, command))
@@ -519,50 +564,106 @@ public class SignificantChangeProjectRepositoryTests
 
       [Theory]
    [AutoMoqData]
-   public async Task SetStakeholderObjections_WhenApiCallSucceeds_ShouldPutToExpectedPath(
+   public async Task SetOtherStakeholderEngagement_WhenApiCallSucceeds_ShouldPutToExpectedPath(
       [Frozen] Mock<IHttpClientService> httpClientService,
       [Frozen] Mock<IDfeHttpClientFactory> httpClientFactory,
       SignificantChangeProjectRepository sut)
    {
       const int id = 88;
-      string expectedPath = string.Format(PathFor.SetSignificantChangeStakeholderObjections, id);
+      string expectedPath = string.Format(PathFor.SetSignificantChangeOtherStakeholderEngagement, id);
       HttpClient httpClient = new();
-      SetSignificantChangeStakeholderObjectionsCommand command = new(
-         SignificantChangeStakeholderObjection.YesNoFurtherInformationProvided,
-         "Additional information was provided");
+      SetSignificantChangeOtherStakeholderEngagementCommand command = new(
+         false,
+         "Consultation details",
+         true,
+         "Objection details",
+         YesNoNotApplicableAnswer.No,
+         "Notification details",
+         "https://example.test/evidence");
 
       httpClientFactory
          .Setup(x => x.CreateAcademisationClient())
          .Returns(httpClient);
 
       httpClientService
-         .Setup(x => x.Put<SetSignificantChangeStakeholderObjectionsCommand, object>(httpClient, expectedPath, command))
+         .Setup(x => x.Put<SetSignificantChangeOtherStakeholderEngagementCommand, object>(httpClient, expectedPath, command))
          .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.OK, new object()));
 
-      await sut.SetStakeholderObjections(id, command);
+      await sut.SetOtherStakeholderEngagement(id, command);
 
       httpClientService.Verify(
-         x => x.Put<SetSignificantChangeStakeholderObjectionsCommand, object>(httpClient, expectedPath, command),
+         x => x.Put<SetSignificantChangeOtherStakeholderEngagementCommand, object>(httpClient, expectedPath, command),
          Times.Once);
    }
 
    [Theory]
    [AutoMoqData]
-   public async Task SetStakeholderObjections_WhenApiCallFails_ShouldThrowApiResponseException(
+   public async Task SetOtherStakeholderEngagement_WhenApiCallFails_ShouldThrowApiResponseException(
       [Frozen] Mock<IHttpClientService> httpClientService,
       SignificantChangeProjectRepository sut)
    {
       const int id = 88;
-      string expectedPath = string.Format(PathFor.SetSignificantChangeStakeholderObjections, id);
-      SetSignificantChangeStakeholderObjectionsCommand command = new(
-         SignificantChangeStakeholderObjection.YesNoFurtherInformationProvided,
-         "Reason");
+      string expectedPath = string.Format(PathFor.SetSignificantChangeOtherStakeholderEngagement, id);
+      SetSignificantChangeOtherStakeholderEngagementCommand command = new(
+         false,
+         "Consultation details",
+         true,
+         "Objection details",
+         YesNoNotApplicableAnswer.No,
+         "Notification details",
+         "https://example.test/evidence");
 
       httpClientService
-         .Setup(x => x.Put<SetSignificantChangeStakeholderObjectionsCommand, object>(It.IsAny<HttpClient>(), expectedPath, command))
+         .Setup(x => x.Put<SetSignificantChangeOtherStakeholderEngagementCommand, object>(It.IsAny<HttpClient>(), expectedPath, command))
          .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.InternalServerError, null));
 
-      ApiResponseException exception = await Assert.ThrowsAsync<ApiResponseException>(() => sut.SetStakeholderObjections(id, command));
+      ApiResponseException exception = await Assert.ThrowsAsync<ApiResponseException>(() => sut.SetOtherStakeholderEngagement(id, command));
+
+      exception.Message.Should().Be("Request to Api failed | StatusCode - InternalServerError");
+   }
+
+   [Theory]
+   [AutoMoqData]
+   public async Task SetLocalAuthorityObjections_WhenApiCallSucceeds_ShouldPutToExpectedPath(
+      [Frozen] Mock<IHttpClientService> httpClientService,
+      [Frozen] Mock<IDfeHttpClientFactory> httpClientFactory,
+      SignificantChangeProjectRepository sut)
+   {
+      const int id = 79;
+      string expectedPath = string.Format(PathFor.SetSignificantChangeLocalAuthorityObjections, id);
+      HttpClient httpClient = new();
+      SetSignificantChangeLocalAuthorityObjectionsCommand command = new(true, "Objection details", "https://example.org/evidence");
+
+      httpClientFactory
+         .Setup(x => x.CreateAcademisationClient())
+         .Returns(httpClient);
+
+      httpClientService
+         .Setup(x => x.Put<SetSignificantChangeLocalAuthorityObjectionsCommand, object>(httpClient, expectedPath, command))
+         .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.OK, new object()));
+
+      await sut.SetLocalAuthorityObjections(id, command);
+
+      httpClientService.Verify(
+         x => x.Put<SetSignificantChangeLocalAuthorityObjectionsCommand, object>(httpClient, expectedPath, command),
+         Times.Once);
+   }
+
+   [Theory]
+   [AutoMoqData]
+   public async Task SetLocalAuthorityObjections_WhenApiCallFails_ShouldThrowApiResponseException(
+      [Frozen] Mock<IHttpClientService> httpClientService,
+      SignificantChangeProjectRepository sut)
+   {
+      const int id = 79;
+      string expectedPath = string.Format(PathFor.SetSignificantChangeLocalAuthorityObjections, id);
+      SetSignificantChangeLocalAuthorityObjectionsCommand command = new(false, null, null);
+
+      httpClientService
+         .Setup(x => x.Put<SetSignificantChangeLocalAuthorityObjectionsCommand, object>(It.IsAny<HttpClient>(), expectedPath, command))
+         .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.InternalServerError, null));
+
+      ApiResponseException exception = await Assert.ThrowsAsync<ApiResponseException>(() => sut.SetLocalAuthorityObjections(id, command));
 
       exception.Message.Should().Be("Request to Api failed | StatusCode - InternalServerError");
    }
@@ -821,53 +922,57 @@ public class SignificantChangeProjectRepositoryTests
 
       exception.Message.Should().Be("Request to Api failed | StatusCode - InternalServerError");
    }
-  
-    [Theory]
+
+   [Theory]
    [AutoMoqData]
-   public async Task SetAdmissionVariationConsultation_WhenApiCallSucceeds_ShouldPutToExpectedPath(
+   public async Task SetOfstedInspection_WhenApiCallSucceeds_ShouldPutToExpectedPath(
       [Frozen] Mock<IHttpClientService> httpClientService,
       [Frozen] Mock<IDfeHttpClientFactory> httpClientFactory,
       SignificantChangeProjectRepository sut)
    {
-      const int id = 78;
-      string expectedPath = string.Format(PathFor.SetAdmissionVariationConsultation, id);
+      const int id = 79;
+      string expectedPath = string.Format(PathFor.SetSignificantChangeOfstedInspection, id);
       HttpClient httpClient = new();
-      SetSignificantChangeAdmissionVariationConsultationCommand command = new(false, "Consultation did not include admission variation details");
+      SetSignificantChangeOfstedInspectionCommand command =
+         new(new DateTime(2025, 9, 19), false, "Improvement needed", null);
 
       httpClientFactory
          .Setup(x => x.CreateAcademisationClient())
          .Returns(httpClient);
 
       httpClientService
-         .Setup(x => x.Put<SetSignificantChangeAdmissionVariationConsultationCommand, object>(httpClient, expectedPath, command))
+         .Setup(x => x.Put<SetSignificantChangeOfstedInspectionCommand, object>(httpClient, expectedPath, command))
          .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.OK, new object()));
 
-      await sut.SetAdmissionVariationConsultation(id, command);
+      await sut.SetOfstedInspection(id, command);
 
       httpClientService.Verify(
-         x => x.Put<SetSignificantChangeAdmissionVariationConsultationCommand, object>(httpClient, expectedPath, command),
+         x => x.Put<SetSignificantChangeOfstedInspectionCommand, object>(httpClient, expectedPath, command),
          Times.Once);
    }
 
    [Theory]
    [AutoMoqData]
-   public async Task SetAdmissionVariationConsultation_WhenApiCallFails_ShouldThrowApiResponseException(
+   public async Task SetOfstedInspection_WhenApiCallFails_ShouldThrowApiResponseException(
       [Frozen] Mock<IHttpClientService> httpClientService,
       SignificantChangeProjectRepository sut)
    {
-      const int id = 78;
-      string expectedPath = string.Format(PathFor.SetAdmissionVariationConsultation, id);
-      SetSignificantChangeAdmissionVariationConsultationCommand command = new(false, "Reason");
+      const int id = 79;
+      string expectedPath = string.Format(PathFor.SetSignificantChangeOfstedInspection, id);
+      SetSignificantChangeOfstedInspectionCommand command =
+         new(new DateTime(2025, 9, 19), true, null, null);
 
       httpClientService
-         .Setup(x => x.Put<SetSignificantChangeAdmissionVariationConsultationCommand, object>(It.IsAny<HttpClient>(), expectedPath, command))
+         .Setup(x => x.Put<SetSignificantChangeOfstedInspectionCommand, object>(
+            It.IsAny<HttpClient>(), expectedPath, command))
          .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.InternalServerError, null));
 
-      ApiResponseException exception = await Assert.ThrowsAsync<ApiResponseException>(() => sut.SetAdmissionVariationConsultation(id, command));
+      ApiResponseException exception = await Assert.ThrowsAsync<ApiResponseException>(
+         () => sut.SetOfstedInspection(id, command));
 
       exception.Message.Should().Be("Request to Api failed | StatusCode - InternalServerError");
    }
-  
+
    [Theory]
    [AutoMoqData]
    public async Task SetConsultationDuration_WhenApiCallSucceeds_ShouldPutToExpectedPath(
@@ -910,6 +1015,63 @@ public class SignificantChangeProjectRepositoryTests
          .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.InternalServerError, null));
 
       ApiResponseException exception = await Assert.ThrowsAsync<ApiResponseException>(() => sut.SetConsultationDuration(id, command));
+
+      exception.Message.Should().Be("Request to Api failed | StatusCode - InternalServerError");
+   }
+
+   [Theory]
+   [AutoMoqData]
+   public async Task SetLandTransaction_WhenApiCallSucceeds_ShouldPutToExpectedPath(
+      [Frozen] Mock<IHttpClientService> httpClientService,
+      [Frozen] Mock<IDfeHttpClientFactory> httpClientFactory,
+      SignificantChangeProjectRepository sut)
+   {
+      const int id = 67;
+      string expectedPath = string.Format(PathFor.SetSignificantChangeLandTransaction, id);
+      HttpClient httpClient = new();
+      SetSignificantChangeLandTransactionCommand command = new(
+         null,
+         "Application additional information",
+         null,
+         "Consent additional information",
+         "Supporting evidence");
+
+      httpClientFactory
+         .Setup(x => x.CreateAcademisationClient())
+         .Returns(httpClient);
+
+      httpClientService
+         .Setup(x => x.Put<SetSignificantChangeLandTransactionCommand, object>(httpClient, expectedPath, command))
+         .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.OK, new object()));
+
+      await sut.SetLandTransaction(id, command);
+
+      httpClientService.Verify(
+         x => x.Put<SetSignificantChangeLandTransactionCommand, object>(httpClient, expectedPath, command),
+         Times.Once);
+   }
+
+   [Theory]
+   [AutoMoqData]
+   public async Task SetLandTransaction_WhenApiCallFails_ShouldThrowApiResponseException(
+      [Frozen] Mock<IHttpClientService> httpClientService,
+      SignificantChangeProjectRepository sut)
+   {
+      const int id = 67;
+      string expectedPath = string.Format(PathFor.SetSignificantChangeLandTransaction, id);
+      SetSignificantChangeLandTransactionCommand command = new(
+         null,
+         "Application additional information",
+         null,
+         "Consent additional information",
+         "Supporting evidence");
+
+      httpClientService
+         .Setup(x => x.Put<SetSignificantChangeLandTransactionCommand, object>(It.IsAny<HttpClient>(), expectedPath, command))
+         .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.InternalServerError, null));
+
+      ApiResponseException exception = await Assert.ThrowsAsync<ApiResponseException>(
+         () => sut.SetLandTransaction(id, command));
 
       exception.Message.Should().Be("Request to Api failed | StatusCode - InternalServerError");
    }
@@ -1002,6 +1164,426 @@ public class SignificantChangeProjectRepositoryTests
          .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.InternalServerError, null));
 
       ApiResponseException exception = await Assert.ThrowsAsync<ApiResponseException>(() => sut.SetHQTFConsideration(id, command));
+
+      exception.Message.Should().Be("Request to Api failed | StatusCode - InternalServerError");
+   }
+
+   [Theory]
+   [AutoMoqData]
+   public async Task SetAdmissionsVariation_WhenApiCallSucceeds_ShouldPutToExpectedPath(
+      [Frozen] Mock<IHttpClientService> httpClientService,
+      [Frozen] Mock<IDfeHttpClientFactory> httpClientFactory,
+      SignificantChangeProjectRepository sut)
+   {
+      const int id = 81;
+      string expectedPath = string.Format(PathFor.SetSignificantChangeAdmissionsVariation, id);
+      HttpClient httpClient = new();
+      SetSignificantChangeAdmissionsVariationCommand command = new(true, "Admissions policy", true, false, true, null, null, null);
+
+      httpClientFactory
+         .Setup(x => x.CreateAcademisationClient())
+         .Returns(httpClient);
+
+      httpClientService
+         .Setup(x => x.Put<SetSignificantChangeAdmissionsVariationCommand, object>(httpClient, expectedPath, command))
+         .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.OK, new object()));
+
+      await sut.SetAdmissionsVariation(id, command);
+
+      httpClientService.Verify(
+         x => x.Put<SetSignificantChangeAdmissionsVariationCommand, object>(httpClient, expectedPath, command),
+         Times.Once);
+   }
+
+   [Theory]
+   [AutoMoqData]
+   public async Task SetAdmissionsVariation_WhenApiCallFails_ShouldThrowApiResponseException(
+      [Frozen] Mock<IHttpClientService> httpClientService,
+      SignificantChangeProjectRepository sut)
+   {
+      const int id = 81;
+      string expectedPath = string.Format(PathFor.SetSignificantChangeAdmissionsVariation, id);
+      SetSignificantChangeAdmissionsVariationCommand command = new(true, "Admissions policy", true, false, true, null, null, null);
+
+      httpClientService
+         .Setup(x => x.Put<SetSignificantChangeAdmissionsVariationCommand, object>(It.IsAny<HttpClient>(), expectedPath, command))
+         .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.InternalServerError, null));
+
+      ApiResponseException exception = await Assert.ThrowsAsync<ApiResponseException>(
+         () => sut.SetAdmissionsVariation(id, command));
+
+      exception.Message.Should().Be("Request to Api failed | StatusCode - InternalServerError");
+   }
+
+   [Theory]
+   [AutoMoqData]
+   public async Task SetAdmissionsVariationRecommendation_WhenApiCallSucceeds_ShouldPutToExpectedPath(
+      [Frozen] Mock<IHttpClientService> httpClientService,
+      [Frozen] Mock<IDfeHttpClientFactory> httpClientFactory,
+      SignificantChangeProjectRepository sut)
+   {
+      const int id = 80;
+      string expectedPath = string.Format(PathFor.AdmissionsVariationRecommendation, id);
+      HttpClient httpClient = new();
+      SetAdmissionsVariationRecommendationCommand command = new(AdmissionsVariationRecommendationAnswer.Approve);
+
+      httpClientFactory
+         .Setup(x => x.CreateAcademisationClient())
+         .Returns(httpClient);
+
+      httpClientService
+         .Setup(x => x.Put<SetAdmissionsVariationRecommendationCommand, object>(httpClient, expectedPath, command))
+         .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.OK, new object()));
+
+      await sut.SetAdmissionsVariationRecommendation(id, command);
+
+      httpClientService.Verify(
+         x => x.Put<SetAdmissionsVariationRecommendationCommand, object>(httpClient, expectedPath, command),
+         Times.Once);
+   }
+
+   [Theory]
+   [AutoMoqData]
+   public async Task SetAdmissionsVariationRecommendation_WhenApiCallFails_ShouldThrowApiResponseException(
+      [Frozen] Mock<IHttpClientService> httpClientService,
+      SignificantChangeProjectRepository sut)
+   {
+      const int id = 80;
+      string expectedPath = string.Format(PathFor.AdmissionsVariationRecommendation, id);
+      SetAdmissionsVariationRecommendationCommand command = new(AdmissionsVariationRecommendationAnswer.Approve);
+
+      httpClientService
+         .Setup(x => x.Put<SetAdmissionsVariationRecommendationCommand, object>(It.IsAny<HttpClient>(), expectedPath, command))
+         .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.InternalServerError, null));
+
+      ApiResponseException exception = await Assert.ThrowsAsync<ApiResponseException>(() => sut.SetAdmissionsVariationRecommendation(id, command));
+
+      exception.Message.Should().Be("Request to Api failed | StatusCode - InternalServerError");
+   }
+
+   [Theory]
+   [AutoMoqData]
+   public async Task SetFhaRisksOrIssuesRaised_WhenApiCallSucceeds_ShouldPutToExpectedPath(
+      [Frozen] Mock<IHttpClientService> httpClientService,
+      [Frozen] Mock<IDfeHttpClientFactory> httpClientFactory,
+      SignificantChangeProjectRepository sut)
+   {
+      const int id = 81;
+      string expectedPath = string.Format(PathFor.SetSignificantChangeFhaRisksOrIssuesRaised, id);
+      HttpClient httpClient = new();
+      SetSignificantChangeFhaRisksOrIssuesRaisedCommand command = new(true, "Cashflow risk", "FHA report");
+
+      httpClientFactory
+         .Setup(x => x.CreateAcademisationClient())
+         .Returns(httpClient);
+
+      httpClientService
+         .Setup(x => x.Put<SetSignificantChangeFhaRisksOrIssuesRaisedCommand, object>(httpClient, expectedPath, command))
+         .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.OK, new object()));
+
+      await sut.SetFhaRisksOrIssuesRaised(id, command);
+
+      httpClientService.Verify(
+         x => x.Put<SetSignificantChangeFhaRisksOrIssuesRaisedCommand, object>(httpClient, expectedPath, command),
+         Times.Once);
+   }
+
+   [Theory]
+   [AutoMoqData]
+   public async Task SetFhaRisksOrIssuesRaised_WhenApiCallFails_ShouldThrowApiResponseException(
+      [Frozen] Mock<IHttpClientService> httpClientService,
+      SignificantChangeProjectRepository sut)
+   {
+      const int id = 81;
+      string expectedPath = string.Format(PathFor.SetSignificantChangeFhaRisksOrIssuesRaised, id);
+      SetSignificantChangeFhaRisksOrIssuesRaisedCommand command = new(false, null, "Evidence");
+
+      httpClientService
+         .Setup(x => x.Put<SetSignificantChangeFhaRisksOrIssuesRaisedCommand, object>(It.IsAny<HttpClient>(), expectedPath, command))
+         .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.InternalServerError, null));
+
+      ApiResponseException exception = await Assert.ThrowsAsync<ApiResponseException>(() => sut.SetFhaRisksOrIssuesRaised(id, command));
+
+      exception.Message.Should().Be("Request to Api failed | StatusCode - InternalServerError");
+   }
+
+   [Theory]
+   [AutoMoqData]
+   public async Task SetSpecialistBaseConsiderations_WhenApiCallSucceeds_ShouldPutToExpectedPath(
+      [Frozen] Mock<IHttpClientService> httpClientService,
+      [Frozen] Mock<IDfeHttpClientFactory> httpClientFactory,
+      SignificantChangeProjectRepository sut)
+   {
+      const int id = 82;
+      const string expectedPath = "/significant-change/82/SpecialistBaseConsiderations";
+      HttpClient httpClient = new();
+      SetSignificantChangeSpecialistBaseConsiderationsCommand command = new(
+         YesNoNotApplicableAnswer.No, "Requirements gap", "Evidence");
+      httpClientFactory.Setup(x => x.CreateAcademisationClient()).Returns(httpClient);
+      httpClientService
+         .Setup(x => x.Put<SetSignificantChangeSpecialistBaseConsiderationsCommand, object>(httpClient, expectedPath, command))
+         .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.OK, new object()));
+
+      await sut.SetSpecialistBaseConsiderations(id, command);
+
+      httpClientService.Verify(x => x.Put<SetSignificantChangeSpecialistBaseConsiderationsCommand, object>(
+         httpClient, expectedPath, command), Times.Once);
+   }
+
+   [Theory]
+   [AutoMoqData]
+   public async Task SetSpecialistBaseConsiderations_WhenApiCallFails_ShouldThrow(
+      [Frozen] Mock<IHttpClientService> httpClientService,
+      SignificantChangeProjectRepository sut)
+   {
+      SetSignificantChangeSpecialistBaseConsiderationsCommand command = new(
+         YesNoNotApplicableAnswer.Yes, null, null);
+      httpClientService
+         .Setup(x => x.Put<SetSignificantChangeSpecialistBaseConsiderationsCommand, object>(
+            It.IsAny<HttpClient>(), "/significant-change/82/SpecialistBaseConsiderations", command))
+         .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.InternalServerError, null));
+
+      await Assert.ThrowsAsync<ApiResponseException>(() => sut.SetSpecialistBaseConsiderations(82, command));
+   }
+
+   [Theory]
+   [AutoMoqData]
+   public async Task SetMainstreamSchoolSatelliteConsiderations_WhenApiCallSucceeds_ShouldPutToExpectedPath(
+      [Frozen] Mock<IHttpClientService> httpClientService,
+      [Frozen] Mock<IDfeHttpClientFactory> httpClientFactory,
+      SignificantChangeProjectRepository sut)
+   {
+      const int id = 82;
+      const string expectedPath = "/significant-change/82/MainstreamSchoolSatelliteConsiderations";
+      HttpClient httpClient = new();
+      SetSignificantChangeMainstreamSchoolSatelliteConsiderationsCommand command = new(
+         YesNoNotApplicableAnswer.No, "Requirements gap", "Evidence");
+      httpClientFactory.Setup(x => x.CreateAcademisationClient()).Returns(httpClient);
+      httpClientService
+         .Setup(x => x.Put<SetSignificantChangeMainstreamSchoolSatelliteConsiderationsCommand, object>(httpClient, expectedPath, command))
+         .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.OK, new object()));
+
+      await sut.SetMainstreamSchoolSatelliteConsiderations(id, command);
+
+      httpClientService.Verify(x => x.Put<SetSignificantChangeMainstreamSchoolSatelliteConsiderationsCommand, object>(
+         httpClient, expectedPath, command), Times.Once);
+   }
+
+   [Theory]
+   [AutoMoqData]
+   public async Task SetMainstreamSchoolSatelliteConsiderations_WhenApiCallFails_ShouldThrow(
+      [Frozen] Mock<IHttpClientService> httpClientService,
+      SignificantChangeProjectRepository sut)
+   {
+      SetSignificantChangeMainstreamSchoolSatelliteConsiderationsCommand command = new(
+         YesNoNotApplicableAnswer.Yes, null, null);
+      httpClientService
+         .Setup(x => x.Put<SetSignificantChangeMainstreamSchoolSatelliteConsiderationsCommand, object>(
+            It.IsAny<HttpClient>(), "/significant-change/82/MainstreamSchoolSatelliteConsiderations", command))
+         .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.InternalServerError, null));
+
+      await Assert.ThrowsAsync<ApiResponseException>(() => sut.SetMainstreamSchoolSatelliteConsiderations(82, command));
+   }
+
+   [Theory]
+   [AutoMoqData]
+   public async Task SetTrustExperienceAndGovernance_WhenApiCallSucceeds_ShouldPutToExpectedPath(
+      [Frozen] Mock<IHttpClientService> httpClientService,
+      [Frozen] Mock<IDfeHttpClientFactory> httpClientFactory,
+      SignificantChangeProjectRepository sut)
+   {
+      const int id = 82;
+      const string expectedPath = "/significant-change/82/TrustExperienceAndGovernance";
+      HttpClient httpClient = new();
+      SetSignificantChangeTrustExperienceAndGovernanceCommand command = new(
+         YesNoNotApplicableAnswer.No, "Governance gap", "Evidence");
+      httpClientFactory.Setup(x => x.CreateAcademisationClient()).Returns(httpClient);
+      httpClientService
+         .Setup(x => x.Put<SetSignificantChangeTrustExperienceAndGovernanceCommand, object>(httpClient, expectedPath, command))
+         .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.OK, new object()));
+
+      await sut.SetTrustExperienceAndGovernance(id, command);
+
+      httpClientService.Verify(x => x.Put<SetSignificantChangeTrustExperienceAndGovernanceCommand, object>(
+         httpClient, expectedPath, command), Times.Once);
+   }
+
+   [Theory]
+   [AutoMoqData]
+   public async Task SetTrustExperienceAndGovernance_WhenApiCallFails_ShouldThrow(
+      [Frozen] Mock<IHttpClientService> httpClientService,
+      SignificantChangeProjectRepository sut)
+   {
+      SetSignificantChangeTrustExperienceAndGovernanceCommand command = new(
+         YesNoNotApplicableAnswer.Yes, null, null);
+      httpClientService
+         .Setup(x => x.Put<SetSignificantChangeTrustExperienceAndGovernanceCommand, object>(
+            It.IsAny<HttpClient>(), "/significant-change/82/TrustExperienceAndGovernance", command))
+         .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.InternalServerError, null));
+
+      await Assert.ThrowsAsync<ApiResponseException>(() => sut.SetTrustExperienceAndGovernance(82, command));
+   }
+
+   [Theory]
+   [AutoMoqData]
+   public async Task SetImpactOnSenProvision_WhenApiCallSucceeds_ShouldPutToExpectedPath(
+      [Frozen] Mock<IHttpClientService> httpClientService,
+      [Frozen] Mock<IDfeHttpClientFactory> httpClientFactory,
+      SignificantChangeProjectRepository sut)
+   {
+      const int id = 83;
+      const string expectedPath = "/significant-change/83/ImpactOnSenProvision";
+      HttpClient httpClient = new();
+      SetSignificantChangeImpactOnSenProvisionCommand command = new(
+         YesNoNotApplicableAnswer.No, "Provision reduced", "Evidence");
+      httpClientFactory.Setup(x => x.CreateAcademisationClient()).Returns(httpClient);
+      httpClientService
+         .Setup(x => x.Put<SetSignificantChangeImpactOnSenProvisionCommand, object>(httpClient, expectedPath, command))
+         .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.OK, new object()));
+
+      await sut.SetImpactOnSenProvision(id, command);
+
+      httpClientService.Verify(x => x.Put<SetSignificantChangeImpactOnSenProvisionCommand, object>(
+         httpClient, expectedPath, command), Times.Once);
+   }
+
+   [Theory]
+   [AutoMoqData]
+   public async Task SetImpactOnSenProvision_WhenApiCallFails_ShouldThrow(
+      [Frozen] Mock<IHttpClientService> httpClientService,
+      SignificantChangeProjectRepository sut)
+   {
+      SetSignificantChangeImpactOnSenProvisionCommand command = new(
+         YesNoNotApplicableAnswer.Yes, null, null);
+      httpClientService
+         .Setup(x => x.Put<SetSignificantChangeImpactOnSenProvisionCommand, object>(
+            It.IsAny<HttpClient>(), "/significant-change/83/ImpactOnSenProvision", command))
+         .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.InternalServerError, null));
+
+      await Assert.ThrowsAsync<ApiResponseException>(() => sut.SetImpactOnSenProvision(83, command));
+   }
+
+   [Theory]
+   [AutoMoqData]
+   public async Task SetLocalSenPlans_WhenApiCallSucceeds_ShouldPutToExpectedPath(
+      [Frozen] Mock<IHttpClientService> httpClientService,
+      [Frozen] Mock<IDfeHttpClientFactory> httpClientFactory,
+      SignificantChangeProjectRepository sut)
+   {
+      const string expectedPath = "/significant-change/83/LocalSenPlans";
+      HttpClient httpClient = new();
+      SetSignificantChangeLocalSenPlansCommand command = new(YesNoNotApplicableAnswer.Yes, "Conflicts with plan", "Evidence");
+      httpClientFactory.Setup(x => x.CreateAcademisationClient()).Returns(httpClient);
+      httpClientService
+         .Setup(x => x.Put<SetSignificantChangeLocalSenPlansCommand, object>(httpClient, expectedPath, command))
+         .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.OK, new object()));
+
+      await sut.SetLocalSenPlans(83, command);
+
+      httpClientService.Verify(x => x.Put<SetSignificantChangeLocalSenPlansCommand, object>(
+         httpClient, expectedPath, command), Times.Once);
+   }
+
+   [Theory]
+   [AutoMoqData]
+   public async Task SetLocalSenPlans_WhenApiCallFails_ShouldThrow(
+      [Frozen] Mock<IHttpClientService> httpClientService,
+      SignificantChangeProjectRepository sut)
+   {
+      SetSignificantChangeLocalSenPlansCommand command = new(YesNoNotApplicableAnswer.No, null, null);
+      httpClientService
+         .Setup(x => x.Put<SetSignificantChangeLocalSenPlansCommand, object>(
+            It.IsAny<HttpClient>(), "/significant-change/83/LocalSenPlans", command))
+         .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.InternalServerError, null));
+
+      await Assert.ThrowsAsync<ApiResponseException>(() => sut.SetLocalSenPlans(83, command));
+   }
+
+   [Theory]
+   [AutoMoqData]
+   public async Task SetAcademyPerformanceConcerns_WhenApiCallSucceeds_ShouldPutToExpectedPath(
+      [Frozen] Mock<IHttpClientService> httpClientService,
+      [Frozen] Mock<IDfeHttpClientFactory> httpClientFactory,
+      SignificantChangeProjectRepository sut)
+   {
+      const string expectedPath = "/significant-change/84/AcademyPerformanceConcerns";
+      HttpClient httpClient = new();
+      SetSignificantChangeAcademyPerformanceConcernsCommand command = new(YesNoNotApplicableAnswer.Yes, "Performance concerns", "Evidence");
+      httpClientFactory.Setup(x => x.CreateAcademisationClient()).Returns(httpClient);
+      httpClientService
+         .Setup(x => x.Put<SetSignificantChangeAcademyPerformanceConcernsCommand, object>(httpClient, expectedPath, command))
+         .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.OK, new object()));
+
+      await sut.SetAcademyPerformanceConcerns(84, command);
+
+      httpClientService.Verify(x => x.Put<SetSignificantChangeAcademyPerformanceConcernsCommand, object>(
+         httpClient, expectedPath, command), Times.Once);
+   }
+
+   [Theory]
+   [AutoMoqData]
+   public async Task SetAcademyPerformanceConcerns_WhenApiCallFails_ShouldThrow(
+      [Frozen] Mock<IHttpClientService> httpClientService,
+      SignificantChangeProjectRepository sut)
+   {
+      SetSignificantChangeAcademyPerformanceConcernsCommand command = new(YesNoNotApplicableAnswer.No, null, null);
+      httpClientService
+         .Setup(x => x.Put<SetSignificantChangeAcademyPerformanceConcernsCommand, object>(
+            It.IsAny<HttpClient>(), "/significant-change/84/AcademyPerformanceConcerns", command))
+         .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.InternalServerError, null));
+
+      await Assert.ThrowsAsync<ApiResponseException>(() => sut.SetAcademyPerformanceConcerns(84, command));
+   }
+
+   [Theory]
+   [AutoMoqData]
+   public async Task SetSpecialSchoolSatelliteConsiderations_WhenApiCallSucceeds_ShouldPutToExpectedPath(
+      [Frozen] Mock<IHttpClientService> httpClientService,
+      [Frozen] Mock<IDfeHttpClientFactory> httpClientFactory,
+      SignificantChangeProjectRepository sut)
+   {
+      const int id = 82;
+      string expectedPath = string.Format(PathFor.SetSignificantChangeSpecialSchoolSatelliteConsiderations, id);
+      HttpClient httpClient = new();
+      SetSignificantChangeSpecialSchoolSatelliteConsiderationsCommand command = new(
+         YesNoNotApplicableAnswer.No,
+         "Requirements gap identified",
+         "Satellite site review");
+
+      httpClientFactory
+         .Setup(x => x.CreateAcademisationClient())
+         .Returns(httpClient);
+
+      httpClientService
+         .Setup(x => x.Put<SetSignificantChangeSpecialSchoolSatelliteConsiderationsCommand, object>(httpClient, expectedPath, command))
+         .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.OK, new object()));
+
+      await sut.SetSpecialSchoolSatelliteConsiderations(id, command);
+
+      httpClientService.Verify(
+         x => x.Put<SetSignificantChangeSpecialSchoolSatelliteConsiderationsCommand, object>(httpClient, expectedPath, command),
+         Times.Once);
+   }
+
+   [Theory]
+   [AutoMoqData]
+   public async Task SetSpecialSchoolSatelliteConsiderations_WhenApiCallFails_ShouldThrowApiResponseException(
+      [Frozen] Mock<IHttpClientService> httpClientService,
+      SignificantChangeProjectRepository sut)
+   {
+      const int id = 82;
+      string expectedPath = string.Format(PathFor.SetSignificantChangeSpecialSchoolSatelliteConsiderations, id);
+      SetSignificantChangeSpecialSchoolSatelliteConsiderationsCommand command = new(
+         YesNoNotApplicableAnswer.Yes,
+         string.Empty,
+         string.Empty);
+
+      httpClientService
+         .Setup(x => x.Put<SetSignificantChangeSpecialSchoolSatelliteConsiderationsCommand, object>(It.IsAny<HttpClient>(), expectedPath, command))
+         .ReturnsAsync(new ApiResponse<object>(HttpStatusCode.InternalServerError, null));
+
+      ApiResponseException exception = await Assert.ThrowsAsync<ApiResponseException>(
+         () => sut.SetSpecialSchoolSatelliteConsiderations(id, command));
 
       exception.Message.Should().Be("Request to Api failed | StatusCode - InternalServerError");
    }

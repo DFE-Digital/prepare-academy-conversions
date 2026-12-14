@@ -34,14 +34,28 @@ public interface ISignificantChangeProjectRepository
    Task UpdateDecision(SignificantChangeDecision decision);
    Task<ApiResponse<SignificantChangeDecision>> GetDecision(int id);
    Task SetConsultationDuration(int id, SetSignificantChangeConsultationDurationCommand command);
-   Task SetStakeholderConsultation(int id, SetSignificantChangeStakeholderConsultationCommand command);
    Task SetEqualitiesImpactAssessment(int id, SetSignificantChangeEqualitiesImpactAssessmentCommand command);
    Task SetReligiousBodyConsultation(int id, SetSignificantChangeReligiousBodyConsultationCommand command);
+   Task SetLocalAuthorityObjections(int id, SetSignificantChangeLocalAuthorityObjectionsCommand command);
    Task SetProjectDates(int id, SetSignificantChangeProjectDatesCommand command);
    Task SetPlanningPermission(int id, SetSignificantChangePlanningPermissionCommand command);
-   Task SetStakeholderObjections(int id, SetSignificantChangeStakeholderObjectionsCommand command);
-   Task SetAdmissionVariationConsultation(int id, SetSignificantChangeAdmissionVariationConsultationCommand command);
+   Task SetLandTransaction(int id, SetSignificantChangeLandTransactionCommand command);
+   Task SetOtherStakeholderEngagement(int id, SetSignificantChangeOtherStakeholderEngagementCommand command);
    Task SetFunding(int id, SetSignificantChangeFundingCommand command);
+   Task SetOfstedInspection(int id, SetSignificantChangeOfstedInspectionCommand command);
+   Task SetAdmissionsVariationRecommendation(int id, SetAdmissionsVariationRecommendationCommand command);
+   Task SetRecommendation(int id, SetSignificantChangeRecommendationCommand command);
+   Task SetClearance(int id, SetSignificantChangeClearanceCommand command);
    Task SetHQTFConsideration(int id, SetSignificantChangeHqtfConsiderationCommand command);
+   Task SetFhaRisksOrIssuesRaised(int id, SetSignificantChangeFhaRisksOrIssuesRaisedCommand command);
+   Task SetAdmissionsVariation(int id, SetSignificantChangeAdmissionsVariationCommand command);
 
+   Task SetSpecialSchoolSatelliteConsiderations(int id, SetSignificantChangeSpecialSchoolSatelliteConsiderationsCommand command);
+   Task SetSatelliteSiteArrangement(int id, SetSignificantChangeSatelliteSiteArrangementCommand command);
+   Task SetMainstreamSchoolSatelliteConsiderations(int id, SetSignificantChangeMainstreamSchoolSatelliteConsiderationsCommand command);
+   Task SetSpecialistBaseConsiderations(int id, SetSignificantChangeSpecialistBaseConsiderationsCommand command);
+   Task SetTrustExperienceAndGovernance(int id, SetSignificantChangeTrustExperienceAndGovernanceCommand command);
+   Task SetImpactOnSenProvision(int id, SetSignificantChangeImpactOnSenProvisionCommand command);
+   Task SetLocalSenPlans(int id, SetSignificantChangeLocalSenPlansCommand command);
+   Task SetAcademyPerformanceConcerns(int id, SetSignificantChangeAcademyPerformanceConcernsCommand command);
 }

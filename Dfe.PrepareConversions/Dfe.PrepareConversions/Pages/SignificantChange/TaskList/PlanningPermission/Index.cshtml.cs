@@ -1,7 +1,11 @@
+using Dfe.Academisation.ExtensionMethods;
 using Dfe.PrepareConversions.Data.Models.SignificantChange;
 using Dfe.PrepareConversions.Data.Services.Interfaces;
+using Dfe.PrepareConversions.Models;
 using Dfe.PrepareConversions.Services;
+using Dfe.PrepareConversions.Utils;
 using Microsoft.AspNetCore.Mvc;
+using System.ComponentModel.DataAnnotations;
 using System.Threading.Tasks;
 
 namespace Dfe.PrepareConversions.Pages.SignificantChange.TaskList.PlanningPermission;
@@ -17,6 +21,8 @@ public class IndexModel(ISignificantChangeProjectRepository repository, ErrorSer
    public string PlanningPermissionAdditionalInformation { get; set; }
 
    [BindProperty]
+   [SharePointLink]
+   [Display(Name = "Supporting Evidence")]
    public string PlanningPermissionSupportingEvidence { get; set; }
 
    protected override string TaskTitle => "Planning Permission";
@@ -50,7 +56,7 @@ public class IndexModel(ISignificantChangeProjectRepository repository, ErrorSer
 
       if (!ModelState.IsValid)
       {
-         errorService.AddErrors([nameof(PlanningPermissionAnswer)], ModelState);
+         errorService.AddErrors([nameof(PlanningPermissionAnswer), nameof(PlanningPermissionSupportingEvidence)], ModelState);
 
          return Page();
       }
@@ -62,7 +68,7 @@ public class IndexModel(ISignificantChangeProjectRepository repository, ErrorSer
 
       await _repository.SetPlanningPermission(id, command);
 
-      return RedirectToTaskList(id);
+      return RedirectToTaskListOrReturnPage(id);
    }
 
    private void Validate()
