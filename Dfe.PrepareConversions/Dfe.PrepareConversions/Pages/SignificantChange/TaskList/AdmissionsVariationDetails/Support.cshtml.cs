@@ -2,6 +2,7 @@ using Dfe.PrepareConversions.Data.Models.SignificantChange;
 using Dfe.PrepareConversions.Data.Services.Interfaces;
 using Dfe.PrepareConversions.Extensions;
 using Dfe.PrepareConversions.Services;
+using Dfe.PrepareConversions.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 
@@ -29,6 +30,7 @@ public class SupportModel(ISignificantChangeProjectRepository repository, ErrorS
    public string? AdmissionsTeamSupportiveAdditionalInformation { get; set; }
 
    protected override string TaskTitle => "Admissions variation details";
+   protected override SignificantChangeApplicationTask? ApplicationTask => SignificantChangeApplicationTask.AdmissionsVariationDetails;
 
    public override async Task<IActionResult> OnGetAsync(int id)
    {

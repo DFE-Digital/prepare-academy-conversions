@@ -10,6 +10,23 @@ namespace Dfe.PrepareConversions.Tests.Utils;
 public class SignificantChangeProjectHelperTests
 {
    [Fact]
+   public void Build_Maps_application_information_using_project_import_status()
+   {
+      SignificantChangeProjectResponse response = BuildSignificantChangeProjectResponse();
+      response.ApplicationImportStatus = SignificantChangeApplicationImportStatus.Failed;
+      response.ApplicationInformation = new SignificantChangeApplicationInformationResponse
+      {
+         ApplicationImportStatus = SignificantChangeApplicationImportStatus.NotAttempted,
+         ApplicationId = "APP-1"
+      };
+
+      var viewModel = SignificantChangeProjectHelper.Build(response);
+
+      viewModel.ApplicationInformation.ApplicationImportStatus.Should().Be(SignificantChangeApplicationImportStatus.Failed);
+      viewModel.ApplicationInformation.ApplicationId.Should().Be("APP-1");
+   }
+
+   [Fact]
    public void Build_Maps_nested_other_stakeholder_engagement_values()
    {
       SignificantChangeProjectResponse response = BuildSignificantChangeProjectResponse();

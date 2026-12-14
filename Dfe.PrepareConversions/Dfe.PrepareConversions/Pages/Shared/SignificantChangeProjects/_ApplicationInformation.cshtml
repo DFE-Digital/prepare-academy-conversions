@@ -1,0 +1,36 @@
+@using Dfe.PrepareConversions.Data.Models.SignificantChange
+@using Dfe.PrepareConversions.Utils
+@using Dfe.PrepareConversions.ViewModels
+@model SignificantChangeTaskApplicationInformationViewModel
+
+@{
+    var application = Model.ApplicationInformation;
+}
+
+@if (application.ApplicationImportStatus == SignificantChangeApplicationImportStatus.Failed)
+{
+    <div class="govuk-inset-text">
+        <h3 class="govuk-heading-s">Application details unavailable</h3>
+        <p class="govuk-body">We could not import the application details into this task.</p>
+        <p class="govuk-body">You can still view the full application in the <a class="govuk-link" asp-page="@Links.SignificantChangeApplication.Index.Page" asp-route-id="@ViewContext.RouteData.Values["id"]" target="significantChangeApplication">Application Overview</a>.</p>
+        <p class="govuk-body">Report this issue to service support, quoting the application reference.</p>
+    </div>
+}
+else if (application.ApplicationImportStatus == SignificantChangeApplicationImportStatus.Succeeded)
+{
+    var fields = SignificantChangeApplicationHelper.BuildFields(application, Model.Task);
+
+    @if (fields.Count > 0)
+    {
+        <h3 class="govuk-heading-s">Application information</h3>
+        <dl class="govuk-summary-list govuk-summary-list--no-border govuk-!-margin-bottom-4">
+            @foreach (var field in fields)
+            {
+                <div class="govuk-summary-list__row">
+                    <dt class="govuk-summary-list__key">@field.Label</dt>
+                    <dd class="govuk-summary-list__value" style="white-space: pre-line">@field.Value</dd>
+                </div>
+            }
+        </dl>
+    }
+}

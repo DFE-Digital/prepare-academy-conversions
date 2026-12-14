@@ -5,6 +5,7 @@ namespace Dfe.PrepareConversions.Data.Models.SignificantChange;
 public class SignificantChangeProjectResponse : SignificantChangeProjectSearchResponse
 {
    public SignificantChangeApplicationImportStatus ApplicationImportStatus { get; set; } = SignificantChangeApplicationImportStatus.NotAttempted;
+   public SignificantChangeApplicationInformationResponse ApplicationInformation { get; set; } = new();
    public SignificantChangeOtherStakeholderEngagementResponse OtherStakeholderEngagement { get; set; } = new();
    public SignificantChangeConsultationDurationResponse ConsultationDuration { get; set; } = new();
    public SignificantChangeEqualitiesImpactAssessmentResponse EqualitiesImpactAssessment { get; set; } = new();

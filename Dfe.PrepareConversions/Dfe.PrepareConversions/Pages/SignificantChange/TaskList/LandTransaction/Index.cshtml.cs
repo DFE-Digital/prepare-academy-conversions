@@ -4,6 +4,7 @@ using Dfe.PrepareConversions.Data.Services.Interfaces;
 using Dfe.PrepareConversions.Models;
 using Dfe.PrepareConversions.Services;
 using Dfe.PrepareConversions.Utils;
+using Dfe.PrepareConversions.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
 using System.Threading.Tasks;
@@ -33,6 +34,7 @@ public class IndexModel(ISignificantChangeProjectRepository repository, ErrorSer
    public string LandTransactionSupportingEvidence { get; set; }
   
    protected override string TaskTitle => "Land Transaction Application";
+   protected override SignificantChangeApplicationTask? ApplicationTask => SignificantChangeApplicationTask.LandTransactionApplication;
 
    public override async Task<IActionResult> OnGetAsync(int id)
    {

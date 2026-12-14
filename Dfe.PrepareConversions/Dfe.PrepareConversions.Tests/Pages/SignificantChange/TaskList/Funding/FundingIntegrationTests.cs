@@ -32,6 +32,88 @@ public class FundingIntegrationTests(IntegrationTestingWebApplicationFactory fac
          .Should().Be("https://educationgovuk.sharepoint.com/sites/funding/board-minutes");
    }
 
+   [Fact]
+   public async Task Should_display_mapped_application_information_when_import_succeeds()
+   {
+      SignificantChangeProjectResponse project = BuildProject(id: 716);
+      project.ApplicationImportStatus = SignificantChangeApplicationImportStatus.Succeeded;
+      project.ApplicationInformation = new SignificantChangeApplicationInformationResponse
+      {
+         ApplicationImportStatus = SignificantChangeApplicationImportStatus.Succeeded,
+         FundingRequired = true,
+         FundingSecured = false,
+         FundingDetails = "Trust reserves will fund this proposal"
+      };
+
+      _factory.AddGetWithJsonResponse(string.Format(PathFor.GetSignificantChangeProjectById, project.Id), project);
+
+      await OpenAndConfirmPathAsync($"/significant-change/task-list/{project.Id}/funding");
+
+      Document.QuerySelector<IHtmlHeadingElement>("h3")!.TextContent.Trim().Should().Be("Application information");
+      Document.QuerySelector("#aside-title")!.TextContent.Should().Contain("Useful information");
+      Document.Body.TextContent.Should().Contain("Is funding required?");
+      Document.Body.TextContent.Should().Contain("Yes");
+      Document.Body.TextContent.Should().Contain("Has funding been secured?");
+      Document.Body.TextContent.Should().Contain("No");
+      Document.Body.TextContent.Should().Contain("Trust reserves will fund this proposal");
+   }
+
+   [Fact]
+   public async Task Should_hide_application_information_when_import_succeeds_but_no_mapped_values()
+   {
+      SignificantChangeProjectResponse project = BuildProject(id: 717);
+      project.ApplicationImportStatus = SignificantChangeApplicationImportStatus.Succeeded;
+      project.ApplicationInformation = new SignificantChangeApplicationInformationResponse
+      {
+         ApplicationImportStatus = SignificantChangeApplicationImportStatus.Succeeded,
+         ConsultationOutcomesSummary = "Not mapped to funding"
+      };
+
+      _factory.AddGetWithJsonResponse(string.Format(PathFor.GetSignificantChangeProjectById, project.Id), project);
+
+      await OpenAndConfirmPathAsync($"/significant-change/task-list/{project.Id}/funding");
+
+      Document.Body.TextContent.Should().NotContain("Application information");
+      Document.Body.TextContent.Should().NotContain("Application details unavailable");
+   }
+
+   [Fact]
+   public async Task Should_show_unavailable_message_when_import_failed()
+   {
+      SignificantChangeProjectResponse project = BuildProject(id: 718);
+      project.ApplicationImportStatus = SignificantChangeApplicationImportStatus.Failed;
+      project.ApplicationInformation = new SignificantChangeApplicationInformationResponse
+      {
+         ApplicationImportStatus = SignificantChangeApplicationImportStatus.Failed
+      };
+
+      _factory.AddGetWithJsonResponse(string.Format(PathFor.GetSignificantChangeProjectById, project.Id), project);
+
+      await OpenAndConfirmPathAsync($"/significant-change/task-list/{project.Id}/funding");
+
+      Document.Body.TextContent.Should().Contain("Application details unavailable");
+      Document.QuerySelectorAll<IHtmlAnchorElement>("a")
+         .Should().Contain(link => link.TextContent.Contains("Application Overview"));
+   }
+
+   [Fact]
+   public async Task Should_hide_application_information_for_legacy_projects_without_import_attempt()
+   {
+      SignificantChangeProjectResponse project = BuildProject(id: 719);
+      project.ApplicationImportStatus = SignificantChangeApplicationImportStatus.NotAttempted;
+      project.ApplicationInformation = new SignificantChangeApplicationInformationResponse
+      {
+         ApplicationImportStatus = SignificantChangeApplicationImportStatus.NotAttempted
+      };
+
+      _factory.AddGetWithJsonResponse(string.Format(PathFor.GetSignificantChangeProjectById, project.Id), project);
+
+      await OpenAndConfirmPathAsync($"/significant-change/task-list/{project.Id}/funding");
+
+      Document.Body.TextContent.Should().NotContain("Application information");
+      Document.Body.TextContent.Should().NotContain("Application details unavailable");
+   }
+
    [Theory]
    [InlineData(null)]
    [InlineData("https://educationgovuk.sharepoint.com/sites/funding/evidence")]

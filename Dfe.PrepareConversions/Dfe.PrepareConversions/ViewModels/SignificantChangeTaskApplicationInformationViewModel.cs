@@ -1,0 +1,5 @@
+namespace Dfe.PrepareConversions.ViewModels;
+
+public sealed record SignificantChangeTaskApplicationInformationViewModel(
+   SignificantChangeApplicationTask Task,
+   SignificantChangeApplicationInformationViewModel ApplicationInformation);

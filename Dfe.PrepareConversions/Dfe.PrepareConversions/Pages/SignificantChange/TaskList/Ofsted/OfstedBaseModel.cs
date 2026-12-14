@@ -1,6 +1,7 @@
 ﻿using Dfe.PrepareConversions.Data.Models.SignificantChange;
 using Dfe.PrepareConversions.Data.Services.Interfaces;
 using Dfe.PrepareConversions.Extensions;
+using Dfe.PrepareConversions.ViewModels;
 using Microsoft.AspNetCore.Http;
 using System;
 
@@ -8,6 +9,8 @@ namespace Dfe.PrepareConversions.Pages.SignificantChange.TaskList.Ofsted
 {
    public abstract class OfstedBaseModel(ISignificantChangeProjectRepository repository, ISession session) : BaseSignificantChangeTaskPageModel(repository)
    {
+      protected override SignificantChangeApplicationTask? ApplicationTask => SignificantChangeApplicationTask.Ofsted;
+
       public const string OFSTED_INSPECTION_SESSION_KEY = "SignificantChangeOfstedInspection";
       internal static string OfstedSessionKey(int id) => $"{OFSTED_INSPECTION_SESSION_KEY}_{id}";
 

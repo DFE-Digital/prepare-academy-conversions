@@ -19,6 +19,7 @@ public class SignificantChangeProjectViewBaseModel
    public required string Status { get; set; }
    public required string StatusColour { get; set; }
    public SignificantChangeApplicationImportStatus ApplicationImportStatus { get; set; } = SignificantChangeApplicationImportStatus.NotAttempted;
+   public SignificantChangeApplicationInformationViewModel ApplicationInformation { get; set; } = new(SignificantChangeApplicationImportStatus.NotAttempted);
    public SignificantChangeTaskStatus OtherStakeholderEngagementStatus { get; set; } = SignificantChangeTaskStatus.NotStarted;
    public bool? OtherStakeholderEngagementTrustConsultedStakeholders { get; set; }
    public string OtherStakeholderEngagementTrustConsultedStakeholdersNotConsultedReason { get; set; } = string.Empty;

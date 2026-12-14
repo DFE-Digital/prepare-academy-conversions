@@ -2,6 +2,7 @@ using Dfe.PrepareConversions.Data.Models.SignificantChange;
 using Dfe.PrepareConversions.Data.Services.Interfaces;
 using Dfe.PrepareConversions.Models;
 using Dfe.PrepareConversions.Services;
+using Dfe.PrepareConversions.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
@@ -20,6 +21,7 @@ public class IndexModel(ISignificantChangeProjectRepository repository, ErrorSer
    public DateTime? ProposedChangeDate { get; set; }
 
    protected override string TaskTitle => "Confirm project dates";
+   protected override SignificantChangeApplicationTask? ApplicationTask => SignificantChangeApplicationTask.DecisionAndImplementationDates;
 
    public override async Task<IActionResult> OnGetAsync(int id)
    {
