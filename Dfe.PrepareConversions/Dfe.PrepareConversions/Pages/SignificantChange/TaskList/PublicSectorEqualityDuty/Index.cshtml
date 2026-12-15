@@ -40,8 +40,8 @@
 
             <div class="govuk-radios__conditional" id="conditional-equalities-no-reason">
             <div class="govuk-form-group @ModelState.GetErrorStyleClass()">
-                    <label class="govuk-label" for="EqualitiesImpactAssessmentNoReason">
-                  Use this area for additional information relating to mitigations, actions and further investigations.
+               <label class="govuk-label" for="EqualitiesImpactAssessmentNoReason">
+                 Give details
                </label>
                     <inline-error for="@nameof(Model.EqualitiesImpactAssessmentNoReason)" />
                     <textarea asp-for="@Model.EqualitiesImpactAssessmentNoReason" id="EqualitiesImpactAssessmentNoReason"
@@ -83,7 +83,7 @@
          <div class="govuk-radios__conditional" id="conditional-equalities-some">
             <div class="govuk-form-group @ModelState.GetErrorStyleClass()">
                <label class="govuk-label" for="EqualitiesSomeImpactDetails">
-                  Use this area for additional information relating to mitigations, actions and further investigations.
+                  Give details
                </label>
                <inline-error for="@nameof(Model.SomeImpactDetails)" />
                <textarea asp-for="@Model.SomeImpactDetails" id="EqualitiesSomeImpactDetails"
@@ -105,7 +105,7 @@
          <div class="govuk-radios__conditional" id="conditional-equalities-likely">
             <div class="govuk-form-group @ModelState.GetErrorStyleClass()">
                <label class="govuk-label" for="EqualitiesLikelyDetails">
-                  Use this area for additional information relating to mitigations, actions and further investigations.
+                  Give details
                </label>
                <inline-error for="@nameof(Model.LikelyDetails)" />
                <textarea asp-for="@Model.LikelyDetails" id="EqualitiesLikelyDetails"
