@@ -2,6 +2,7 @@
 import significantChangeTaskList from '../../pages/significantChangeTaskList';
 import significantChangeConsultationDuration from '../../pages/significantChangeConsultationDuration';
 import { Logger } from '../../support/logger';
+import { invalidSharePointLinks, verifySharePointLinkValidation } from '../../support/sharePointLinkValidation';
 
 describe('Significant change - consultation', () => {
     beforeEach(() => {
@@ -33,7 +34,7 @@ describe('Significant change - consultation', () => {
             });
     };
 
-    it('Should show all three options and hide the comment box until No is selected', () => {
+    it('Should show both options and supporting evidence input and hide the comment box until No is selected', () => {
         openTaskListAndContinue(() => {
             significantChangeTaskList.openConsultationDurationTask();
 
@@ -42,8 +43,6 @@ describe('Significant change - consultation', () => {
                 .verifyAllOptionsPresent()
                 .verifyReasonHidden()
                 .selectYes()
-                .verifyReasonHidden()
-                .selectNoSatisfactory()
                 .verifyReasonHidden()
                 .selectNo()
                 .verifyReasonVisible();
@@ -67,14 +66,25 @@ describe('Significant change - consultation', () => {
         });
     });
 
-    it('Should save the satisfactory consultation answer without a comment', () => {
+    invalidSharePointLinks.forEach(({ name, value, error }) => {
+        it(`rejects ${name} as supporting evidence`, () => {
+            openTaskListAndContinue(() => {
+                significantChangeTaskList.openConsultationDurationTask();
+                verifySharePointLinkValidation('SupportingEvidence', value, error);
+            });
+        });
+    });
+
+    it('Should save a SharePoint link as supporting evidence and retain it when reopening the task', () => {
         openTaskListAndContinue(() => {
             significantChangeTaskList.openConsultationDurationTask();
+            const evidence = 'https://educationgovuk.sharepoint.com/sites/consultation/evidence';
 
-            significantChangeConsultationDuration.selectNoSatisfactory().save();
+            significantChangeConsultationDuration.selectYes().enterSupportingEvidence(evidence).save();
 
             cy.url().should('match', /\/significant-change\/task-list\/\d+$/);
-            significantChangeTaskList.verifyConsultationDurationTaskVisible();
+            significantChangeTaskList.openConsultationDurationTask();
+            cy.getByDataTest('consultation-duration-supporting-evidence').should('have.value', evidence);
         });
     });
 });

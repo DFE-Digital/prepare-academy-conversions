@@ -29,6 +29,7 @@ public class SignificantChangeProjectViewBaseModel
    public SignificantChangeTaskStatus ConsultationDurationStatus { get; set; } = SignificantChangeTaskStatus.NotStarted;
    public ConsultationDurationAnswer? ConsultationLastedMinimumThreeWeeks { get; set; }
    public string ConsultationDurationNotMetReason { get; set; } = string.Empty;
+   public string ConsultationDurationSupportingEvidence { get; set; } = string.Empty;
    public SignificantChangeTaskStatus EqualitiesImpactAssessmentStatus { get; set; } = SignificantChangeTaskStatus.NotStarted;
    public bool? EqualitiesImpactAssessmentCompleted { get; set; }
    public string EqualitiesImpactAssessmentNoReason { get; set; } = string.Empty;

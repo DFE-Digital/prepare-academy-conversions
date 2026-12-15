@@ -1,7 +1,9 @@
 using Dfe.PrepareConversions.Data.Models.SignificantChange;
 using Dfe.PrepareConversions.Data.Services.Interfaces;
+using Dfe.PrepareConversions.Models;
 using Dfe.PrepareConversions.Services;
 using Microsoft.AspNetCore.Mvc;
+using System.ComponentModel.DataAnnotations;
 using System.Threading.Tasks;
 
 namespace Dfe.PrepareConversions.Pages.SignificantChange.TaskList.ConsultationDuration;
@@ -9,13 +11,17 @@ namespace Dfe.PrepareConversions.Pages.SignificantChange.TaskList.ConsultationDu
 public class IndexModel(ISignificantChangeProjectRepository repository, ErrorService errorService) : BaseSignificantChangeTaskPageModel(repository)
 {
    private readonly ISignificantChangeProjectRepository _repository = repository;
-   private readonly ErrorService _errorService = errorService;
 
    [BindProperty]
    public ConsultationDurationAnswer? ConsultationLastedMinimumThreeWeeks { get; set; }
 
    [BindProperty]
    public string ConsultationDurationNotMetReason { get; set; }
+
+   [BindProperty]
+   [SharePointLink]
+   [Display(Name = "Supporting Evidence")]
+   public string SupportingEvidence { get; set; }
 
    protected override string TaskTitle => "Consultation";
 
@@ -30,6 +36,7 @@ public class IndexModel(ISignificantChangeProjectRepository repository, ErrorSer
 
       ConsultationLastedMinimumThreeWeeks = Project.ConsultationLastedMinimumThreeWeeks;
       ConsultationDurationNotMetReason = Project.ConsultationDurationNotMetReason;
+      SupportingEvidence = Project.ConsultationDurationSupportingEvidence;
 
       return Page();
    }
@@ -47,8 +54,8 @@ public class IndexModel(ISignificantChangeProjectRepository repository, ErrorSer
 
       if (!ModelState.IsValid)
       {
-         _errorService.AddErrors(
-            [nameof(ConsultationLastedMinimumThreeWeeks), nameof(ConsultationDurationNotMetReason)],
+         errorService.AddErrors(
+            [nameof(ConsultationLastedMinimumThreeWeeks), nameof(ConsultationDurationNotMetReason), nameof(SupportingEvidence)],
             ModelState);
 
          return Page();
@@ -56,7 +63,8 @@ public class IndexModel(ISignificantChangeProjectRepository repository, ErrorSer
 
       SetSignificantChangeConsultationDurationCommand command = new(
          ConsultationLastedMinimumThreeWeeks,
-         ConsultationLastedMinimumThreeWeeks == ConsultationDurationAnswer.No ? ConsultationDurationNotMetReason : null);
+         ConsultationLastedMinimumThreeWeeks == ConsultationDurationAnswer.No ? ConsultationDurationNotMetReason : null,
+         SupportingEvidence);
 
       await _repository.SetConsultationDuration(id, command);
 

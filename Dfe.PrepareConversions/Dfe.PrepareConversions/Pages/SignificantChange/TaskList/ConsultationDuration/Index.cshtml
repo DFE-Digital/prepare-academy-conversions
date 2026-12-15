@@ -31,16 +31,6 @@
 
          <div class="govuk-radios__item">
             <input asp-for="@Model.ConsultationLastedMinimumThreeWeeks" class="govuk-radios__input"
-                   id="consultation-duration-no-satisfactory" type="radio"
-                   value="@nameof(ConsultationDurationAnswer.NoSatisfactoryConsultationCarriedOut)"
-                   data-test="consultation-duration-no-satisfactory" />
-            <label class="govuk-label govuk-radios__label" for="consultation-duration-no-satisfactory">
-               No - satisfactory consultation carried out
-            </label>
-         </div>
-
-         <div class="govuk-radios__item">
-            <input asp-for="@Model.ConsultationLastedMinimumThreeWeeks" class="govuk-radios__input"
                    id="consultation-duration-no" type="radio"
                    value="@nameof(ConsultationDurationAnswer.No)"
                    aria-controls="conditional-consultation-duration-no"
@@ -64,3 +54,5 @@
       </div>
    </fieldset>
 </div>
+
+<supporting-evidence-input asp-for="@Model.SupportingEvidence" data-test="consultation-duration-supporting-evidence" />

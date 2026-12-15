@@ -3,6 +3,7 @@ import BasePage from './basePage';
 
 class SignificantChangeConsultationDuration extends BasePage {
     public path = 'consultation';
+    public supportingEvidenceSelector = '[data-test="consultation-duration-supporting-evidence"]';
 
     public verifyPageLoaded(): this {
         return this.verifyPageLoadedWithLegend('Consultation', 'Has a 3 week consultation been completed?');
@@ -10,19 +11,13 @@ class SignificantChangeConsultationDuration extends BasePage {
 
     public verifyAllOptionsPresent(): this {
         cy.getByDataTest('consultation-duration-yes').should('exist');
-        cy.getByDataTest('consultation-duration-no-satisfactory').should('exist');
         cy.getByDataTest('consultation-duration-no').should('exist');
-        cy.contains('label', 'No - satisfactory consultation carried out').should('be.visible');
+        cy.getByDataTest('consultation-duration-supporting-evidence').should('exist');
         return this;
     }
 
     public selectYes(): this {
         cy.getByDataTest('consultation-duration-yes').check();
-        return this;
-    }
-
-    public selectNoSatisfactory(): this {
-        cy.getByDataTest('consultation-duration-no-satisfactory').check();
         return this;
     }
 

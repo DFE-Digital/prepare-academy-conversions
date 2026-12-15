@@ -18,6 +18,7 @@ public class ConsultationDurationIntegrationTests(IntegrationTestingWebApplicati
       SignificantChangeProjectResponse project = BuildProject(id: 701);
       project.ConsultationDuration.ConsultationLastedMinimumThreeWeeks = ConsultationDurationAnswer.No;
       project.ConsultationDuration.ConsultationDurationNotMetReason = "Consultation ran for two weeks only";
+      project.ConsultationDuration.SupportingEvidence = "https://educationgovuk.sharepoint.com/sites/consultation/evidence";
 
       _factory.AddGetWithJsonResponse(string.Format(PathFor.GetSignificantChangeProjectById, project.Id), project);
 
@@ -27,41 +28,26 @@ public class ConsultationDurationIntegrationTests(IntegrationTestingWebApplicati
       Document.QuerySelector<IHtmlInputElement>("#consultation-duration-no")!.IsChecked.Should().BeTrue();
       Document.QuerySelector<IHtmlTextAreaElement>("[data-test='consultation-duration-not-met-reason']")!.Value
          .Should().Be("Consultation ran for two weeks only");
+      Document.QuerySelector<IHtmlInputElement>("[data-test='consultation-duration-supporting-evidence']")!.Value
+         .Should().Be("https://educationgovuk.sharepoint.com/sites/consultation/evidence");
    }
 
    [Fact]
    public async Task Should_save_yes_answer_and_redirect_to_task_list()
    {
+      const string supportingEvidence = "https://educationgovuk.sharepoint.com/sites/consultation/evidence";
       SignificantChangeProjectResponse project = BuildProject(id: 702);
       _factory.AddGetWithJsonResponse(string.Format(PathFor.GetSignificantChangeProjectById, project.Id), project);
 
       _factory.AddPutWithJsonRequest(
          string.Format(PathFor.SetSignificantChangeConsultationDuration, project.Id),
-         new SetSignificantChangeConsultationDurationCommand(ConsultationDurationAnswer.Yes, null),
+         new SetSignificantChangeConsultationDurationCommand(ConsultationDurationAnswer.Yes, null, supportingEvidence),
          new object());
 
       await OpenAndConfirmPathAsync($"/significant-change/task-list/{project.Id}/consultation");
 
       Document.QuerySelector<IHtmlInputElement>("#consultation-duration-yes")!.IsChecked = true;
-      await Document.QuerySelector<IHtmlFormElement>("form")!.SubmitAsync();
-
-      Document.Url.Should().EndWith($"significant-change/task-list/{project.Id}");
-   }
-
-   [Fact]
-   public async Task Should_save_satisfactory_consultation_answer_without_a_reason()
-   {
-      SignificantChangeProjectResponse project = BuildProject(id: 703);
-      _factory.AddGetWithJsonResponse(string.Format(PathFor.GetSignificantChangeProjectById, project.Id), project);
-
-      _factory.AddPutWithJsonRequest(
-         string.Format(PathFor.SetSignificantChangeConsultationDuration, project.Id),
-         new SetSignificantChangeConsultationDurationCommand(ConsultationDurationAnswer.NoSatisfactoryConsultationCarriedOut, null),
-         new object());
-
-      await OpenAndConfirmPathAsync($"/significant-change/task-list/{project.Id}/consultation");
-
-      Document.QuerySelector<IHtmlInputElement>("#consultation-duration-no-satisfactory")!.IsChecked = true;
+      Document.QuerySelector<IHtmlInputElement>("[data-test='consultation-duration-supporting-evidence']")!.Value = supportingEvidence;
       await Document.QuerySelector<IHtmlFormElement>("form")!.SubmitAsync();
 
       Document.Url.Should().EndWith($"significant-change/task-list/{project.Id}");
@@ -76,7 +62,7 @@ public class ConsultationDurationIntegrationTests(IntegrationTestingWebApplicati
       const string reason = "Consultation ran for two weeks only";
       _factory.AddPutWithJsonRequest(
          string.Format(PathFor.SetSignificantChangeConsultationDuration, project.Id),
-         new SetSignificantChangeConsultationDurationCommand(ConsultationDurationAnswer.No, reason),
+         new SetSignificantChangeConsultationDurationCommand(ConsultationDurationAnswer.No, reason, null),
          new object());
 
       await OpenAndConfirmPathAsync($"/significant-change/task-list/{project.Id}/consultation");
@@ -103,6 +89,22 @@ public class ConsultationDurationIntegrationTests(IntegrationTestingWebApplicati
       Document.Url.Should().EndWith($"significant-change/task-list/{project.Id}/consultation");
       Document.QuerySelector<IHtmlElement>("#ConsultationDurationNotMetReason-error")!
          .TextContent.Should().Contain("Add a reason");
+   }
+
+   [Fact]
+   public async Task Should_show_validation_error_when_supporting_evidence_is_not_a_sharepoint_link()
+   {
+      SignificantChangeProjectResponse project = BuildProject(id: 706);
+      _factory.AddGetWithJsonResponse(string.Format(PathFor.GetSignificantChangeProjectById, project.Id), project);
+
+      await OpenAndConfirmPathAsync($"/significant-change/task-list/{project.Id}/consultation");
+
+      Document.QuerySelector<IHtmlInputElement>("#consultation-duration-yes")!.IsChecked = true;
+      Document.QuerySelector<IHtmlInputElement>("[data-test='consultation-duration-supporting-evidence']")!.Value = "https://example.com/not-sharepoint";
+      await Document.QuerySelector<IHtmlFormElement>("form")!.SubmitAsync();
+
+      Document.Url.Should().EndWith($"significant-change/task-list/{project.Id}/consultation");
+      Document.QuerySelector<IHtmlElement>(".govuk-error-summary")!.TextContent.Should().Contain("Supporting Evidence");
    }
 
    private static SignificantChangeProjectResponse BuildProject(int id)

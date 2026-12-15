@@ -163,6 +163,7 @@ public class SignificantChangeProjectHelperTests
       {
          ConsultationLastedMinimumThreeWeeks = ConsultationDurationAnswer.No,
          ConsultationDurationNotMetReason = "Consultation ran for two weeks only",
+         SupportingEvidence = "https://educationgovuk.sharepoint.com/sites/consultation/evidence",
          Status = SignificantChangeTaskStatus.Completed
       };
 
@@ -170,6 +171,7 @@ public class SignificantChangeProjectHelperTests
 
       Assert.Equal(ConsultationDurationAnswer.No, viewModel.ConsultationLastedMinimumThreeWeeks);
       Assert.Equal("Consultation ran for two weeks only", viewModel.ConsultationDurationNotMetReason);
+      Assert.Equal("https://educationgovuk.sharepoint.com/sites/consultation/evidence", viewModel.ConsultationDurationSupportingEvidence);
       Assert.Equal(SignificantChangeTaskStatus.Completed, viewModel.ConsultationDurationStatus);
    }
 
@@ -183,6 +185,7 @@ public class SignificantChangeProjectHelperTests
 
       Assert.Null(viewModel.ConsultationLastedMinimumThreeWeeks);
       Assert.Equal(string.Empty, viewModel.ConsultationDurationNotMetReason);
+      Assert.Equal(string.Empty, viewModel.ConsultationDurationSupportingEvidence);
       Assert.Equal(SignificantChangeTaskStatus.NotStarted, viewModel.ConsultationDurationStatus);
    }
 
