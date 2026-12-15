@@ -9,5 +9,6 @@ public class SignificantChangeReligiousBodyConsultationResponse
    public YesNoNotApplicableAnswer? ReligiousBodyConsentGranted { get; set; }
    public string ReligiousBodyConsentNotGrantedReason { get; set; } = string.Empty;
    public string SupportingEvidence { get; set; } = string.Empty;
+   public SignificantChangeReligiousBodyConsultationApplicationDataResponse ApplicationData { get; set; } = null;
    public SignificantChangeTaskStatus Status { get; set; } = SignificantChangeTaskStatus.NotStarted;
 }

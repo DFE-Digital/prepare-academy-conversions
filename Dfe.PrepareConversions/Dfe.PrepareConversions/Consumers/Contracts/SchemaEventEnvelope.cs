@@ -261,6 +261,27 @@ public class SchemaEventPayload
    [JsonPropertyName("fundingDetails")]
    public string FundingDetails { get; set; } = string.Empty;
 
+   [JsonPropertyName("applicantFullName")]
+   public string? ApplicantFullName { get; set; }
+
+   [JsonPropertyName("applicantEmailAddress")]
+   public string? ApplicantEmailAddress { get; set; }
+
+   [JsonPropertyName("applicantPhoneNumber")]
+   public string? ApplicantPhoneNumber { get; set; }
+
+   [JsonPropertyName("otherEmailAddress1")]
+   public string? OtherEmailAddress1 { get; set; }
+
+   [JsonPropertyName("otherEmailAddress2")]
+   public string? OtherEmailAddress2 { get; set; }
+
+   [JsonPropertyName("otherEmailAddress3")]
+   public string? OtherEmailAddress3 { get; set; }
+
+   [JsonPropertyName("applicantRoles")]
+   public string? ApplicantRoles { get; set; }
+
    [JsonPropertyName("submittedByUserId")]
    public Guid? SubmittedByUserId { get; set; }
 

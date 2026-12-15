@@ -99,7 +99,6 @@ public static class SignificantChangeApplicationHelper
       string Label,
       Func<SignificantChangeApplicationInformationViewModel, object?> Read);
 
-   // One definition per field; a task can reuse any definition without duplicating labels.
    private static readonly ApplicationField SignificantChangeDate =
       new("Effective date of the change", application => application.SignificantChangeDate);
    private static readonly ApplicationField SignificantChangeAlreadyMade =
@@ -233,7 +232,6 @@ public static class SignificantChangeApplicationHelper
    private static readonly ApplicationField FundingDetails =
       new("Funding arrangements", application => application.FundingDetails);
 
-   // The task mapping is an allow-list. Adding a model property does not expose it automatically.
    private static IReadOnlyList<ApplicationField> GetTaskFields(SignificantChangeApplicationTask task) => task switch
    {
       SignificantChangeApplicationTask.DecisionAndImplementationDates =>
@@ -444,4 +442,640 @@ public static class SignificantChangeApplicationHelper
       var result = string.Join(", ", items);
       return string.IsNullOrWhiteSpace(result) ? null : result;
    }
+
+   private static readonly Dictionary<string, string> KnownOptionText =
+      new (StringComparer.Ordinal)
+      {
+         ["unlikelyDisproportionateImpact"] = "Unlikely to have a disproportionate impact",
+         ["impactsNotDisproportionateOnBalance"] = "Likely to have impacts but not disproportionate on balance",
+         ["likelyDisproportionateImpact"] = "Likely to have a disproportionate impact"
+      };
+
+   private sealed record ApplicationDataField<TData>(
+      string Question,
+      Func<TData, object?> Property,
+      int Order,
+      Func<TData, bool>? When = null);
+
+   public static SignificantChangeTaskApplicationInformationViewModel? BuildTaskApplicationInformation(
+      SignificantChangeProjectViewBaseModel project,
+      SignificantChangeApplicationTask task)
+   {
+      ArgumentNullException.ThrowIfNull(project);
+
+      return task switch
+      {
+         SignificantChangeApplicationTask.DecisionAndImplementationDates =>
+            BuildSection(
+               project.ProjectDatesApplicationData,
+               data => data.ImportStatus,
+               [
+                  new ApplicationDataField<SignificantChangeProjectDatesApplicationDataResponse>(
+                     "Effective date of the change",
+                     data => data.SignificantChangeDate,
+                     1),
+                  new ApplicationDataField<SignificantChangeProjectDatesApplicationDataResponse>(
+                     "Has the change already been made?",
+                     data => data.SignificantChangeAlreadyMade,
+                     2)
+               ]),
+
+         SignificantChangeApplicationTask.AdmissionsVariationDetails =>
+            BuildSection(
+               project.AdmissionsVariationApplicationData,
+               data => data.ImportStatus,
+               [
+                  new ApplicationDataField<SignificantChangeAdmissionsVariationApplicationDataResponse>(
+                     "Is an admissions variation required?",
+                     data => data.RequestAdmissionsVariation,
+                     1),
+                  new ApplicationDataField<SignificantChangeAdmissionsVariationApplicationDataResponse>(
+                     "Proposed admissions changes",
+                     data => data.ProposedAdmissionsChanges,
+                     2),
+                  new ApplicationDataField<SignificantChangeAdmissionsVariationApplicationDataResponse>(
+                     "Draft admissions arrangements (file IDs)",
+                     data => data.DraftAdmissionsArrangementsFileIds,
+                     3),
+                  new ApplicationDataField<SignificantChangeAdmissionsVariationApplicationDataResponse>(
+                     "New sixth form without an external PAN",
+                     data => data.NewSixthFormWithoutExternalPan,
+                     4)
+               ]),
+
+         SignificantChangeApplicationTask.Consultation =>
+            BuildSection(
+               project.ConsultationApplicationData,
+               data => data.ImportStatus,
+               [
+                  new ApplicationDataField<SignificantChangeConsultationApplicationDataResponse>(
+                     "Has a 3-week consultation been completed?",
+                     data => data.ThreeWeekConsultationCompleted,
+                     1),
+                  new ApplicationDataField<SignificantChangeConsultationApplicationDataResponse>(
+                     "Consultation start date",
+                     data => data.ConsultationStartDate,
+                     2),
+                  new ApplicationDataField<SignificantChangeConsultationApplicationDataResponse>(
+                     "Consultation end date",
+                     data => data.ConsultationEndDate,
+                     3),
+                  new ApplicationDataField<SignificantChangeConsultationApplicationDataResponse>(
+                     "Consultation outcomes",
+                     data => data.ConsultationOutcomesSummary,
+                     4),
+                  new ApplicationDataField<SignificantChangeConsultationApplicationDataResponse>(
+                     "Consultation evidence (file IDs)",
+                     data => data.ConsultationEvidenceFileIds,
+                     5)
+               ]),
+
+         SignificantChangeApplicationTask.LocalAuthorityObjections =>
+            BuildSection(
+               project.LocalAuthorityObjectionsApplicationData,
+               data => data.ImportStatus,
+               [
+                  new ApplicationDataField<SignificantChangeLocalAuthorityObjectionsApplicationDataResponse>(
+                     "Has a local authority raised any objections?",
+                     data => data.LocalAuthorityRaisedAnyObjections,
+                     1),
+                  new ApplicationDataField<SignificantChangeLocalAuthorityObjectionsApplicationDataResponse>(
+                     "Local authority objections",
+                     data => data.LocalAuthorityObjections,
+                     2,
+                     data => data.LocalAuthorityRaisedAnyObjections == true),
+                  new ApplicationDataField<SignificantChangeLocalAuthorityObjectionsApplicationDataResponse>(
+                     "Evidence of no local authority objections (file IDs)",
+                     data => data.NoLocalAuthorityObjectionsEvidenceFileIds,
+                     3,
+                     data => data.LocalAuthorityRaisedAnyObjections == false)
+               ]),
+
+         SignificantChangeApplicationTask.ReligiousBodies =>
+            BuildSection(
+               project.ReligiousBodyConsultationApplicationData,
+               data => data.ImportStatus,
+               [
+                  new ApplicationDataField<SignificantChangeReligiousBodyConsultationApplicationDataResponse>(
+                     "Is consent from a religious body required?",
+                     data => data.ReligiousBodyConsentRequired,
+                     1),
+                  new ApplicationDataField<SignificantChangeReligiousBodyConsultationApplicationDataResponse>(
+                     "Has religious body consent been secured?",
+                     data => data.ReligiousBodyConsentSecured,
+                     2,
+                     data => data.ReligiousBodyConsentRequired == true),
+                  new ApplicationDataField<SignificantChangeReligiousBodyConsultationApplicationDataResponse>(
+                     "Evidence of religious body consent (file IDs)",
+                     data => data.ReligiousBodyConsentSecuredEvidenceFileIds,
+                     3,
+                     data => data.ReligiousBodyConsentSecured == true),
+                  new ApplicationDataField<SignificantChangeReligiousBodyConsultationApplicationDataResponse>(
+                     "Why has consent not been secured?",
+                     data => data.ReligiousBodyConsentNotSecuredReason,
+                     4,
+                     data => data.ReligiousBodyConsentSecured == false)
+               ]),
+
+         SignificantChangeApplicationTask.OtherStakeholderEngagement =>
+            BuildSection(
+               project.OtherStakeholderEngagementApplicationData,
+               data => data.ImportStatus,
+               [
+                  new ApplicationDataField<SignificantChangeOtherStakeholderEngagementApplicationDataResponse>(
+                     "Consultation outcomes",
+                     data => data.ConsultationOutcomesSummary,
+                     1),
+                  new ApplicationDataField<SignificantChangeOtherStakeholderEngagementApplicationDataResponse>(
+                     "Proposed admissions changes",
+                     data => data.ProposedAdmissionsChanges,
+                     2),
+                  new ApplicationDataField<SignificantChangeOtherStakeholderEngagementApplicationDataResponse>(
+                     "Plans for removing a sixth form",
+                     data => data.RemovingSixthForm,
+                     3),
+                  new ApplicationDataField<SignificantChangeOtherStakeholderEngagementApplicationDataResponse>(
+                     "Specialist base parental engagement",
+                     data => data.SpecialistBaseParentalEngagement,
+                     4)
+               ]),
+
+         SignificantChangeApplicationTask.Ofsted =>
+            BuildSection(
+               project.OfstedApplicationData,
+               data => data.ImportStatus,
+               [
+                  new ApplicationDataField<SignificantChangeOfstedApplicationDataResponse>(
+                     "Has the academy had an inspection in the last 2 months?",
+                     data => data.InspectionInLastTwoMonths,
+                     1),
+                  new ApplicationDataField<SignificantChangeOfstedApplicationDataResponse>(
+                     "Ofsted outcome, if known",
+                     data => data.OfstedOutcomeIfKnown,
+                     2,
+                     data => data.InspectionInLastTwoMonths == true)
+               ]),
+
+         SignificantChangeApplicationTask.ImpactOnSenProvision =>
+            BuildSection(
+               project.ImpactOnSenProvisionApplicationData,
+               data => data.ImportStatus,
+               [
+                  new ApplicationDataField<SignificantChangeImpactOnSenProvisionApplicationDataResponse>(
+                     "Will the change impact SEN provision?",
+                     data => data.ChangeImpactSenProvision,
+                     1),
+                  new ApplicationDataField<SignificantChangeImpactOnSenProvisionApplicationDataResponse>(
+                     "SEN provision",
+                     data => data.SenProvision,
+                     2),
+                  new ApplicationDataField<SignificantChangeImpactOnSenProvisionApplicationDataResponse>(
+                     "Description and rationale for the significant change",
+                     data => data.SignificantChangeDescriptionAndRationale,
+                     3),
+                  new ApplicationDataField<SignificantChangeImpactOnSenProvisionApplicationDataResponse>(
+                     "Change to SEN pupil places in mainstream provision",
+                     data => data.SenMainstreamPupilPlaceChangeType,
+                     4),
+                  new ApplicationDataField<SignificantChangeImpactOnSenProvisionApplicationDataResponse>(
+                     "Specialist base curriculum offer",
+                     data => data.SpecialistBaseCurriculumOffer,
+                     5),
+                  new ApplicationDataField<SignificantChangeImpactOnSenProvisionApplicationDataResponse>(
+                     "Specialist base pupil outcomes and progress",
+                     data => data.SpecialistBasePupilOutcomesAndProgress,
+                     6)
+               ]),
+
+         SignificantChangeApplicationTask.LocalSenPlans =>
+            BuildSection(
+               project.LocalSenPlansApplicationData,
+               data => data.ImportStatus,
+               [
+                  new ApplicationDataField<SignificantChangeLocalSenPlansApplicationDataResponse>(
+                     "Integration with the Local Area SEND plan",
+                     data => data.LocalAreaSendPlanIntegration,
+                     1),
+                  new ApplicationDataField<SignificantChangeLocalSenPlansApplicationDataResponse>(
+                     "SEN provision",
+                     data => data.SenProvision,
+                     2)
+               ]),
+
+         SignificantChangeApplicationTask.SatelliteSiteArrangement =>
+            BuildSection(
+               project.SatelliteSiteArrangementApplicationData,
+               data => data.ImportStatus,
+               [
+                  new ApplicationDataField<SignificantChangeSatelliteSiteArrangementApplicationDataResponse>(
+                     "Type of satellite site change",
+                     data => data.SatelliteSiteChangeType,
+                     1),
+                  new ApplicationDataField<SignificantChangeSatelliteSiteArrangementApplicationDataResponse>(
+                     "Description and rationale for the significant change",
+                     data => data.SignificantChangeDescriptionAndRationale,
+                     2),
+                  new ApplicationDataField<SignificantChangeSatelliteSiteArrangementApplicationDataResponse>(
+                     "Use of the satellite site",
+                     data => data.SatelliteSiteUse,
+                     3),
+                  new ApplicationDataField<SignificantChangeSatelliteSiteArrangementApplicationDataResponse>(
+                     "Reasons for admissions changes",
+                     data => data.SatelliteSiteAdmissionChangesReason,
+                     4),
+                  new ApplicationDataField<SignificantChangeSatelliteSiteArrangementApplicationDataResponse>(
+                     "Reasons for pupil movement",
+                     data => data.SatelliteSitePupilMovementReason,
+                     5),
+                  new ApplicationDataField<SignificantChangeSatelliteSiteArrangementApplicationDataResponse>(
+                     "Use of facilities",
+                     data => data.SatelliteSiteFacilitiesUse,
+                     6),
+                  new ApplicationDataField<SignificantChangeSatelliteSiteArrangementApplicationDataResponse>(
+                     "Accessibility",
+                     data => data.SatelliteSiteAccessibilityReason,
+                     7),
+                  new ApplicationDataField<SignificantChangeSatelliteSiteArrangementApplicationDataResponse>(
+                     "Capacity",
+                     data => data.SatelliteSiteCapacityReason,
+                     8),
+                  new ApplicationDataField<SignificantChangeSatelliteSiteArrangementApplicationDataResponse>(
+                     "Curriculum suitability",
+                     data => data.SatelliteSiteCurriculumSuitabilityReason,
+                     9),
+                  new ApplicationDataField<SignificantChangeSatelliteSiteArrangementApplicationDataResponse>(
+                     "Governance and leadership",
+                     data => data.GovernanceAndLeadership,
+                     10)
+               ]),
+
+         SignificantChangeApplicationTask.SpecialSchoolSatelliteSiteConsiderations =>
+            BuildSection(
+               project.SpecialSchoolSatelliteConsiderationsApplicationData,
+               data => data.ImportStatus,
+               [
+                  new ApplicationDataField<SignificantChangeSpecialSchoolSatelliteConsiderationsApplicationDataResponse>(
+                     "Type of satellite site change",
+                     data => data.SatelliteSiteChangeType,
+                     1),
+                  new ApplicationDataField<SignificantChangeSpecialSchoolSatelliteConsiderationsApplicationDataResponse>(
+                     "Description and rationale for the significant change",
+                     data => data.SignificantChangeDescriptionAndRationale,
+                     2),
+                  new ApplicationDataField<SignificantChangeSpecialSchoolSatelliteConsiderationsApplicationDataResponse>(
+                     "Use of the satellite site",
+                     data => data.SatelliteSiteUse,
+                     3),
+                  new ApplicationDataField<SignificantChangeSpecialSchoolSatelliteConsiderationsApplicationDataResponse>(
+                     "Reasons for admissions changes",
+                     data => data.SatelliteSiteAdmissionChangesReason,
+                     4),
+                  new ApplicationDataField<SignificantChangeSpecialSchoolSatelliteConsiderationsApplicationDataResponse>(
+                     "Reasons for pupil movement",
+                     data => data.SatelliteSitePupilMovementReason,
+                     5),
+                  new ApplicationDataField<SignificantChangeSpecialSchoolSatelliteConsiderationsApplicationDataResponse>(
+                     "Use of facilities",
+                     data => data.SatelliteSiteFacilitiesUse,
+                     6),
+                  new ApplicationDataField<SignificantChangeSpecialSchoolSatelliteConsiderationsApplicationDataResponse>(
+                     "Accessibility",
+                     data => data.SatelliteSiteAccessibilityReason,
+                     7),
+                  new ApplicationDataField<SignificantChangeSpecialSchoolSatelliteConsiderationsApplicationDataResponse>(
+                     "Capacity",
+                     data => data.SatelliteSiteCapacityReason,
+                     8),
+                  new ApplicationDataField<SignificantChangeSpecialSchoolSatelliteConsiderationsApplicationDataResponse>(
+                     "Curriculum suitability",
+                     data => data.SatelliteSiteCurriculumSuitabilityReason,
+                     9),
+                  new ApplicationDataField<SignificantChangeSpecialSchoolSatelliteConsiderationsApplicationDataResponse>(
+                     "Governance and leadership",
+                     data => data.GovernanceAndLeadership,
+                     10),
+                  new ApplicationDataField<SignificantChangeSpecialSchoolSatelliteConsiderationsApplicationDataResponse>(
+                     "SEN provision",
+                     data => data.SenProvision,
+                     11)
+               ]),
+
+         SignificantChangeApplicationTask.MainstreamSchoolSatelliteConsiderations =>
+            BuildSection(
+               project.MainstreamSchoolSatelliteConsiderationsApplicationData,
+               data => data.ImportStatus,
+               [
+                  new ApplicationDataField<SignificantChangeMainstreamSchoolSatelliteConsiderationsApplicationDataResponse>(
+                     "Will the satellite site be used for special school provision?",
+                     data => data.SatelliteSiteUsedForSpecialSchoolProvision,
+                     1),
+                  new ApplicationDataField<SignificantChangeMainstreamSchoolSatelliteConsiderationsApplicationDataResponse>(
+                     "Management of satellite site provision",
+                     data => data.SatelliteSiteProvisionManagement,
+                     2),
+                  new ApplicationDataField<SignificantChangeMainstreamSchoolSatelliteConsiderationsApplicationDataResponse>(
+                     "Safeguarding responsibilities",
+                     data => data.SatelliteSiteSafeguardingResponsibility,
+                     3),
+                  new ApplicationDataField<SignificantChangeMainstreamSchoolSatelliteConsiderationsApplicationDataResponse>(
+                     "Mainstream school support",
+                     data => data.SatelliteSiteMainstreamSupportReason,
+                     4),
+                  new ApplicationDataField<SignificantChangeMainstreamSchoolSatelliteConsiderationsApplicationDataResponse>(
+                     "Accommodation arrangements",
+                     data => data.SatelliteSiteAccommodationAgreementReason,
+                     5),
+                  new ApplicationDataField<SignificantChangeMainstreamSchoolSatelliteConsiderationsApplicationDataResponse>(
+                     "Views of parents and pupils",
+                     data => data.SatelliteSiteParentAndPupilViews,
+                     6)
+               ]),
+
+         SignificantChangeApplicationTask.TrustExperienceAndGovernance =>
+            BuildSection(
+               project.TrustExperienceAndGovernanceApplicationData,
+               data => data.ImportStatus,
+               [
+                  new ApplicationDataField<SignificantChangeTrustExperienceAndGovernanceApplicationDataResponse>(
+                     "Governance and leadership",
+                     data => data.GovernanceAndLeadership,
+                     1),
+                  new ApplicationDataField<SignificantChangeTrustExperienceAndGovernanceApplicationDataResponse>(
+                     "Description and rationale for the significant change",
+                     data => data.SignificantChangeDescriptionAndRationale,
+                     2)
+               ]),
+
+         SignificantChangeApplicationTask.SpecialistBaseConsiderations =>
+            BuildSection(
+               project.SpecialistBaseConsiderationsApplicationData,
+               data => data.ImportStatus,
+               [
+                  new ApplicationDataField<SignificantChangeSpecialistBaseConsiderationsApplicationDataResponse>(
+                     "Type of specialist base change",
+                     data => data.SpecialistBaseChangeType,
+                     1),
+                  new ApplicationDataField<SignificantChangeSpecialistBaseConsiderationsApplicationDataResponse>(
+                     "Description and rationale for the significant change",
+                     data => data.SignificantChangeDescriptionAndRationale,
+                     2),
+                  new ApplicationDataField<SignificantChangeSpecialistBaseConsiderationsApplicationDataResponse>(
+                     "SEN provision",
+                     data => data.SenProvision,
+                     3),
+                  new ApplicationDataField<SignificantChangeSpecialistBaseConsiderationsApplicationDataResponse>(
+                     "Governance and leadership",
+                     data => data.GovernanceAndLeadership,
+                     4),
+                  new ApplicationDataField<SignificantChangeSpecialistBaseConsiderationsApplicationDataResponse>(
+                     "Local authority placements",
+                     data => data.LocalAuthorityPlacements,
+                     5),
+                  new ApplicationDataField<SignificantChangeSpecialistBaseConsiderationsApplicationDataResponse>(
+                     "Specialist base curriculum offer",
+                     data => data.SpecialistBaseCurriculumOffer,
+                     6),
+                  new ApplicationDataField<SignificantChangeSpecialistBaseConsiderationsApplicationDataResponse>(
+                     "Specialist base parental engagement",
+                     data => data.SpecialistBaseParentalEngagement,
+                     7),
+                  new ApplicationDataField<SignificantChangeSpecialistBaseConsiderationsApplicationDataResponse>(
+                     "Specialist base pupil outcomes and progress",
+                     data => data.SpecialistBasePupilOutcomesAndProgress,
+                     8),
+                  new ApplicationDataField<SignificantChangeSpecialistBaseConsiderationsApplicationDataResponse>(
+                     "Integration with the school community",
+                     data => data.IntegrationWithSchoolCommunity,
+                     9),
+                  new ApplicationDataField<SignificantChangeSpecialistBaseConsiderationsApplicationDataResponse>(
+                     "Justification for a specialist base of 50 or more pupils",
+                     data => data.LargeSpecialistBaseJustification,
+                     10),
+                  new ApplicationDataField<SignificantChangeSpecialistBaseConsiderationsApplicationDataResponse>(
+                     "Integration with the Local Area SEND plan",
+                     data => data.LocalAreaSendPlanIntegration,
+                     11)
+               ]),
+
+         SignificantChangeApplicationTask.AcademyPerformanceConcerns =>
+            BuildSection(
+               project.AcademyPerformanceConcernsApplicationData,
+               data => data.ImportStatus,
+               [
+                  new ApplicationDataField<SignificantChangeAcademyPerformanceConcernsApplicationDataResponse>(
+                     "Is the academy eligible for intervention measures?",
+                     data => data.EligibleForInterventionMeasures,
+                     1),
+                  new ApplicationDataField<SignificantChangeAcademyPerformanceConcernsApplicationDataResponse>(
+                     "Reasons for eligibility for intervention measures",
+                     data => data.EligibleForInterventionMeasuresReason,
+                     2,
+                     data => data.EligibleForInterventionMeasures == true),
+                  new ApplicationDataField<SignificantChangeAcademyPerformanceConcernsApplicationDataResponse>(
+                     "Will the academy continue to meet independent school standards?",
+                     data => data.ContinueMeetIndependentSchoolStandards,
+                     3),
+                  new ApplicationDataField<SignificantChangeAcademyPerformanceConcernsApplicationDataResponse>(
+                     "Why independent school standards will not be met",
+                     data => data.NotMeetIndependentSchoolStandardsReason,
+                     4,
+                     data => data.ContinueMeetIndependentSchoolStandards == false),
+                  new ApplicationDataField<SignificantChangeAcademyPerformanceConcernsApplicationDataResponse>(
+                     "Will the academy continue to comply with the Fire Safety Order?",
+                     data => data.ContinueComplyWithFireSafetyOrder,
+                     5),
+                  new ApplicationDataField<SignificantChangeAcademyPerformanceConcernsApplicationDataResponse>(
+                     "Why the Fire Safety Order will not be complied with",
+                     data => data.NotComplyWithFireSafetyOrderReason,
+                     6,
+                     data => data.ContinueComplyWithFireSafetyOrder == false),
+                  new ApplicationDataField<SignificantChangeAcademyPerformanceConcernsApplicationDataResponse>(
+                     "Change to SEN pupil places in mainstream provision",
+                     data => data.SenMainstreamPupilPlaceChangeType,
+                     7),
+                  new ApplicationDataField<SignificantChangeAcademyPerformanceConcernsApplicationDataResponse>(
+                     "SEN provision",
+                     data => data.SenProvision,
+                     8)
+               ]),
+
+         SignificantChangeApplicationTask.PublicSectorEqualityDuty =>
+            BuildSection(
+               project.PublicSectorEqualityDutyApplicationData,
+               data => data.ImportStatus,
+               [
+                  new ApplicationDataField<SignificantChangePublicSectorEqualityDutyApplicationDataResponse>(
+                     "Public Sector Equality Duty statement",
+                     data => data.PublicSectorEqualityDutyStatement,
+                     1),
+                  new ApplicationDataField<SignificantChangePublicSectorEqualityDutyApplicationDataResponse>(
+                     "Proposed impact mitigation",
+                     data => data.PsedImpactMitigation,
+                     2),
+                  new ApplicationDataField<SignificantChangePublicSectorEqualityDutyApplicationDataResponse>(
+                     "Pupil equity considerations",
+                     data => data.PupilEquityConsiderations,
+                     3)
+               ]),
+
+         SignificantChangeApplicationTask.LandTransactionApplication =>
+            BuildSection(
+               project.LandTransactionApplicationData,
+               data => data.ImportStatus,
+               [
+                  new ApplicationDataField<SignificantChangeLandTransactionApplicationDataResponse>(
+                     "Is a land transaction proposal required?",
+                     data => data.LandTransactionProposalRequired,
+                     1),
+                  new ApplicationDataField<SignificantChangeLandTransactionApplicationDataResponse>(
+                     "Has a land transaction proposal been submitted?",
+                     data => data.LandTransactionProposalSubmitted,
+                     2,
+                     data => data.LandTransactionProposalRequired == true),
+                  new ApplicationDataField<SignificantChangeLandTransactionApplicationDataResponse>(
+                     "Why has a land transaction proposal not been submitted?",
+                     data => data.LandTransactionProposalNotSubmittedReason,
+                     3,
+                     data => data.LandTransactionProposalRequired == true && data.LandTransactionProposalSubmitted == false)
+               ]),
+
+         SignificantChangeApplicationTask.PlanningPermission =>
+            BuildSection(
+               project.PlanningPermissionApplicationData,
+               data => data.ImportStatus,
+               [
+                  new ApplicationDataField<SignificantChangePlanningPermissionApplicationDataResponse>(
+                     "Is planning permission required?",
+                     data => data.PlanningPermissionRequired,
+                     1),
+                  new ApplicationDataField<SignificantChangePlanningPermissionApplicationDataResponse>(
+                     "Has planning permission been obtained?",
+                     data => data.PlanningPermissionObtained,
+                     2,
+                     data => data.PlanningPermissionRequired == true),
+                  new ApplicationDataField<SignificantChangePlanningPermissionApplicationDataResponse>(
+                     "Why has planning permission not been obtained?",
+                     data => data.PlanningPermissionNotObtainedReason,
+                     3,
+                     data => data.PlanningPermissionRequired == true && data.PlanningPermissionObtained == false)
+               ]),
+
+         SignificantChangeApplicationTask.Funding =>
+            BuildSection(
+               project.FundingApplicationData,
+               data => data.ImportStatus,
+               [
+                  new ApplicationDataField<SignificantChangeFundingApplicationDataResponse>(
+                     "Is funding required?",
+                     data => data.FundingRequired,
+                     1),
+                  new ApplicationDataField<SignificantChangeFundingApplicationDataResponse>(
+                     "Has funding been secured?",
+                     data => data.FundingSecured,
+                     2,
+                     data => data.FundingRequired == true),
+                  new ApplicationDataField<SignificantChangeFundingApplicationDataResponse>(
+                     "Funding arrangements",
+                     data => data.FundingDetails,
+                     3,
+                     data => data.FundingRequired == true)
+               ]),
+
+         SignificantChangeApplicationTask.AdmissionsVariationRecommendation =>
+            BuildSection(
+               project.AdmissionsVariationApplicationData,
+               data => data.ImportStatus,
+               [
+                  new ApplicationDataField<SignificantChangeAdmissionsVariationApplicationDataResponse>(
+                     "Is an admissions variation required?",
+                     data => data.RequestAdmissionsVariation,
+                     1),
+                  new ApplicationDataField<SignificantChangeAdmissionsVariationApplicationDataResponse>(
+                     "Proposed admissions changes",
+                     data => data.ProposedAdmissionsChanges,
+                     2),
+                  new ApplicationDataField<SignificantChangeAdmissionsVariationApplicationDataResponse>(
+                     "Effective date of the change",
+                     data => data.SignificantChangeDate,
+                     3),
+                  new ApplicationDataField<SignificantChangeAdmissionsVariationApplicationDataResponse>(
+                     "Draft admissions arrangements (file IDs)",
+                     data => data.DraftAdmissionsArrangementsFileIds,
+                     4),
+                  new ApplicationDataField<SignificantChangeAdmissionsVariationApplicationDataResponse>(
+                     "New sixth form without an external PAN",
+                     data => data.NewSixthFormWithoutExternalPan,
+                     5)
+               ]),
+
+         _ => null
+      };
+   }
+
+   private static SignificantChangeTaskApplicationInformationViewModel? BuildSection<TData>(
+      TData? data,
+      Func<TData, SignificantChangeApplicationImportGroupStatus> importStatusSelector,
+      IReadOnlyList<ApplicationDataField<TData>> fields)
+      where TData : class
+   {
+      if (data is null)
+      {
+         return null;
+      }
+
+      SignificantChangeApplicationImportGroupStatus importStatus = importStatusSelector(data);
+      if (importStatus != SignificantChangeApplicationImportGroupStatus.Succeeded)
+      {
+         return new SignificantChangeTaskApplicationInformationViewModel(
+            importStatus,
+            []);
+      }
+
+      IReadOnlyList<SignificantChangeApplicationInformationFieldViewModel> renderedFields = fields
+         .Where(field => field.When?.Invoke(data) ?? true)
+         .OrderBy(field => field.Order)
+         .Select(field => new SignificantChangeApplicationInformationFieldViewModel(
+            field.Question,
+            FormatApplicationDataValue(field.Property(data))))
+         .ToList();
+
+      return new SignificantChangeTaskApplicationInformationViewModel(importStatus, renderedFields);
+   }
+
+   private static string FormatApplicationDataValue(object? value) => value switch
+   {
+      null => "Not answered",
+      string text => string.IsNullOrWhiteSpace(text)
+         ? "Not answered"
+         : KnownOptionText.TryGetValue(text, out string? knownText) ? knownText : text,
+      bool flag => flag ? "Yes" : "No",
+      DateOnly date => date.ToString("d MMMM yyyy", CultureInfo.GetCultureInfo("en-GB")),
+      DateTimeOffset date => date.ToString("d MMMM yyyy", CultureInfo.GetCultureInfo("en-GB")),
+      DateTime date => date.ToString("d MMMM yyyy", CultureInfo.GetCultureInfo("en-GB")),
+      IEnumerable values => FormatApplicationDataCollection(values),
+      _ => Convert.ToString(value, CultureInfo.GetCultureInfo("en-GB")) ?? "Not answered"
+   };
+
+   private static string FormatApplicationDataCollection(IEnumerable values)
+   {
+      List<string> formattedValues = [.. values.Cast<object?>()
+         .Select(FormatApplicationDataCollectionItem)
+         .Where(value => !string.IsNullOrWhiteSpace(value))
+         .Select(value => value!)];
+
+      return formattedValues.Count == 0 ? "Not answered" : string.Join(", ", formattedValues);
+   }
+
+   private static string? FormatApplicationDataCollectionItem(object? value) => value switch
+   {
+      null => null,
+      string text => string.IsNullOrWhiteSpace(text)
+         ? null
+         : KnownOptionText.TryGetValue(text, out string? knownText) ? knownText : text,
+      bool flag => flag ? "Yes" : "No",
+      DateOnly date => date.ToString("d MMMM yyyy", CultureInfo.GetCultureInfo("en-GB")),
+      DateTimeOffset date => date.ToString("d MMMM yyyy", CultureInfo.GetCultureInfo("en-GB")),
+      DateTime date => date.ToString("d MMMM yyyy", CultureInfo.GetCultureInfo("en-GB")),
+      _ => Convert.ToString(value, CultureInfo.GetCultureInfo("en-GB"))
+   };
 }

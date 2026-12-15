@@ -28,6 +28,7 @@ public abstract partial class BaseIntegrationTests : IClassFixture<IntegrationTe
    {
       _factory = factory;
       _fixture = new Fixture();
+      _fixture.Register(() => DateOnly.FromDateTime(_fixture.Create<DateTime>()));
 
       Mock<IFeatureManager> featureManager = new();
       featureManager.Setup(m => m.IsEnabledAsync("UseAcademisationApplication")).ReturnsAsync(true);

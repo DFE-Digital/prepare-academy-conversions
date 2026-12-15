@@ -311,6 +311,83 @@ public class SignificantChangeApplicationHelperTests
       viewModel.FundingDetails.Should().BeNull();
    }
 
+   [Fact]
+   public void BuildTaskApplicationInformation_Uses_group_status_and_orders_fields()
+   {
+      SignificantChangeProjectViewBaseModel project = BuildProjectViewModel();
+      project.FundingApplicationData = new SignificantChangeFundingApplicationDataResponse
+      {
+         ImportStatus = SignificantChangeApplicationImportGroupStatus.Succeeded,
+         FundingRequired = true,
+         FundingSecured = false,
+         FundingDetails = "Funding confirmed by trust board"
+      };
+
+      SignificantChangeTaskApplicationInformationViewModel? result =
+         SignificantChangeApplicationHelper.BuildTaskApplicationInformation(project, SignificantChangeApplicationTask.Funding);
+
+      result.Should().NotBeNull();
+      result!.ImportStatus.Should().Be(SignificantChangeApplicationImportGroupStatus.Succeeded);
+      result.Fields.Select(field => field.Label).Should().Equal(
+         "Is funding required?",
+         "Has funding been secured?",
+         "Funding arrangements");
+      result.Fields.Select(field => field.Value).Should().Equal("Yes", "No", "Funding confirmed by trust board");
+   }
+
+   [Fact]
+   public void BuildTaskApplicationInformation_Hides_conditionally_irrelevant_fields()
+   {
+      SignificantChangeProjectViewBaseModel project = BuildProjectViewModel();
+      project.FundingApplicationData = new SignificantChangeFundingApplicationDataResponse
+      {
+         ImportStatus = SignificantChangeApplicationImportGroupStatus.Succeeded,
+         FundingRequired = false,
+         FundingSecured = null,
+         FundingDetails = null
+      };
+
+      SignificantChangeTaskApplicationInformationViewModel? result =
+         SignificantChangeApplicationHelper.BuildTaskApplicationInformation(project, SignificantChangeApplicationTask.Funding);
+
+      result.Should().NotBeNull();
+      result!.Fields.Should().HaveCount(1);
+      result.Fields[0].Label.Should().Be("Is funding required?");
+      result.Fields[0].Value.Should().Be("No");
+   }
+
+   [Theory]
+   [InlineData(SignificantChangeApplicationImportGroupStatus.Failed)]
+   [InlineData(SignificantChangeApplicationImportGroupStatus.NotAttempted)]
+   [InlineData(SignificantChangeApplicationImportGroupStatus.NotApplicable)]
+   public void BuildTaskApplicationInformation_Returns_status_without_fields_when_group_not_succeeded(
+      SignificantChangeApplicationImportGroupStatus status)
+   {
+      SignificantChangeProjectViewBaseModel project = BuildProjectViewModel();
+      project.FundingApplicationData = new SignificantChangeFundingApplicationDataResponse
+      {
+         ImportStatus = status
+      };
+
+      SignificantChangeTaskApplicationInformationViewModel? result =
+         SignificantChangeApplicationHelper.BuildTaskApplicationInformation(project, SignificantChangeApplicationTask.Funding);
+
+      result.Should().NotBeNull();
+      result!.ImportStatus.Should().Be(status);
+      result.Fields.Should().BeEmpty();
+   }
+
+   [Fact]
+   public void BuildTaskApplicationInformation_Returns_null_for_task_without_application_data_mapping()
+   {
+      SignificantChangeProjectViewBaseModel project = BuildProjectViewModel();
+
+      SignificantChangeTaskApplicationInformationViewModel? result =
+         SignificantChangeApplicationHelper.BuildTaskApplicationInformation(project, (SignificantChangeApplicationTask)999);
+
+      result.Should().BeNull();
+   }
+
    private static SignificantChangeApplicationInformationViewModel BuildApplicationInformation(
       SignificantChangeApplicationImportStatus importStatus)
    {
@@ -533,4 +610,20 @@ public class SignificantChangeApplicationHelperTests
 
    private static object[] TaskLabels(SignificantChangeApplicationTask task, params string[] labels)
       => [task, labels];
+
+   private static SignificantChangeProjectViewBaseModel BuildProjectViewModel()
+   {
+      return new SignificantChangeProjectViewBaseModel
+      {
+         Id = 1,
+         Urn = 123456,
+         SchoolName = "Test school",
+         Tier = 1,
+         TrustName = "Test trust",
+         TrustUkprn = "12345678",
+         TypeOfSignificantChange = "Route A",
+         Status = "Pre decision",
+         StatusColour = "grey"
+      };
+   }
 }

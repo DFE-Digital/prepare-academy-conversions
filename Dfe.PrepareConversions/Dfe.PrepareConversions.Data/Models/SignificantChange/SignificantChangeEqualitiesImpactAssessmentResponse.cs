@@ -8,5 +8,6 @@ public class SignificantChangeEqualitiesImpactAssessmentResponse
    public string EqualitiesLikelyDetails { get; set; } = string.Empty;
    public string EqualitiesSomeImpactDetails { get; set; } = string.Empty;
    public string EqualitiesImpactSupportingEvidence { get; set; } = string.Empty;
+   public SignificantChangePublicSectorEqualityDutyApplicationDataResponse ApplicationData { get; set; } = null;
    public SignificantChangeTaskStatus Status { get; set; } = SignificantChangeTaskStatus.NotStarted;
 }

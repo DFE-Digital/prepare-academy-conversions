@@ -9,8 +9,9 @@ They are not generated from FlexForms automatically, but they make change review
 
 ## Files
 
-- [service-bus-significant-change-application-submitted.json](./service-bus-significant-change-application-submitted.json)
-- [flexforms-to-servicebus-mapping.json](./flexforms-to-servicebus-mapping.json)
+- [schema-payload.json](./flexforms/schema-payload.json)
+- [event-mapping.json](./flexforms/event-mapping.json)
+- [application-template.json](./flexforms/application-template.json)
 
 ## Suggested practice
 

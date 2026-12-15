@@ -22,6 +22,20 @@ namespace Dfe.PrepareConversions.Tests.Consumers;
 
 public class SignificantChangeApplicationSubmittedConsumerTests
 {
+   private static readonly string[] EmptyFileIds = [];
+   private static readonly string[] SingleFileId = ["11111111-1111-4111-8111-111111111111"];
+   private static readonly string[] MultipleFileIds =
+      ["11111111-1111-4111-8111-111111111111", "22222222-2222-4222-8222-222222222222", "33333333-3333-4333-8333-333333333333"];
+   private static readonly string[] ValidDraftAdmissionsArrangementsFileIds = ["22222222-2222-4222-8222-222222222222"];
+
+   public static TheoryData<string[]?, string?> FileIdListAndPsedStatementCases => new()
+   {
+      { null, null },
+      { EmptyFileIds, "unlikelyDisproportionateImpact" },
+      { SingleFileId, "impactsNotDisproportionateOnBalance" },
+      { MultipleFileIds, "likelyDisproportionateImpact" }
+   };
+
    [Fact]
    public async Task Consume_creates_significant_change_project_from_payload()
    {
@@ -223,10 +237,7 @@ public class SignificantChangeApplicationSubmittedConsumerTests
    }
 
    [Theory]
-   [InlineData(null, null)]
-   [InlineData(new string[] { }, "unlikelyDisproportionateImpact")]
-   [InlineData(new[] { "11111111-1111-4111-8111-111111111111" }, "impactsNotDisproportionateOnBalance")]
-   [InlineData(new[] { "11111111-1111-4111-8111-111111111111", "22222222-2222-4222-8222-222222222222", "33333333-3333-4333-8333-333333333333" }, "likelyDisproportionateImpact")]
+   [MemberData(nameof(FileIdListAndPsedStatementCases))]
    public async Task Consume_maps_file_id_lists_and_psed_statement(string[]? fileIds, string? psedStatement)
    {
       CreateSignificantProjectCommand? capturedCommand = null;
@@ -315,6 +326,175 @@ public class SignificantChangeApplicationSubmittedConsumerTests
       Assert.Null(capturedCommand.ConsultationOutcomesSummary);
       Assert.Null(capturedCommand.SpecialistBasePupilOutcomesAndProgress);
       Assert.Null(capturedCommand.PublicSectorEqualityDutyStatement);
+   }
+
+   [Fact]
+   public async Task Consume_receives_applicant_contact_fields_without_forwarding_them()
+   {
+      CreateSignificantProjectCommand? capturedCommand = null;
+      var repository = new Mock<ISignificantChangeProjectRepository>();
+      repository
+         .Setup(x => x.CreateProject(It.IsAny<CreateSignificantProjectCommand>()))
+         .Callback<CreateSignificantProjectCommand>(command => capturedCommand = command)
+         .ReturnsAsync(new ApiResponse<SignificantChangeProjectResponse>(HttpStatusCode.Created, BuildProjectResponse()));
+
+      var correlationContext = new Mock<ICorrelationContext>();
+      var logger = new Mock<ILogger<SignificantChangeApplicationSubmittedConsumer>>();
+      var sut = new SignificantChangeApplicationSubmittedConsumer(repository.Object, correlationContext.Object, logger.Object);
+
+      var context = BuildContext(new SchemaEventEnvelope
+      {
+         MessageType = "SignificantChangeApplicationSubmitted",
+         TopicName = "significant-change-application-submitted",
+         Payload = new SchemaEventPayload
+         {
+            ApplicationId = "ID_APP_CONTACT_1",
+            ApplicationReference = "APP_REF_CONTACT_1",
+            Urn = "654329",
+            Tier = 1,
+            ApplicantFullName = "Applicant Name",
+            ApplicantEmailAddress = "applicant@education.gov.uk",
+            ApplicantPhoneNumber = "07123456789",
+            OtherEmailAddress1 = "other1@education.gov.uk",
+            OtherEmailAddress2 = "other2@education.gov.uk",
+            OtherEmailAddress3 = "other3@education.gov.uk",
+            ApplicantRoles = "[\"chairOfGovernors\",\"headteacher\"]"
+         },
+         Metadata = new SchemaEventMetadata
+         {
+            TemplateId = "unknown-template"
+         }
+      });
+
+      await sut.Consume(context.Object);
+
+      repository.Verify(x => x.CreateProject(It.IsAny<CreateSignificantProjectCommand>()), Times.Once);
+      Assert.NotNull(capturedCommand);
+
+      HashSet<string> commandPropertyNames = typeof(CreateSignificantProjectCommand)
+         .GetProperties()
+         .Select(property => property.Name)
+         .ToHashSet(StringComparer.Ordinal);
+
+      Assert.DoesNotContain("ApplicantFullName", commandPropertyNames);
+      Assert.DoesNotContain("ApplicantEmailAddress", commandPropertyNames);
+      Assert.DoesNotContain("ApplicantPhoneNumber", commandPropertyNames);
+      Assert.DoesNotContain("OtherEmailAddress1", commandPropertyNames);
+      Assert.DoesNotContain("OtherEmailAddress2", commandPropertyNames);
+      Assert.DoesNotContain("OtherEmailAddress3", commandPropertyNames);
+      Assert.DoesNotContain("ApplicantRoles", commandPropertyNames);
+   }
+
+   [Fact]
+   public async Task Consume_creates_project_when_applicant_contact_fields_are_missing_or_null()
+   {
+      var repository = new Mock<ISignificantChangeProjectRepository>();
+      repository
+         .Setup(x => x.CreateProject(It.IsAny<CreateSignificantProjectCommand>()))
+         .ReturnsAsync(new ApiResponse<SignificantChangeProjectResponse>(HttpStatusCode.Created, BuildProjectResponse()));
+
+      var correlationContext = new Mock<ICorrelationContext>();
+      var logger = new Mock<ILogger<SignificantChangeApplicationSubmittedConsumer>>();
+      var sut = new SignificantChangeApplicationSubmittedConsumer(repository.Object, correlationContext.Object, logger.Object);
+
+      var context = BuildContext(new SchemaEventEnvelope
+      {
+         MessageType = "SignificantChangeApplicationSubmitted",
+         TopicName = "significant-change-application-submitted",
+         Payload = new SchemaEventPayload
+         {
+            ApplicationId = "ID_APP_CONTACT_2",
+            ApplicationReference = "APP_REF_CONTACT_2",
+            Urn = "654330",
+            Tier = 1,
+            ApplicantFullName = null,
+            ApplicantEmailAddress = null,
+            ApplicantPhoneNumber = null,
+            OtherEmailAddress1 = null,
+            OtherEmailAddress2 = null,
+            OtherEmailAddress3 = null,
+            ApplicantRoles = null
+         },
+         Metadata = new SchemaEventMetadata
+         {
+            TemplateId = "unknown-template"
+         }
+      });
+
+      await sut.Consume(context.Object);
+
+      repository.Verify(x => x.CreateProject(It.IsAny<CreateSignificantProjectCommand>()), Times.Once);
+   }
+
+   [Fact]
+   public void SchemaEventEnvelope_deserializes_applicant_contact_fields()
+   {
+      const string rawJson = """
+      {
+        "messageType": "SignificantChangeApplicationSubmitted",
+        "version": "2.0",
+        "topicName": "significant-change-application-submitted",
+        "payload": {
+          "applicationId": "ID_APP_CONTACT_3",
+          "applicationReference": "APP_REF_CONTACT_3",
+          "urn": "654331",
+          "tier": 1,
+          "applicantFullName": "Applicant Name",
+          "applicantEmailAddress": "applicant@education.gov.uk",
+          "applicantPhoneNumber": "07123456789",
+          "otherEmailAddress1": "other1@education.gov.uk",
+          "otherEmailAddress2": "other2@education.gov.uk",
+          "otherEmailAddress3": "other3@education.gov.uk",
+          "applicantRoles": "[\"chairOfGovernors\"]"
+        },
+        "metadata": {
+          "templateId": "template-a"
+        }
+      }
+      """;
+
+      SchemaEventEnvelope? message = JsonSerializer.Deserialize<SchemaEventEnvelope>(rawJson);
+
+      Assert.NotNull(message);
+      Assert.Equal("Applicant Name", message.Payload.ApplicantFullName);
+      Assert.Equal("applicant@education.gov.uk", message.Payload.ApplicantEmailAddress);
+      Assert.Equal("07123456789", message.Payload.ApplicantPhoneNumber);
+      Assert.Equal("other1@education.gov.uk", message.Payload.OtherEmailAddress1);
+      Assert.Equal("other2@education.gov.uk", message.Payload.OtherEmailAddress2);
+      Assert.Equal("other3@education.gov.uk", message.Payload.OtherEmailAddress3);
+      Assert.Equal("[\"chairOfGovernors\"]", message.Payload.ApplicantRoles);
+   }
+
+   [Fact]
+   public void SchemaEventEnvelope_allows_missing_applicant_contact_fields()
+   {
+      const string rawJson = """
+      {
+        "messageType": "SignificantChangeApplicationSubmitted",
+        "version": "2.0",
+        "topicName": "significant-change-application-submitted",
+        "payload": {
+          "applicationId": "ID_APP_CONTACT_4",
+          "applicationReference": "APP_REF_CONTACT_4",
+          "urn": "654332",
+          "tier": 1
+        },
+        "metadata": {
+          "templateId": "template-a"
+        }
+      }
+      """;
+
+      SchemaEventEnvelope? message = JsonSerializer.Deserialize<SchemaEventEnvelope>(rawJson);
+
+      Assert.NotNull(message);
+      Assert.Null(message.Payload.ApplicantFullName);
+      Assert.Null(message.Payload.ApplicantEmailAddress);
+      Assert.Null(message.Payload.ApplicantPhoneNumber);
+      Assert.Null(message.Payload.OtherEmailAddress1);
+      Assert.Null(message.Payload.OtherEmailAddress2);
+      Assert.Null(message.Payload.OtherEmailAddress3);
+      Assert.Null(message.Payload.ApplicantRoles);
    }
 
    [Fact]
@@ -764,7 +944,8 @@ public class SignificantChangeApplicationSubmittedConsumerTests
       await sut.Consume(context.Object);
 
       Assert.NotNull(capturedCommand);
-      Assert.Equal(new[] { "22222222-2222-4222-8222-222222222222" }, capturedCommand.DraftAdmissionsArrangementsFileIds);
+      Assert.Equal(ValidDraftAdmissionsArrangementsFileIds, capturedCommand.DraftAdmissionsArrangementsFileIds);
+      Assert.NotNull(capturedCommand.SupplementaryImportWarnings);
       Assert.Contains(capturedCommand.SupplementaryImportWarnings, warning => warning.ErrorCode == "INVALID_FILE_ID");
       Assert.Contains(capturedCommand.SupplementaryImportWarnings, warning => warning.ErrorCode == "MISSING_FILE_ID");
    }

@@ -1,3 +1,5 @@
+#nullable enable
+
 using Dfe.PrepareConversions.Data.Services.Interfaces;
 using Dfe.PrepareConversions.Models;
 using Dfe.PrepareConversions.Utils;
@@ -18,9 +20,9 @@ public abstract class BaseSignificantChangeTaskPageModel(ISignificantChangeProje
    public const string SignificantChangeProjectViewDataKey = "SignificantChangeProject";
    public const string SignificantChangeTaskApplicationInformationViewDataKey = "SignificantChangeTaskApplicationInformation";
 
-   public SignificantChangeProjectViewBaseModel Project { get; private set; }
+   public SignificantChangeProjectViewBaseModel? Project { get; private set; }
 
-   public string ReturnPage => Request.Query.TryGetValue("return", out StringValues returnPage)
+   public string? ReturnPage => Request.Query.TryGetValue("return", out StringValues returnPage)
       ? returnPage.ToString()
       : null;
 
@@ -47,8 +49,13 @@ public abstract class BaseSignificantChangeTaskPageModel(ISignificantChangeProje
       ViewData[SignificantChangeProjectViewDataKey] = Project;
       if (ApplicationTask is { } task)
       {
-         ViewData[SignificantChangeTaskApplicationInformationViewDataKey] =
-            new SignificantChangeTaskApplicationInformationViewModel(task, Project.ApplicationInformation);
+         SignificantChangeTaskApplicationInformationViewModel? applicationInformation =
+            SignificantChangeApplicationHelper.BuildTaskApplicationInformation(Project, task);
+
+         if (applicationInformation is not null)
+         {
+            ViewData[SignificantChangeTaskApplicationInformationViewDataKey] = applicationInformation;
+         }
       }
 
       return Page();
