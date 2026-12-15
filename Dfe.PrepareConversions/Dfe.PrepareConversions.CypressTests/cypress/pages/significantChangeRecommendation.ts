@@ -10,8 +10,9 @@ class SignificantChangeRecommendation extends BasePage {
 
     public verifyAllOptionsPresent(): this {
         cy.getByDataTest('approve-radio').should('exist');
+        cy.getByDataTest('approve-with-conditions-radio').should('exist');
+        cy.getByDataTest('withdraw-radio').should('exist');
         cy.getByDataTest('decline-radio').should('exist');
-        cy.getByDataTest('defer-radio').should('exist');
         return this;
     }
 
@@ -20,23 +21,35 @@ class SignificantChangeRecommendation extends BasePage {
         return this;
     }
 
+    public selectApproveWithConditions(): this {
+        cy.getByDataTest('approve-with-conditions-radio').check();
+        return this;
+    }
+
     public selectDecline(): this {
         cy.getByDataTest('decline-radio').check();
         return this;
     }
 
-    public selectDefer(): this {
-        cy.getByDataTest('defer-radio').check();
+    public selectWithdraw(): this {
+        cy.getByDataTest('withdraw-radio').check();
         return this;
     }
 
-    public verifyRecommendationMoreInformationVisible(): this {
-        cy.getByDataTest('recommendation-more-information').should('be.visible');
+    public verifyDetailsVisible(option: 'approve-with-conditions' | 'withdraw' | 'decline'): this {
+        cy.getByDataTest(`${option}-more-information`).should('be.visible');
         return this;
     }
 
-    public enterMoreInformation(moreInformation: string): this {
-        cy.getByDataTest('recommendation-more-information').clear().type(moreInformation);
+    public verifyAllDetailsHidden(): this {
+        ['approve-with-conditions', 'withdraw', 'decline'].forEach((option) => {
+            cy.getByDataTest(`${option}-more-information`).should('not.be.visible');
+        });
+        return this;
+    }
+
+    public enterDetails(option: 'approve-with-conditions' | 'withdraw' | 'decline', details: string): this {
+        cy.getByDataTest(`${option}-more-information`).clear().type(details);
         return this;
     }
 
