@@ -49,7 +49,11 @@ public class FundingIntegrationTests(IntegrationTestingWebApplicationFactory fac
 
       await OpenAndConfirmPathAsync($"/significant-change/task-list/{project.Id}/funding");
 
-      Document.QuerySelector<IHtmlHeadingElement>("h3")!.TextContent.Trim().Should().Be("Application information");
+      Document.QuerySelector(".govuk-grid-column-two-thirds details.govuk-details .govuk-details__summary-text")!.TextContent
+         .Trim()
+         .Should()
+         .Be("Details from the application form");
+      Document.QuerySelector(".govuk-grid-column-one-third details.govuk-details").Should().BeNull();
       Document.QuerySelector("#aside-title")!.TextContent.Should().Contain("Useful information");
       Document.Body.TextContent.Should().Contain("Is funding required?");
       Document.Body.TextContent.Should().Contain("Yes");
@@ -72,7 +76,7 @@ public class FundingIntegrationTests(IntegrationTestingWebApplicationFactory fac
 
       await OpenAndConfirmPathAsync($"/significant-change/task-list/{project.Id}/funding");
 
-      Document.Body.TextContent.Should().Contain("Application information");
+      Document.Body.TextContent.Should().Contain("Details from the application form");
       Document.Body.TextContent.Should().Contain("Is funding required?");
       Document.Body.TextContent.Should().Contain("Not answered");
       Document.Body.TextContent.Should().NotContain("Application details unavailable");
@@ -129,7 +133,7 @@ public class FundingIntegrationTests(IntegrationTestingWebApplicationFactory fac
 
       await OpenAndConfirmPathAsync($"/significant-change/task-list/{project.Id}/funding");
 
-      Document.Body.TextContent.Should().NotContain("Application information");
+      Document.Body.TextContent.Should().NotContain("Details from the application form");
       Document.Body.TextContent.Should().NotContain("Application details unavailable");
    }
 
@@ -150,7 +154,7 @@ public class FundingIntegrationTests(IntegrationTestingWebApplicationFactory fac
 
       await OpenAndConfirmPathAsync($"/significant-change/task-list/{project.Id}/funding");
 
-      Document.Body.TextContent.Should().Contain("Application information");
+      Document.Body.TextContent.Should().Contain("Details from the application form");
       Document.Body.TextContent.Should().Contain("Funding confirmed by trust board");
    }
 
@@ -258,7 +262,7 @@ public class FundingIntegrationTests(IntegrationTestingWebApplicationFactory fac
       Document.Url.Should().EndWith($"significant-change/task-list/{project.Id}/funding");
       Document.QuerySelector<IHtmlElement>("#AdditionalInformation-error")!
          .TextContent.Should().Contain("Add additional information");
-      Document.Body.TextContent.Should().Contain("Application information");
+      Document.Body.TextContent.Should().Contain("Details from the application form");
       Document.Body.TextContent.Should().Contain("Funding details from application");
    }
 

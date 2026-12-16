@@ -48,7 +48,7 @@ public class FhaRisksOrIssuesRaisedIntegrationTests(IntegrationTestingWebApplica
 
       await OpenAndConfirmPathAsync($"/significant-change/task-list/{project.Id}/fha-risks-or-issues-raised");
 
-      Document.Body.TextContent.Should().NotContain("Application information");
+      Document.Body.TextContent.Should().NotContain("Details from the application form");
       Document.Body.TextContent.Should().NotContain("Application details unavailable");
       Document.Body.TextContent.Should().NotContain("This should not appear on FHA");
    }

@@ -21,14 +21,22 @@ else if (Model.ImportStatus == SignificantChangeApplicationImportGroupStatus.Not
 }
 else if (Model.ImportStatus == SignificantChangeApplicationImportGroupStatus.Succeeded && Model.Fields.Count > 0)
 {
-   <h3 class="govuk-heading-s">Application information</h3>
-   <dl class="govuk-summary-list govuk-summary-list--no-border govuk-!-margin-bottom-4">
-      @foreach (var field in Model.Fields)
-      {
-         <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">@field.Label</dt>
-            <dd class="govuk-summary-list__value" style="white-space: pre-line">@field.Value</dd>
-         </div>
-      }
-   </dl>
+   <details class="govuk-details" open>
+      <summary class="govuk-details__summary">
+         <span class="govuk-details__summary-text">
+            Details from the application form
+         </span>
+      </summary>
+      <div class="govuk-details__text">
+         <dl class="govuk-summary-list">
+            @foreach (var field in Model.Fields)
+            {
+               <div class="govuk-summary-list__row">
+                  <dt class="govuk-summary-list__key">@field.Label</dt>
+                  <dd class="govuk-summary-list__value" style="white-space: pre-line">@field.Value</dd>
+               </div>
+            }
+         </dl>
+      </div>
+   </details>
 }
