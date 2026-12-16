@@ -5,7 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/). To see an example from a mature product in the program [see the Complete products changelog that follows the same methodology](https://github.com/DFE-Digital/dfe-complete-conversions-transfers-and-changes/blob/main/CHANGELOG.md).
 
 
-## [Unreleased](https://github.com/DFE-Digital/prepare-academy-conversions/compare/production-2026-11-25.1347...main)
+## [Unreleased](https://github.com/DFE-Digital/prepare-academy-conversions/compare/production-2026-12-16.1367...main)
+
+
+NOTE: remember to update unreleased link when making a new release
+
+---
+
+## [1.33.0][1.33.0] - 2026-12-16
+### Added
 - [311062](https://dfe-gov-uk.visualstudio.com/Academies-and-Free-Schools-SIP/_workitems/edit/311062) - Add Trust experience and governance task for significant change
 - [313719](https://dfe-gov-uk.visualstudio.com/Academies-and-Free-Schools-SIP/_workitems/edit/313719) - Post gap analysis - sig project list
 - [311057](https://dfe-gov-uk.visualstudio.com/Academies-and-Free-Schools-SIP/_workitems/edit/311057) - Add Task - Impact on SEN Provision for significant change
@@ -13,9 +21,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - [311064](https://dfe-gov-uk.visualstudio.com/Academies-and-Free-Schools-SIP/_workitems/edit/311064) - Add Task - Academy performance concerns for significant change
 - [313779](https://dfe-gov-uk.visualstudio.com/Academies-and-Free-Schools-SIP/_workitems/edit/313779) - Change the project Sub-type for significant change
 - [313720](https://dfe-gov-uk.visualstudio.com/Academies-and-Free-Schools-SIP/_workitems/edit/313720) - Post gap analysis - task list for significant change
-
-
-NOTE: remember to update unreleased link when making a new release
 
 ---
 
@@ -473,6 +478,8 @@ ___
 # 1.0.0 - Initial release of Prepare Conversions
 Initial Release of the Prepare-conversions system into production.
 
+[1.33.0]:
+  https://github.com/DFE-Digital/prepare-academy-conversions/releases/tag/production-2026-12-16.1367
 [1.32.0]:
   https://github.com/DFE-Digital/prepare-academy-conversions/releases/tag/production-2026-11-25.1347
 [1.31.0]:
