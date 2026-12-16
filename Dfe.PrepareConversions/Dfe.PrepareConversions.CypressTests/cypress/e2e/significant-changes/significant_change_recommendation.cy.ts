@@ -37,10 +37,7 @@ describe('Significant change - recommendation', () => {
         openTaskList(() => {
             significantChangeTaskList.openRecommendationTask();
 
-            significantChangeRecommendation
-                .verifyPageLoaded()
-                .verifyAllOptionsPresent()
-                .verifyAllDetailsHidden();
+            significantChangeRecommendation.verifyPageLoaded().verifyAllOptionsPresent().verifyAllDetailsHidden();
         });
     });
 
@@ -49,7 +46,9 @@ describe('Significant change - recommendation', () => {
             significantChangeTaskList.openRecommendationTask();
 
             significantChangeRecommendation.selectApprove().verifyAllDetailsHidden();
-            significantChangeRecommendation.selectApproveWithConditions().verifyDetailsVisible('approve-with-conditions');
+            significantChangeRecommendation
+                .selectApproveWithConditions()
+                .verifyDetailsVisible('approve-with-conditions');
             significantChangeRecommendation.selectWithdraw().verifyDetailsVisible('withdraw');
             significantChangeRecommendation.selectDecline().verifyDetailsVisible('decline');
             cy.contains('label', 'Give details').should('be.visible');
