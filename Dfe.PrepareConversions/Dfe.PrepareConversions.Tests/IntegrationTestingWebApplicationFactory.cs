@@ -76,13 +76,14 @@ public class IntegrationTestingWebApplicationFactory : WebApplicationFactory<Sta
             .AddJsonFile(configPath)
             .AddInMemoryCollection(new Dictionary<string, string>
             {
-               { "TramsApi:Endpoint", _mockApiServer.Url },
-               { "AcademisationApi:BaseUrl", _mockApiServer.Url },
+               { "TramsApi:Endpoint", _mockApiServer.Url + "/" },
+               { "AcademisationApi:BaseUrl", _mockApiServer.Url + "/" },
                { "AzureAd:AllowedRoles", string.Empty }, // Do not restrict access for integration test
                { "ServiceLink:TransfersUrl", "https://an-external-service.com/" },
                { "EnableDistributedCache", "false" },
                { "FeatureManagement:ShowFHAPage", "true" },
-               { "FeatureManagement:ShowSignificantChangesNavigationItem", "true" }
+               { "FeatureManagement:ShowSignificantChangesNavigationItem", "true" },
+               { "ApplicationLinks:CompleteProjectHandoverLink", "https://test.complete.education.gov.uk/project-handover/{0}" }
             })
             .AddEnvironmentVariables();
       });

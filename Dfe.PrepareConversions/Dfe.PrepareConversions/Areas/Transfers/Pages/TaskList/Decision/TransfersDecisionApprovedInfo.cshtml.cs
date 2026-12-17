@@ -1,7 +1,4 @@
 using Dfe.PrepareTransfers.Data.Models.AdvisoryBoardDecision;
-using Dfe.PrepareConversions.Data.Services;
-using Dfe.PrepareConversions.Data.Services.Interfaces;
-using Dfe.PrepareConversions.Models;
 using Dfe.PrepareTransfers.Data;
 using Dfe.PrepareTransfers.Data.Services.Interfaces;
 using Dfe.PrepareTransfers.Pages.TaskList.Decision.Models;
@@ -20,15 +17,14 @@ namespace Dfe.PrepareTransfers.Pages.TaskList.Decision
       
       public string IncomingTrust { get; set; }
 
-      public async Task<IActionResult> OnGetAsync(string urn) {
-         var savedDecision = await advisoryBoardDecisionRepository.Get(int.Parse(urn));
-         var project = await _repository.GetByUrn($"{urn}");
-         IncomingTrust = project.Result.IncomingTrustName;
+      public async Task<IActionResult> OnGetAsync(int urn) {
+         var savedDecision = await advisoryBoardDecisionRepository.Get(Id);
+         IncomingTrust = _project.IncomingTrustName;
          
-         if(savedDecision != null)
-         Decision = savedDecision.Result;
+         if (savedDecision?.Result is not null)
+            Decision = savedDecision.Result;
 
-         SetBackLinkModel(Links.Project.Index,int.Parse(urn));
+         SetBackLinkModel(Links.Project.Index, urn);
 
          return Page();
       }
