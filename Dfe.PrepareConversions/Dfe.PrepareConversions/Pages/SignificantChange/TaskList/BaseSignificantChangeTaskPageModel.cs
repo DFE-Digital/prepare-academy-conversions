@@ -1,19 +1,13 @@
 using Dfe.PrepareConversions.Data.Services.Interfaces;
 using Dfe.PrepareConversions.Models;
-using Dfe.PrepareConversions.Utils;
-using Dfe.PrepareConversions.ViewModels;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Primitives;
-using System.Net;
 using System.Threading.Tasks;
 
 namespace Dfe.PrepareConversions.Pages.SignificantChange.TaskList;
 
-public abstract class BaseSignificantChangeTaskPageModel(ISignificantChangeProjectRepository repository) : PageModel
+public abstract class BaseSignificantChangeTaskPageModel(ISignificantChangeProjectRepository repository) : BaseSignificantChangePageModel(repository)
 {
-   public SignificantChangeProjectViewBaseModel Project { get; private set; }
-
    public string ReturnPage => Request.Query.TryGetValue("return", out StringValues returnPage)
       ? returnPage.ToString()
       : null;
@@ -27,12 +21,10 @@ public abstract class BaseSignificantChangeTaskPageModel(ISignificantChangeProje
 
    protected async Task<IActionResult> SetProjectAndMetadata(int id)
    {
-      var result = await repository.GetProjectById(id);
+      IActionResult result = await SetProject(id);
 
-      if (result.StatusCode == HttpStatusCode.NotFound || result.Body == null)
-         return NotFound();
-
-      Project = SignificantChangeProjectHelper.Build(result.Body);
+      if (result is NotFoundResult)
+         return result;
 
       ViewData["SchoolName"] = Project.SchoolName;
       ViewData["TaskTitle"] = TaskTitle;
