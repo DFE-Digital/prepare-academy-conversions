@@ -102,7 +102,7 @@ public class RecordDecisionIntegrationTests(IntegrationTestingWebApplicationFact
       await Wizard.SetDecisionToAndContinue(SignificantChangeDecisions.Approved);
 
       var taskLink = Document.QuerySelectorAll("[data-cy='error-summary'] a")
-         .Single(link => link.TextContent.Contains("'Confirm project dates'"));
+         .Single(link => link.TextContent.Contains("'Decision and implementation dates'"));
       await OpenAndConfirmPathAsync(taskLink.GetAttribute("href"));
 
       Document.QuerySelector<IHtmlInputElement>("#proposed-decision-date-day").Value = "21";
@@ -111,7 +111,7 @@ public class RecordDecisionIntegrationTests(IntegrationTestingWebApplicationFact
       Document.QuerySelector("[data-cy='error-summary']").TextContent
          .Should().Contain("must include a month and year");
       new Uri(Document.Url).AbsolutePath.Should()
-         .Be($"/significant-change/task-list/{ProjectId}/confirm-project-dates");
+         .Be($"/significant-change/task-list/{ProjectId}/decision-and-implementation-dates");
       new Uri(Document.Url).Query.Should().Contain("return=");
 
       Document.QuerySelector<IHtmlInputElement>("#proposed-decision-date-month").Value = "11";

@@ -206,7 +206,7 @@ describe('Significant change record a decision', () => {
                 .verifyOnStep('record-decision');
 
             cy.getByDataCy('error-summary')
-                .contains('a', "The task 'Confirm project dates' must be completed")
+                .contains('a', "The task 'Decision and implementation dates' must be completed")
                 .should(
                     'have.attr',
                     'href',
@@ -230,9 +230,9 @@ describe('Significant change record a decision', () => {
 
             significantChangeDecision.verifyOnStep('record-decision').verifyHeading('Record the decision');
             significantChangeDecision.selectDecision('approved').submit();
-            cy.get('body').should('not.contain.text', "The task 'Confirm project dates' must be completed");
+            cy.get('body').should('not.contain.text', "The task 'Decision and implementation dates' must be completed");
             cy.visit(`/significant-change/task-list/${projectId}`);
-            cy.getById('task-status-confirm-project-dates').should('contain.text', 'Completed');
+            cy.getById('task-status-decision-and-implementation-dates').should('contain.text', 'Completed');
         });
     });
 
