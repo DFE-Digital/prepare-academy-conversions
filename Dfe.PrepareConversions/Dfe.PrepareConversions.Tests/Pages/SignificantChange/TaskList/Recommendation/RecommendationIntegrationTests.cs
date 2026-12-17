@@ -17,6 +17,15 @@ public class RecommendationIntegrationTests(IntegrationTestingWebApplicationFact
    : BaseIntegrationTests(factory)
 {
    [Fact]
+   public void Recommendation_enum_should_be_in_alphabetical_order()
+   {
+      var names = System.Enum.GetValues<RecommendationOptions>().OrderBy(v => (int)v).Select(v => v.ToString()).ToList();
+
+      names.Should().Equal(names.OrderBy(n => n, System.StringComparer.Ordinal));
+      names.Should().Equal("Approve", "ApproveWithConditions", "Decline", "Withdraw");
+   }
+
+   [Fact]
    public async Task Should_display_recommendation_page_with_existing_values()
    {
       SignificantChangeProjectResponse project = BuildProject(id: 711);
