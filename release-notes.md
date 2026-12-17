@@ -7,6 +7,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased](https://github.com/DFE-Digital/prepare-academy-conversions/compare/production-2026-12-16.1367...main)
 
+### Added
+- [316860](https://dfe-gov-uk.visualstudio.com/Academies-and-Free-Schools-SIP/_boards/board/t/Significant%20changes/Stories?workitem=316860) - Deep link from Prepare to Complete holding page on Conversion/Transfer handover
 
 NOTE: remember to update unreleased link when making a new release
 
