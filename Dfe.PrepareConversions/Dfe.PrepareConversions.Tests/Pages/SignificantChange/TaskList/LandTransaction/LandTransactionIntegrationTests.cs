@@ -26,7 +26,7 @@ public class LandTransactionIntegrationTests(IntegrationTestingWebApplicationFac
 
       await OpenAndConfirmPathAsync($"/significant-change/task-list/{project.Id}/land-transaction");
 
-      Document.QuerySelector<IHtmlHeadingElement>("h1")!.TextContent.Trim().Should().Be("Land Transaction Application");
+      Document.QuerySelector<IHtmlHeadingElement>("h1")!.TextContent.Trim().Should().Be("Land transaction application");
       Document.QuerySelector<IHtmlInputElement>("#land-transaction-application-no")!.IsChecked.Should().BeTrue();
       Document.QuerySelector<IHtmlTextAreaElement>("#LandTransactionApplicationAdditionalInfo")!.Value
          .Should().Be("Land transaction application is pending");

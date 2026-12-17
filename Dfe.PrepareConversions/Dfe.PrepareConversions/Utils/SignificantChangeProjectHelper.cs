@@ -131,7 +131,8 @@ public static class SignificantChangeProjectHelper
          AcademyPerformanceConcernsStatus = significantChangeProject.AcademyPerformanceConcerns?.Status ?? SignificantChangeTaskStatus.NotStarted,
          AcademyPerformanceConcernsAnswer = significantChangeProject.AcademyPerformanceConcerns?.Answer,
          AcademyPerformanceConcernsAdditionalInformation = significantChangeProject.AcademyPerformanceConcerns?.AdditionalInformation,
-         AcademyPerformanceConcernsSupportingEvidenceLink = significantChangeProject.AcademyPerformanceConcerns?.SupportingEvidence ?? string.Empty
+         AcademyPerformanceConcernsSupportingEvidenceLink = significantChangeProject.AcademyPerformanceConcerns?.SupportingEvidence ?? string.Empty,
+         Subtype = significantChangeProject.SignificantChangeSubtype
 
       };
    }

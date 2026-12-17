@@ -9,7 +9,8 @@ class SignificantChangeTaskList extends BasePage {
 
         cy.getByDataCy('select-heading').should('be.visible');
         cy.get('.govuk-caption-xl').should('contain.text', 'URN:');
-        cy.contains('p', 'Route:').should('be.visible');
+        cy.contains('p', 'Trust:').should('be.visible');
+        cy.contains('p', 'Type:').should('be.visible');
         cy.contains('p', 'Project owner:').should('be.visible');
 
         cy.get('strong[id^="project-status-"]')
@@ -65,7 +66,7 @@ class SignificantChangeTaskList extends BasePage {
     public openPlanningPermissionTask(): this {
         cy.contains('h3.app-task-list__section', 'Land transaction application and planning permission')
             .next('.app-task-list')
-            .contains('a', 'Planning Permission')
+            .contains('a', 'Planning permission')
             .click();
         return this;
     }
@@ -147,7 +148,7 @@ class SignificantChangeTaskList extends BasePage {
     public verifyAdmissionsVariationRecommendationTaskVisible(): this {
         cy.contains('h3.app-task-list__section', 'Clearance and recommendations')
             .next('.app-task-list')
-            .contains('a', 'Recommendation')
+            .contains('a', 'Admissions variation recommendation')
             .should('be.visible');
         cy.getById('task-status-admissions-variation-recommendation').should('be.visible');
         return this;
@@ -156,7 +157,7 @@ class SignificantChangeTaskList extends BasePage {
     public openAdmissionsVariationRecommendationTask(): this {
         cy.contains('h3.app-task-list__section', 'Clearance and recommendations')
             .next('.app-task-list')
-            .contains('a', 'Recommendation')
+            .contains('a', 'Admissions variation recommendation')
             .click();
         return this;
     }
@@ -164,7 +165,7 @@ class SignificantChangeTaskList extends BasePage {
     public verifyClearanceDetailsTaskVisible(): this {
         cy.contains('h3.app-task-list__section', 'Clearance and recommendations')
             .next('.app-task-list')
-            .contains('a', 'Clearance Details')
+            .contains('a', 'Clearance details')
             .should('be.visible');
         cy.getById('task-status-clearance-details').should('be.visible');
         return this;
@@ -173,7 +174,7 @@ class SignificantChangeTaskList extends BasePage {
     public openClearanceDetailsTask(): this {
         cy.contains('h3.app-task-list__section', 'Clearance and recommendations')
             .next('.app-task-list')
-            .contains('a', 'Clearance Details')
+            .contains('a', 'Clearance details')
             .click();
         return this;
     }
