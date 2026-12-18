@@ -5,7 +5,9 @@ using Dfe.PrepareConversions.Models;
 using Dfe.PrepareConversions.Pages.SignificantChange.TaskList;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using Moq;
 using System.Net;
 using System.Threading.Tasks;
@@ -33,7 +35,7 @@ public class BaseSignificantChangeTaskPageModelTests
                Status = "pre decision",
                LocalAuthorityName = "Test local authority"
             }));
-      TestTaskPageModel model = new(repository.Object);
+      TestTaskPageModel model = BuildModel(repository.Object);
 
       IActionResult result = await model.OnGetAsync(123);
 
@@ -53,7 +55,7 @@ public class BaseSignificantChangeTaskPageModelTests
       Mock<ISignificantChangeProjectRepository> repository = new();
       repository.Setup(r => r.GetProjectById(123))
          .ReturnsAsync(new ApiResponse<SignificantChangeProjectResponse>(statusCode, null));
-      TestTaskPageModel model = new(repository.Object);
+      TestTaskPageModel model = BuildModel(repository.Object);
 
       IActionResult result = await model.OnGetAsync(123);
 
@@ -68,7 +70,7 @@ public class BaseSignificantChangeTaskPageModelTests
    [InlineData("?unrelated=value")]
    public void RedirectToTaskListOrReturnPage_WhenNoReturnPageIsSpecified_RedirectsToTaskList(string query)
    {
-      TestTaskPageModel model = BuildModel(query);
+      TestTaskPageModel model = BuildModel(Mock.Of<ISignificantChangeProjectRepository>(), query);
 
       RedirectToPageResult result = Assert.IsType<RedirectToPageResult>(model.CompleteTask(123));
 
@@ -81,6 +83,7 @@ public class BaseSignificantChangeTaskPageModelTests
    public void RedirectToTaskListOrReturnPage_WhenReturningToRecordDecision_RedirectsWithProjectId()
    {
       TestTaskPageModel model = BuildModel(
+         Mock.Of<ISignificantChangeProjectRepository>(),
          "?return=%2FSignificantChange%2FDecision%2FRecordDecision");
 
       RedirectToPageResult result = Assert.IsType<RedirectToPageResult>(model.CompleteTask(456));
@@ -90,13 +93,17 @@ public class BaseSignificantChangeTaskPageModelTests
       Assert.Single(result.RouteValues);
    }
 
-   private static TestTaskPageModel BuildModel(string query)
+   private static TestTaskPageModel BuildModel(ISignificantChangeProjectRepository repository, string query = "")
    {
       DefaultHttpContext httpContext = new();
       httpContext.Request.QueryString = new QueryString(query);
-      return new TestTaskPageModel(Mock.Of<ISignificantChangeProjectRepository>())
+      return new TestTaskPageModel(repository)
       {
-         PageContext = new PageContext { HttpContext = httpContext }
+         PageContext = new PageContext
+         {
+            HttpContext = httpContext,
+            ViewData = new ViewDataDictionary(new EmptyModelMetadataProvider(), new ModelStateDictionary())
+         }
       };
    }
 
