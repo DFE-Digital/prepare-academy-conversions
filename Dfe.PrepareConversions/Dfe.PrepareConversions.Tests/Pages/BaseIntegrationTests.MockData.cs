@@ -8,7 +8,12 @@ using Dfe.PrepareConversions.Data.Models.SignificantChange;
 using Dfe.PrepareConversions.Data.Models.UserRole;
 using Dfe.PrepareConversions.Data.Services;
 using Dfe.PrepareConversions.Tests.Customisations;
+using Dfe.PrepareTransfers.Data.Models.AdvisoryBoardDecision;
+using Dfe.PrepareTransfers.Data.TRAMS.Models;
+using Dfe.PrepareTransfers.Data.TRAMS.Models.AcademyTransferProject;
 using GovUK.Dfe.CoreLibs.Contracts.Academies.V4.Establishments;
+using GovUK.Dfe.CoreLibs.Contracts.Academies.V4;
+using GovUK.Dfe.CoreLibs.Contracts.Academies.V4.Trusts;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -335,5 +340,77 @@ public abstract partial class BaseIntegrationTests
    public void ResetServer()
    {
       _factory.Reset();
+   }
+
+   /// <summary>
+   /// Stubs academisation and TRAMS APIs required to load a transfer project by URN (e.g. approved-info page).
+   /// </summary>
+   /// <returns>The internal transfer project id used in Complete handover links.</returns>
+   protected int AddGetTransferProject(string urn, int? projectId = null, string incomingTrustName = "Incoming trust")
+   {
+      const string outgoingTrustUkprn = "10000001";
+      const string outgoingAcademyUkprn = "10000002";
+      int id = projectId ?? _fixture.Create<int>();
+
+      var apiProject = new AcademisationProject
+      {
+         Id = id,
+         ProjectUrn = urn,
+         OutgoingTrustUkprn = outgoingTrustUkprn,
+         Features = new AcademyTransferProjectFeatures
+         {
+            SpecificReasonsForTransfer = [],
+            TypeOfTransfer = "MatToMat",
+            WhoInitiatedTheTransfer = "Dfe"
+         },
+         GeneralInformation = new AcademyTransferProjectAcademyAndTrustInformation
+         {
+            Recommendation = "Approve"
+         },
+         Benefits = new AcademyTransferProjectBenefits
+         {
+            IntendedTransferBenefits = new IntendedTransferBenefits { SelectedBenefits = [] },
+            OtherFactorsToConsider = new OtherFactorsToConsider
+            {
+               HighProfile = new OtherFactor(),
+               ComplexLandAndBuilding = new OtherFactor(),
+               FinanceAndDebt = new OtherFactor(),
+               OtherRisks = new OtherFactor()
+            }
+         },
+         TransferringAcademies =
+         [
+            new TransferringAcademy
+            {
+               IncomingTrustName = incomingTrustName,
+               IncomingTrustUkprn = string.Empty,
+               OutgoingAcademyUkprn = outgoingAcademyUkprn
+            }
+         ]
+      };
+
+      _factory.AddGetWithJsonResponse($"/transfer-project/{urn}", apiProject);
+
+      TrustDto trust = new()
+      {
+         Ukprn = outgoingTrustUkprn,
+         Name = "Outgoing trust",
+         Address = new AddressDto { Street = "Street", Town = "Town", County = "County", Postcode = "POST CODE" }
+      };
+      _factory.AddGetWithJsonResponse($"/v4/trust/{outgoingTrustUkprn}", trust);
+
+      _fixture.Customizations.Add(new OfstedRatingSpecimenBuilder());
+      EstablishmentDto establishment = _fixture.Build<EstablishmentDto>()
+         .With(e => e.Ukprn, outgoingAcademyUkprn)
+         .With(e => e.Urn, urn)
+         .Create();
+      establishment.Census.NumberOfPupils = "100";
+      _factory.AddGetWithJsonResponse($"/v4/establishment/{outgoingAcademyUkprn}", establishment);
+
+      _factory.AddGetWithJsonResponse(
+         $"/transfer-project/advisory-board-decision/{id}",
+         new AdvisoryBoardDecision { Decision = AdvisoryBoardDecisions.Approved, TransferProjectId = id });
+
+      return id;
    }
 }
