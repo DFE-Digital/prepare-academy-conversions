@@ -101,7 +101,6 @@ public static class Links
    {
       public static readonly LinkItem ListView = AddLinkItem(backText: "Back", page: "/SignificantChange/ProjectList/Index");
       public static readonly LinkItem SignificantChangeTaskList = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/Index");
-      public static readonly LinkItem SignificantChangePreview = AddLinkItem(backText: "Back", page: "/SignificantChange/Preview/Index");
       public static readonly LinkItem SignificantChangeProjectAssignment = AddLinkItem(backText: "Back", page: "/SignificantChange/ProjectAssignment/Index");
       public static readonly LinkItem OtherStakeholderEngagement = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/StakeholderObjections/Index");
       public static readonly LinkItem ConsultationDuration = AddLinkItem(backText: "Back", page: "/SignificantChange/TaskList/ConsultationDuration/Index");
@@ -131,7 +130,12 @@ public static class Links
       public static readonly LinkItem Subtype = AddLinkItem(backText: "Back", page: "/SignificantChange/Subtype/Index");
    }
 
-    public static class SignificantChangeDecision
+   public static class SignificantChangePreview
+   {
+      public static readonly LinkItem Index = AddLinkItem(backText: "Back", page: "/SignificantChange/Preview/Index");
+   }
+
+   public static class SignificantChangeDecision
    {
       public static readonly LinkItem RecordDecision = AddLinkItem(backText: "Back", page: "/SignificantChange/Decision/RecordDecision");
       public static readonly LinkItem AnyConditions = AddLinkItem(backText: "Back", page: "/SignificantChange/Decision/AnyConditions");

@@ -1,8 +1,9 @@
 @page "/significant-change/preview/{id:int}"
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
 @model Dfe.PrepareConversions.Pages.SignificantChange.Preview.IndexModel
 @{
     ViewData["Title"] = "Significant Change - Preview";
-    Microsoft.AspNetCore.Mvc.ViewFeatures.ViewDataDictionary projectHeaderViewData = new(ViewData)
+    ViewDataDictionary projectHeaderViewData = new(ViewData)
     {
         ["ExcludeSubNavigation"] = true
     };
