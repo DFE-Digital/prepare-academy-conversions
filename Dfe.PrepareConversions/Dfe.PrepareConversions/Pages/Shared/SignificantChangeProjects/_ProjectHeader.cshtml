@@ -1,6 +1,9 @@
 @using Dfe.PrepareConversions.Data.Models.SignificantChange
 @using Dfe.Academisation.ExtensionMethods
 @model SignificantChangeProjectViewBaseModel
+@{
+   bool excludeSubNavigation = ViewData["ExcludeSubNavigation"] is bool exclude && exclude;
+}
 
 <div class="govuk-grid-row" data-test="significant-change-project-header">
    <div class="govuk-grid-column-full">
@@ -41,7 +44,10 @@
       </p>
    </div>
 
-   <div class="govuk-grid-column-full">
-      <partial name="Shared/SignificantChangeProjects/_SubMenu" model="@Model"/>
-   </div>
+   @if (!excludeSubNavigation)
+   {
+      <div class="govuk-grid-column-full">
+         <partial name="Shared/SignificantChangeProjects/_SubMenu" model="@Model"/>
+      </div>
+   }
 </div>
