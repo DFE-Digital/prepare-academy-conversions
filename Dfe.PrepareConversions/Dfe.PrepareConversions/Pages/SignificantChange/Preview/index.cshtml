@@ -2,7 +2,10 @@
 @model Dfe.PrepareConversions.Pages.SignificantChange.Preview.IndexModel
 @{
     ViewData["Title"] = "Significant Change - Preview";
-    ViewData["ExcludeSubNavigation"] = true;
+    Microsoft.AspNetCore.Mvc.ViewFeatures.ViewDataDictionary projectHeaderViewData = new(ViewData)
+    {
+        ["ExcludeSubNavigation"] = true
+    };
 }
 
 @section BeforeMain
@@ -32,7 +35,7 @@
     <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
             <h1 class="govuk-heading-xl">Preview</h1>
-            <partial name="Shared/SignificantChangeProjects/_ProjectHeader" model="Model.Project" />
+            <partial name="Shared/SignificantChangeProjects/_ProjectHeader" model="Model.Project" view-data="projectHeaderViewData" />
         </div>
         <div class="govuk-grid-column-one-third govuk-!-text-align-right">
             <partial name="Shared/SignificantChangeProjects/_RecordADecisionButton" model="@Model.Project" />
