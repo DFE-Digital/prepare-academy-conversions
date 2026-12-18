@@ -1,0 +1,56 @@
+@page "/significant-change/preview/{id:int}"
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@model Dfe.PrepareConversions.Pages.SignificantChange.Preview.IndexModel
+@{
+    ViewData["Title"] = "Significant Change - Preview";
+    ViewDataDictionary projectHeaderViewData = new(ViewData)
+    {
+        ["ExcludeSubNavigation"] = true
+    };
+}
+
+@section BeforeMain
+{
+   <a asp-page="@Links.SignificantChange.ListView.Page" class="govuk-back-link">@Links.ProjectList.Index.BackText</a>
+}
+
+<div class="app-page-with-side-nav">
+    <div class="app-page-side-nav">
+            <nav aria-label="Jump to section">
+                <h2 class="govuk-heading-s govuk-!-margin-bottom-3">Jump to section</h2>
+                <ul class="govuk-list">
+                    <li class="govuk-!-margin-bottom-2"><a class="govuk-link" href="#overview">Overview</a></li>
+                    <li class="govuk-!-margin-bottom-2"><a class="govuk-link" href="#key-project-dates">Key project dates</a></li>
+                    <li class="govuk-!-margin-bottom-2"><a class="govuk-link" href="#admissions-variation">Admissions variation</a></li>
+                    <li class="govuk-!-margin-bottom-2"><a class="govuk-link" href="#consultation">Consultation</a></li>
+                    <li class="govuk-!-margin-bottom-2"><a class="govuk-link" href="#academy-performance">Academy performance</a></li>
+                    <li class="govuk-!-margin-bottom-2"><a class="govuk-link" href="#public-sector-equality-duty">Public Sector Equality Duty</a></li>
+                    <li class="govuk-!-margin-bottom-2"><a class="govuk-link" href="#land-transaction-application-and-planning-permission">Land transaction application and planning permission</a></li>
+                    <li class="govuk-!-margin-bottom-2"><a class="govuk-link" href="#financial-details">Financial details</a></li>
+                    <li class="govuk-!-margin-bottom-2"><a class="govuk-link" href="#high-quality-trust-framework">High Quality Trust Framework</a></li>
+                    <li class="govuk-!-margin-bottom-2"><a class="govuk-link" href="#recommendation-and-clearance">Recommendation and clearance</a></li>
+                </ul>
+            </nav>
+    </div>
+
+    <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+            <h1 class="govuk-heading-xl">Preview</h1>
+            <partial name="Shared/SignificantChangeProjects/_ProjectHeader" model="Model.Project" view-data="projectHeaderViewData" />
+        </div>
+        <div class="govuk-grid-column-one-third govuk-!-text-align-right">
+            <partial name="Shared/SignificantChangeProjects/_RecordADecisionButton" model="@Model.Project" />
+        </div>
+    </div>
+
+    <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
+            <section aria-labelledby="overview">
+                <h2 class="govuk-heading-l" id="overview">Overview</h2>
+                <p class="govuk-body">
+                    No task answers have been recorded yet.
+                </p>
+            </section>
+        </div>
+    </div>
+</div>

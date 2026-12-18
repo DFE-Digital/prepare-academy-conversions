@@ -33,21 +33,24 @@ public class SignificantChangeTaskListModelTests
       repository.Verify(r => r.GetProjectById(id), Times.Once);
    }
 
-   [Fact]
-   public async Task OnGetAsync_WhenProjectIsNotFound_ReturnsNotFoundResult()
+   [Theory]
+   [InlineData(HttpStatusCode.NotFound)]
+   [InlineData(HttpStatusCode.OK)]
+   public async Task OnGetAsync_WhenProjectIsMissing_ReturnsNotFoundResult(HttpStatusCode statusCode)
    {
       const int id = 123;
 
       Mock<ISignificantChangeProjectRepository> repository = new();
       repository
          .Setup(r => r.GetProjectById(id))
-         .ReturnsAsync(new ApiResponse<SignificantChangeProjectResponse>(HttpStatusCode.NotFound, null));
+         .ReturnsAsync(new ApiResponse<SignificantChangeProjectResponse>(statusCode, null));
 
       IndexModel model = new(repository.Object);
 
       IActionResult result = await model.OnGetAsync(id);
 
       Assert.IsType<NotFoundResult>(result);
+      Assert.Null(model.TaskList);
       repository.Verify(r => r.GetProjectById(id), Times.Once);
    }
 

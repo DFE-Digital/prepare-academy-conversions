@@ -1,0 +1,14 @@
+.app-page-with-side-nav {
+	position: relative;
+}
+
+// Sits in the left gutter so the main content lines up with pages that have no side nav
+@include govuk-media-query($from: 1280px) {
+	.app-page-side-nav {
+		position: absolute;
+		top: 0;
+		right: 100%;
+		width: 200px;
+		padding-right: govuk-spacing(6);
+	}
+}

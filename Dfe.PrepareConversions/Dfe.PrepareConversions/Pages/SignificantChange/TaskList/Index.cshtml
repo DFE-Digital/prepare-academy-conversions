@@ -17,7 +17,17 @@
     <partial name="Shared/_Banner" model="Model.Banner" />
 }
 
-<partial name="Shared/SignificantChangeProjects/_ProjectHeader" model="Model.Project" />
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+        <partial name="Shared/SignificantChangeProjects/_ProjectHeader" model="Model.Project" />
+    </div>
+    <div class="govuk-grid-column-one-third govuk-!-text-align-right">
+        <a asp-page="@Links.SignificantChangePreview.Index.Page" asp-route-id="@Model.Project.Id"
+           class="govuk-button govuk-button--secondary" data-cy="significant_change_preview_button">
+            Preview
+        </a>
+    </div>
+</div>
 
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
