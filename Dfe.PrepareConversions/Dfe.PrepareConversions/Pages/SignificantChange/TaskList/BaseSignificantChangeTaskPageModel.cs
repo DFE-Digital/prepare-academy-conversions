@@ -14,6 +14,9 @@ public abstract class BaseSignificantChangeTaskPageModel(ISignificantChangeProje
 {
    public SignificantChangeProjectViewBaseModel Project { get; private set; }
 
+   [BindProperty(SupportsGet = true)]
+   public bool ReturnToPreview { get; set; }
+
    public string ReturnPage => Request.Query.TryGetValue("return", out StringValues returnPage)
       ? returnPage.ToString()
       : null;
@@ -43,10 +46,8 @@ public abstract class BaseSignificantChangeTaskPageModel(ISignificantChangeProje
 
    protected IActionResult RedirectToTaskListOrReturnPage(int id)
    {
-      if (ReturnPage != null)
-      {
-         return RedirectToPage(ReturnPage, null, new { id });
-      }
+      if (ReturnToPreview)
+         return RedirectToPage(Links.SignificantChangePreview.Index.Page, new { id });
 
       return RedirectToPage(Links.SignificantChange.SignificantChangeTaskList.Page, new { id });
    }

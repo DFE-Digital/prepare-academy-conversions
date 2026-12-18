@@ -130,7 +130,12 @@ public static class Links
       public static readonly LinkItem Subtype = AddLinkItem(backText: "Back", page: "/SignificantChange/Subtype/Index");
    }
 
-    public static class SignificantChangeDecision
+   public static class SignificantChangePreview
+   {
+      public static readonly LinkItem Index = AddLinkItem(backText: "Back", page: "/SignificantChange/Preview/Index");
+   }
+
+   public static class SignificantChangeDecision
    {
       public static readonly LinkItem RecordDecision = AddLinkItem(backText: "Back", page: "/SignificantChange/Decision/RecordDecision");
       public static readonly LinkItem AnyConditions = AddLinkItem(backText: "Back", page: "/SignificantChange/Decision/AnyConditions");
