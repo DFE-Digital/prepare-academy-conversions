@@ -983,7 +983,7 @@ public class SignificantChangeProjectRepositoryTests
       const int id = 78;
       string expectedPath = string.Format(PathFor.SetSignificantChangeConsultationDuration, id);
       HttpClient httpClient = new();
-      SetSignificantChangeConsultationDurationCommand command = new(ConsultationDurationAnswer.No, "Consultation ran for two weeks only");
+      SetSignificantChangeConsultationDurationCommand command = new(ConsultationDurationAnswer.No, "Consultation ran for two weeks only", "https://educationgovuk.sharepoint.com/sites/consultation/evidence");
 
       httpClientFactory
          .Setup(x => x.CreateAcademisationClient())
@@ -1008,7 +1008,7 @@ public class SignificantChangeProjectRepositoryTests
    {
       const int id = 78;
       string expectedPath = string.Format(PathFor.SetSignificantChangeConsultationDuration, id);
-      SetSignificantChangeConsultationDurationCommand command = new(ConsultationDurationAnswer.No, "Reason");
+      SetSignificantChangeConsultationDurationCommand command = new(ConsultationDurationAnswer.No, "Reason", null);
 
       httpClientService
          .Setup(x => x.Put<SetSignificantChangeConsultationDurationCommand, object>(It.IsAny<HttpClient>(), expectedPath, command))

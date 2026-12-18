@@ -11,38 +11,86 @@
       class="govuk-back-link">Back</a>
 }
 
+
 <p class="govuk-body">
    Enter a recommendation for this significant change.
 </p>
 <div class="govuk-form-group">
    <fieldset class="govuk-fieldset">
-   <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
-      What is your recommendation?
-   </legend>
+      <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">
+         What is your recommendation?
+      </legend>
       <inline-error for="@nameof(Model.Recommendation)" />
 
       <div class="govuk-form-group govuk-radios @ModelState.GetErrorStyleClass()" data-module="govuk-radios" id="SignificantChangeRecommendation">
-         @foreach (SignificantChangeRecommendation recommendation in Model.RecommendationOptions)
-         {
-            var radioId = $"{recommendation.ToString().ToLower()}-radio";
-
-            <div class="govuk-radios__item">
-               <input class="govuk-radios__input" type="radio" asp-for="@Model.Recommendation"
-                        title="@recommendation.ToString().ToLower()" value="@recommendation" id="@radioId" data-test="@radioId"/>
-               <label class="govuk-label govuk-radios__label" for="@radioId">
-                  @recommendation
-               </label>
-            </div>
-         }
-      </div>
-            
-      <div class="govuk-form-group" id="more-information">
-            <label class="govuk-label govuk-label--m" for="MoreInformation">
-               Enter further information if required
+         <div class="govuk-radios__item">
+            <input class="govuk-radios__input" type="radio" asp-for="@Model.Recommendation"
+                   value="@nameof(SignificantChangeRecommendation.Approve)"
+                   id="approve-radio" data-test="approve-radio" />
+            <label class="govuk-label govuk-radios__label" for="approve-radio">
+               Approve
             </label>
+         </div>
 
-            <textarea class="govuk-textarea govuk-!-width-full" asp-for="@Model.MoreInformation" rows="5"
-               data-test="recommendation-more-information" id='MoreInformation'></textarea>
+         <div class="govuk-radios__item">
+            <input class="govuk-radios__input" type="radio" asp-for="@Model.Recommendation"
+                   value="@nameof(SignificantChangeRecommendation.ApproveWithConditions)"
+                   id="approve-with-conditions-radio" data-test="approve-with-conditions-radio"
+                   aria-controls="conditional-approve-with-conditions" />
+            <label class="govuk-label govuk-radios__label" for="approve-with-conditions-radio">
+               Approve with conditions
+            </label>
+         </div>
+         <div class="govuk-radios__conditional" id="conditional-approve-with-conditions">
+            <div class="govuk-form-group">
+               <label class="govuk-label" for="ApproveWithConditionsMoreInformation">
+                  Give details
+               </label>
+               <inline-error for="@nameof(Model.ApproveWithConditionsMoreInformation)" />
+               <textarea class="govuk-textarea @ModelState.GetTextAreaErrorStyles(nameof(Model.ApproveWithConditionsMoreInformation))" asp-for="@Model.ApproveWithConditionsMoreInformation" rows="5"
+                         data-test="approve-with-conditions-more-information"></textarea>
+            </div>
+         </div>
+
+         <div class="govuk-radios__item">
+            <input class="govuk-radios__input" type="radio" asp-for="@Model.Recommendation"
+                   value="@nameof(SignificantChangeRecommendation.Withdraw)"
+                   id="withdraw-radio" data-test="withdraw-radio"
+                   aria-controls="conditional-withdraw" />
+            <label class="govuk-label govuk-radios__label" for="withdraw-radio">
+               Withdraw
+            </label>
+         </div>
+         <div class="govuk-radios__conditional" id="conditional-withdraw">
+            <div class="govuk-form-group">
+               <label class="govuk-label" for="WithdrawMoreInformation">
+                  Give details
+               </label>
+               <inline-error for="@nameof(Model.WithdrawMoreInformation)" />
+               <textarea class="govuk-textarea @ModelState.GetTextAreaErrorStyles(nameof(Model.WithdrawMoreInformation))" asp-for="@Model.WithdrawMoreInformation" rows="5"
+                         data-test="withdraw-more-information"></textarea>
+            </div>
+         </div>
+
+         <div class="govuk-radios__item">
+            <input class="govuk-radios__input" type="radio" asp-for="@Model.Recommendation"
+                   value="@nameof(SignificantChangeRecommendation.Decline)"
+                   id="decline-radio" data-test="decline-radio"
+                   aria-controls="conditional-decline" />
+            <label class="govuk-label govuk-radios__label" for="decline-radio">
+               Decline
+            </label>
+         </div>
+         <div class="govuk-radios__conditional" id="conditional-decline">
+            <div class="govuk-form-group">
+               <label class="govuk-label" for="DeclineMoreInformation">
+                  Give details
+               </label>
+               <inline-error for="@nameof(Model.DeclineMoreInformation)" />
+               <textarea class="govuk-textarea @ModelState.GetTextAreaErrorStyles(nameof(Model.DeclineMoreInformation))" asp-for="@Model.DeclineMoreInformation" rows="5"
+                         data-test="decline-more-information"></textarea>
+            </div>
+         </div>
       </div>
    </fieldset>
 </div>

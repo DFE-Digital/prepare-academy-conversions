@@ -28,6 +28,7 @@ public class ConsultationDurationModelTests
       SignificantChangeProjectResponse project = BuildProject(id);
       project.ConsultationDuration.ConsultationLastedMinimumThreeWeeks = ConsultationDurationAnswer.No;
       project.ConsultationDuration.ConsultationDurationNotMetReason = "Consultation ran for two weeks only";
+      project.ConsultationDuration.SupportingEvidence = "https://educationgovuk.sharepoint.com/sites/consultation/evidence";
 
       Mock<ISignificantChangeProjectRepository> repository = BuildRepository(id, project);
 
@@ -38,12 +39,12 @@ public class ConsultationDurationModelTests
       result.Should().BeOfType<PageResult>();
       sut.ConsultationLastedMinimumThreeWeeks.Should().Be(ConsultationDurationAnswer.No);
       sut.ConsultationDurationNotMetReason.Should().Be("Consultation ran for two weeks only");
+      sut.SupportingEvidence.Should().Be("https://educationgovuk.sharepoint.com/sites/consultation/evidence");
       repository.Verify(x => x.GetProjectById(id), Times.Once);
    }
 
    [Theory]
    [InlineData(ConsultationDurationAnswer.Yes)]
-   [InlineData(ConsultationDurationAnswer.NoSatisfactoryConsultationCarriedOut)]
    public async Task OnPostAsync_WhenAnswerIsNotNo_ShouldSaveWithoutReasonAndRedirect(ConsultationDurationAnswer answer)
    {
       const int id = 603;
@@ -56,6 +57,7 @@ public class ConsultationDurationModelTests
       IndexModel sut = BuildModel(repository.Object);
       sut.ConsultationLastedMinimumThreeWeeks = answer;
       sut.ConsultationDurationNotMetReason = "This should be cleared";
+      sut.SupportingEvidence = "https://educationgovuk.sharepoint.com/sites/consultation/evidence";
 
       IActionResult result = await sut.OnPostAsync(id);
 
@@ -67,7 +69,8 @@ public class ConsultationDurationModelTests
          id,
          It.Is<SetSignificantChangeConsultationDurationCommand>(command =>
             command.ConsultationLastedMinimumThreeWeeks == answer
-            && command.ConsultationDurationNotMetReason == null)), Times.Once);
+            && command.ConsultationDurationNotMetReason == null
+            && command.SupportingEvidenceSharepointLink == "https://educationgovuk.sharepoint.com/sites/consultation/evidence")), Times.Once);
    }
 
    [Fact]
@@ -83,6 +86,7 @@ public class ConsultationDurationModelTests
       IndexModel sut = BuildModel(repository.Object);
       sut.ConsultationLastedMinimumThreeWeeks = ConsultationDurationAnswer.No;
       sut.ConsultationDurationNotMetReason = "Consultation ran for two weeks only";
+      sut.SupportingEvidence = "https://educationgovuk.sharepoint.com/sites/consultation/evidence";
 
       IActionResult result = await sut.OnPostAsync(id);
 
@@ -92,7 +96,8 @@ public class ConsultationDurationModelTests
          id,
          It.Is<SetSignificantChangeConsultationDurationCommand>(command =>
             command.ConsultationLastedMinimumThreeWeeks == ConsultationDurationAnswer.No
-            && command.ConsultationDurationNotMetReason == "Consultation ran for two weeks only")), Times.Once);
+            && command.ConsultationDurationNotMetReason == "Consultation ran for two weeks only"
+            && command.SupportingEvidenceSharepointLink == "https://educationgovuk.sharepoint.com/sites/consultation/evidence")), Times.Once);
    }
 
    [Fact]

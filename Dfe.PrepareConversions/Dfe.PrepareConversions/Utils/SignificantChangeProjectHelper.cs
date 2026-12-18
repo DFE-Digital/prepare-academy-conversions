@@ -32,6 +32,7 @@ public static class SignificantChangeProjectHelper
          ConsultationDurationStatus = significantChangeProject.ConsultationDuration?.Status ?? SignificantChangeTaskStatus.NotStarted,
          ConsultationLastedMinimumThreeWeeks = significantChangeProject.ConsultationDuration?.ConsultationLastedMinimumThreeWeeks,
          ConsultationDurationNotMetReason = significantChangeProject.ConsultationDuration?.ConsultationDurationNotMetReason ?? string.Empty,
+         ConsultationDurationSupportingEvidence = significantChangeProject.ConsultationDuration?.SupportingEvidence ?? string.Empty,
          EqualitiesImpactAssessmentStatus = significantChangeProject.EqualitiesImpactAssessment?.Status ?? SignificantChangeTaskStatus.NotStarted,
          EqualitiesImpactAssessmentCompleted = significantChangeProject.EqualitiesImpactAssessment?.EqualitiesImpactAssessmentCompleted,
          EqualitiesImpactAssessmentNoReason = significantChangeProject.EqualitiesImpactAssessment?.EqualitiesImpactAssessmentNoReason ?? string.Empty,

@@ -6,6 +6,7 @@ using Dfe.PrepareConversions.Data.Models.SignificantChange;
 using Dfe.PrepareConversions.Utils;
 using Dfe.PrepareConversions.ViewModels;
 using FluentAssertions;
+using System.Linq;
 using System.Threading.Tasks;
 using Xunit;
 using RecommendationOptions = Dfe.PrepareConversions.Data.Models.SignificantChange.SignificantChangeRecommendation;
@@ -15,6 +16,15 @@ namespace Dfe.PrepareConversions.Tests.Pages.SignificantChange.TaskList.Recommen
 public class RecommendationIntegrationTests(IntegrationTestingWebApplicationFactory factory)
    : BaseIntegrationTests(factory)
 {
+   [Fact]
+   public void Recommendation_enum_should_be_in_alphabetical_order()
+   {
+      var names = System.Enum.GetValues<RecommendationOptions>().OrderBy(v => (int)v).Select(v => v.ToString()).ToList();
+
+      names.Should().Equal(names.OrderBy(n => n, System.StringComparer.Ordinal));
+      names.Should().Equal("Approve", "ApproveWithConditions", "Decline", "Withdraw");
+   }
+
    [Fact]
    public async Task Should_display_recommendation_page_with_existing_values()
    {
@@ -28,7 +38,11 @@ public class RecommendationIntegrationTests(IntegrationTestingWebApplicationFact
 
       Document.QuerySelector<IHtmlHeadingElement>("h1").TextContent.Trim().Should().Be("Significant change recommendation");
       Document.QuerySelector<IHtmlInputElement>("#decline-radio").IsChecked.Should().BeTrue();
-      Document.QuerySelector<IHtmlTextAreaElement>("#MoreInformation").Value.Should().Be("No thanks");
+      Document.QuerySelectorAll<IHtmlInputElement>("input[name=Recommendation]").Select(x => x.Id)
+         .Should().Equal("approve-radio", "approve-with-conditions-radio", "withdraw-radio", "decline-radio");
+      Document.QuerySelectorAll("label[for=ApproveWithConditionsMoreInformation], label[for=WithdrawMoreInformation], label[for=DeclineMoreInformation]")
+         .Select(x => x.TextContent.Trim()).Should().OnlyContain(x => x == "Give details").And.HaveCount(3);
+      Document.QuerySelector<IHtmlTextAreaElement>("#DeclineMoreInformation").Value.Should().Be("No thanks");
    }
 
    [Fact]
@@ -40,13 +54,13 @@ public class RecommendationIntegrationTests(IntegrationTestingWebApplicationFact
       const string additionalInformation = "Some extra detail";
       _factory.AddPutWithJsonRequest(
          string.Format(PathFor.SetSignificantChangeRecommendation, project.Id),
-         new SetSignificantChangeRecommendationCommand(RecommendationOptions.Approve, additionalInformation),
+         new SetSignificantChangeRecommendationCommand(RecommendationOptions.ApproveWithConditions, additionalInformation),
          new object());
 
       await OpenAndConfirmPathAsync($"/significant-change/task-list/{project.Id}/significant-change-recommendation");
 
-      Document.QuerySelector<IHtmlInputElement>("#approve-radio").IsChecked = true;
-      Document.QuerySelector<IHtmlTextAreaElement>("#MoreInformation").Value = additionalInformation;
+      Document.QuerySelector<IHtmlInputElement>("#approve-with-conditions-radio").IsChecked = true;
+      Document.QuerySelector<IHtmlTextAreaElement>("#ApproveWithConditionsMoreInformation").Value = additionalInformation;
       await Document.QuerySelector<IHtmlFormElement>("form").SubmitAsync();
 
       Document.Url.Should().EndWith($"significant-change/task-list/{project.Id}");
@@ -65,6 +79,22 @@ public class RecommendationIntegrationTests(IntegrationTestingWebApplicationFact
       Document.Url.Should().EndWith($"significant-change/task-list/{project.Id}/significant-change-recommendation");
       Document.QuerySelector<IHtmlElement>("#Recommendation-error")
          .TextContent.Should().Contain("Select a recommendation");
+   }
+
+   [Fact]
+   public async Task Should_show_validation_error_when_details_missing_for_selected_option()
+   {
+      SignificantChangeProjectResponse project = BuildProject(id: 714);
+      _factory.AddGetWithJsonResponse(string.Format(PathFor.GetSignificantChangeProjectById, project.Id), project);
+
+      await OpenAndConfirmPathAsync($"/significant-change/task-list/{project.Id}/significant-change-recommendation");
+
+      Document.QuerySelector<IHtmlInputElement>("#withdraw-radio").IsChecked = true;
+      await Document.QuerySelector<IHtmlFormElement>("form").SubmitAsync();
+
+      Document.Url.Should().EndWith($"significant-change/task-list/{project.Id}/significant-change-recommendation");
+      Document.QuerySelector<IHtmlElement>("#WithdrawMoreInformation-error")
+         .TextContent.Should().Contain("Enter details");
    }
 
    private static SignificantChangeProjectResponse BuildProject(int id)

@@ -39,7 +39,8 @@ public class RecommendationModelTests
 
       result.Should().BeOfType<PageResult>();
       sut.Recommendation.Should().Be(RecommendationOptions.Decline);
-      sut.MoreInformation.Should().Be("More information about decline");
+      sut.DeclineMoreInformation.Should().Be("More information about decline");
+      sut.WithdrawMoreInformation.Should().BeNull();
       repository.Verify(x => x.GetProjectById(id), Times.Once);
    }
 
@@ -55,7 +56,7 @@ public class RecommendationModelTests
 
       IndexModel sut = BuildModel(repository.Object);
       sut.Recommendation = RecommendationOptions.Approve;
-      sut.MoreInformation = "This should be cleared.";
+      sut.DeclineMoreInformation = "This should be cleared.";
 
       IActionResult result = await sut.OnPostAsync(id);
 
@@ -67,7 +68,71 @@ public class RecommendationModelTests
          id,
          It.Is<SetSignificantChangeRecommendationCommand>(command =>
             command.Recommendation == RecommendationOptions.Approve
-            && command.RecommendationMoreInformation == "This should be cleared.")), Times.Once);
+            && command.RecommendationMoreInformation == null)), Times.Once);
+   }
+
+   [Theory]
+   [InlineData(RecommendationOptions.ApproveWithConditions, "Conditions")]
+   [InlineData(RecommendationOptions.Withdraw, "Withdrawn")]
+   [InlineData(RecommendationOptions.Decline, "Declined")]
+   public async Task OnPostAsync_WhenNotApprove_ShouldSaveDetailsForSelectedOption(RecommendationOptions option, string expected)
+   {
+      const int id = 614;
+
+      Mock<ISignificantChangeProjectRepository> repository = BuildRepository(id, BuildProject(id));
+      repository
+         .Setup(x => x.SetRecommendation(id, It.IsAny<SetSignificantChangeRecommendationCommand>()))
+         .Returns(Task.CompletedTask);
+
+      IndexModel sut = BuildModel(repository.Object);
+      sut.Recommendation = option;
+      sut.ApproveWithConditionsMoreInformation = "Conditions";
+      sut.WithdrawMoreInformation = "Withdrawn";
+      sut.DeclineMoreInformation = "Declined";
+
+      await sut.OnPostAsync(id);
+
+      repository.Verify(x => x.SetRecommendation(
+         id,
+         It.Is<SetSignificantChangeRecommendationCommand>(command =>
+            command.Recommendation == option && command.RecommendationMoreInformation == expected)), Times.Once);
+   }
+
+   [Theory]
+   [InlineData(RecommendationOptions.ApproveWithConditions, "ApproveWithConditionsMoreInformation")]
+   [InlineData(RecommendationOptions.Withdraw, "WithdrawMoreInformation")]
+   [InlineData(RecommendationOptions.Decline, "DeclineMoreInformation")]
+   public async Task OnPostAsync_WhenDetailsMissing_ShouldReturnPageWithError(RecommendationOptions option, string field)
+   {
+      const int id = 615;
+
+      Mock<ISignificantChangeProjectRepository> repository = BuildRepository(id, BuildProject(id));
+      IndexModel sut = BuildModel(repository.Object);
+      sut.Recommendation = option;
+      sut.ApproveWithConditionsMoreInformation = " ";
+
+      IActionResult result = await sut.OnPostAsync(id);
+
+      result.Should().BeOfType<PageResult>();
+      sut.ModelState[field].Errors.Should().ContainSingle().Which.ErrorMessage.Should().Be("Enter details");
+      repository.Verify(x => x.SetRecommendation(id, It.IsAny<SetSignificantChangeRecommendationCommand>()), Times.Never);
+   }
+
+   [Fact]
+   public async Task OnPostAsync_WhenApproveWithNoDetails_ShouldSave()
+   {
+      const int id = 616;
+
+      Mock<ISignificantChangeProjectRepository> repository = BuildRepository(id, BuildProject(id));
+      repository
+         .Setup(x => x.SetRecommendation(id, It.IsAny<SetSignificantChangeRecommendationCommand>()))
+         .Returns(Task.CompletedTask);
+      IndexModel sut = BuildModel(repository.Object);
+      sut.Recommendation = RecommendationOptions.Approve;
+
+      IActionResult result = await sut.OnPostAsync(id);
+
+      result.Should().BeOfType<RedirectToPageResult>();
    }
 
    private static Mock<ISignificantChangeProjectRepository> BuildRepository(int id, SignificantChangeProjectResponse project)

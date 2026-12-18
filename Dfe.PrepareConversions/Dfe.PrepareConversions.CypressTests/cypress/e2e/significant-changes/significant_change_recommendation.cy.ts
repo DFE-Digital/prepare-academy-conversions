@@ -37,10 +37,34 @@ describe('Significant change - recommendation', () => {
         openTaskList(() => {
             significantChangeTaskList.openRecommendationTask();
 
+            significantChangeRecommendation.verifyPageLoaded().verifyAllOptionsPresent().verifyAllDetailsHidden();
+        });
+    });
+
+    it('Should show Give details when an option other than approve is selected', () => {
+        openTaskList(() => {
+            significantChangeTaskList.openRecommendationTask();
+
+            significantChangeRecommendation.selectApprove().verifyAllDetailsHidden();
             significantChangeRecommendation
-                .verifyPageLoaded()
-                .verifyAllOptionsPresent()
-                .verifyRecommendationMoreInformationVisible();
+                .selectApproveWithConditions()
+                .verifyDetailsVisible('approve-with-conditions');
+            significantChangeRecommendation.selectWithdraw().verifyDetailsVisible('withdraw');
+            significantChangeRecommendation.selectDecline().verifyDetailsVisible('decline');
+            cy.contains('label', 'Give details').should('be.visible');
+            cy.contains('Enter further information if required').should('not.exist');
+        });
+    });
+
+    it('Should require details when an option other than approve is selected', () => {
+        openTaskList(() => {
+            significantChangeTaskList.openRecommendationTask();
+
+            significantChangeRecommendation.selectWithdraw().save();
+
+            significantChangeRecommendation
+                .verifyErrorSummaryContains('Enter details')
+                .verifyInlineError('WithdrawMoreInformation', 'Enter details');
         });
     });
 
