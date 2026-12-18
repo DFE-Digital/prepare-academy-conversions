@@ -1,0 +1,42 @@
+@using Dfe.PrepareConversions.Data.Models.SignificantChange
+@using Dfe.PrepareConversions.ViewModels
+@model SignificantChangeTaskApplicationInformationViewModel
+
+@if (Model.ImportStatus == SignificantChangeApplicationImportGroupStatus.Failed)
+{
+    <div class="govuk-inset-text">
+        <h3 class="govuk-heading-s">Application details unavailable</h3>
+        <p class="govuk-body">We could not import the application details into this task.</p>
+        <p class="govuk-body">You can still view the full application in the <a class="govuk-link" asp-page="@Links.SignificantChangeApplication.Index.Page" asp-route-id="@ViewContext.RouteData.Values["id"]" target="significantChangeApplication">Application Overview</a>.</p>
+        <p class="govuk-body">Report this issue to service support, quoting the application reference.</p>
+    </div>
+}
+else if (Model.ImportStatus == SignificantChangeApplicationImportGroupStatus.NotAttempted)
+{
+   <div class="govuk-inset-text">
+      <h3 class="govuk-heading-s">Application details unavailable</h3>
+      <p class="govuk-body">Application details for this task are not available yet.</p>
+      <p class="govuk-body">You can still view the full application in the <a class="govuk-link" asp-page="@Links.SignificantChangeApplication.Index.Page" asp-route-id="@ViewContext.RouteData.Values["id"]" target="significantChangeApplication">Application Overview</a>.</p>
+   </div>
+}
+else if (Model.ImportStatus == SignificantChangeApplicationImportGroupStatus.Succeeded && Model.Fields.Count > 0)
+{
+   <details class="govuk-details" open>
+      <summary class="govuk-details__summary">
+         <span class="govuk-details__summary-text">
+            Details from the application form
+         </span>
+      </summary>
+      <div class="govuk-details__text">
+         <dl class="govuk-summary-list">
+            @foreach (var field in Model.Fields)
+            {
+               <div class="govuk-summary-list__row">
+                  <dt class="govuk-summary-list__key">@field.Label</dt>
+                  <dd class="govuk-summary-list__value" style="white-space: pre-line">@field.Value</dd>
+               </div>
+            }
+         </dl>
+      </div>
+   </details>
+}

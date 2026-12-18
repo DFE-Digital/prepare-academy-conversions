@@ -1,6 +1,7 @@
 using Dfe.PrepareConversions.Data.Models.SignificantChange;
 using Dfe.PrepareConversions.Data.Services.Interfaces;
 using Dfe.PrepareConversions.Services;
+using Dfe.PrepareConversions.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 
@@ -18,6 +19,7 @@ public class IndexModel(ISignificantChangeProjectRepository repository, ErrorSer
    public string ConsultationDurationNotMetReason { get; set; }
 
    protected override string TaskTitle => "Consultation";
+   protected override SignificantChangeApplicationTask? ApplicationTask => SignificantChangeApplicationTask.Consultation;
 
    public override async Task<IActionResult> OnGetAsync(int id)
    {

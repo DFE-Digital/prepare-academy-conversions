@@ -1,3 +1,5 @@
+#nullable enable
+
 using Dfe.PrepareConversions.Data.Services.Interfaces;
 using Dfe.PrepareConversions.Models;
 using Dfe.PrepareConversions.Utils;
@@ -12,13 +14,20 @@ namespace Dfe.PrepareConversions.Pages.SignificantChange.TaskList;
 
 public abstract class BaseSignificantChangeTaskPageModel(ISignificantChangeProjectRepository repository) : PageModel
 {
-   public SignificantChangeProjectViewBaseModel Project { get; private set; }
+   public const string SchoolNameViewDataKey = "SchoolName";
+   public const string TaskTitleViewDataKey = "TaskTitle";
+   public const string PageTitleViewDataKey = "Title";
+   public const string SignificantChangeProjectViewDataKey = "SignificantChangeProject";
+   public const string SignificantChangeTaskApplicationInformationViewDataKey = "SignificantChangeTaskApplicationInformation";
 
-   public string ReturnPage => Request.Query.TryGetValue("return", out StringValues returnPage)
+   public SignificantChangeProjectViewBaseModel? Project { get; private set; }
+
+   public string? ReturnPage => Request.Query.TryGetValue("return", out StringValues returnPage)
       ? returnPage.ToString()
       : null;
 
    protected abstract string TaskTitle { get; }
+   protected virtual SignificantChangeApplicationTask? ApplicationTask => null;
 
    public virtual async Task<IActionResult> OnGetAsync(int id)
    {
@@ -34,9 +43,20 @@ public abstract class BaseSignificantChangeTaskPageModel(ISignificantChangeProje
 
       Project = SignificantChangeProjectHelper.Build(result.Body);
 
-      ViewData["SchoolName"] = Project.SchoolName;
-      ViewData["TaskTitle"] = TaskTitle;
-      ViewData["Title"] = (ViewData.ModelState.IsValid ? string.Empty : "Error: ") + TaskTitle;
+      ViewData[SchoolNameViewDataKey] = Project.SchoolName;
+      ViewData[TaskTitleViewDataKey] = TaskTitle;
+      ViewData[PageTitleViewDataKey] = (ViewData.ModelState.IsValid ? string.Empty : "Error: ") + TaskTitle;
+      ViewData[SignificantChangeProjectViewDataKey] = Project;
+      if (ApplicationTask is { } task)
+      {
+         SignificantChangeTaskApplicationInformationViewModel? applicationInformation =
+            SignificantChangeApplicationHelper.BuildTaskApplicationInformation(Project, task);
+
+         if (applicationInformation is not null)
+         {
+            ViewData[SignificantChangeTaskApplicationInformationViewDataKey] = applicationInformation;
+         }
+      }
 
       return Page();
    }

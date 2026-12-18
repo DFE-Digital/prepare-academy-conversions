@@ -9,5 +9,6 @@ public class SignificantChangeOtherStakeholderEngagementResponse
    public YesNoNotApplicableAnswer? RelevantStakeholdersNotifiedOfAdmissionsChanges { get; set; }
    public string RelevantStakeholdersNotifiedOfAdmissionsChangesReason { get; set; } = string.Empty;
    public string SupportingEvidence { get; set; } = string.Empty;
+   public SignificantChangeOtherStakeholderEngagementApplicationDataResponse ApplicationData { get; set; } = null;
    public SignificantChangeTaskStatus Status { get; set; } = SignificantChangeTaskStatus.NotStarted;
 }

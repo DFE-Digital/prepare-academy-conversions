@@ -34,6 +34,26 @@ public class FhaRisksOrIssuesRaisedIntegrationTests(IntegrationTestingWebApplica
    }
 
    [Fact]
+   public async Task Should_not_render_application_information_component_for_unmapped_task()
+   {
+      SignificantChangeProjectResponse project = BuildProject(id: 935);
+      project.ApplicationImportStatus = SignificantChangeApplicationImportStatus.Failed;
+      project.ApplicationInformation = new SignificantChangeApplicationInformationResponse
+      {
+         ApplicationImportStatus = SignificantChangeApplicationImportStatus.Failed,
+         FundingDetails = "This should not appear on FHA"
+      };
+
+      _factory.AddGetWithJsonResponse(string.Format(PathFor.GetSignificantChangeProjectById, project.Id), project);
+
+      await OpenAndConfirmPathAsync($"/significant-change/task-list/{project.Id}/fha-risks-or-issues-raised");
+
+      Document.Body.TextContent.Should().NotContain("Details from the application form");
+      Document.Body.TextContent.Should().NotContain("Application details unavailable");
+      Document.Body.TextContent.Should().NotContain("This should not appear on FHA");
+   }
+
+   [Fact]
    public async Task Should_save_yes_answer_with_additional_information()
    {
       SignificantChangeProjectResponse project = BuildProject(id: 932);

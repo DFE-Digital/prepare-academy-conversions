@@ -11,4 +11,5 @@ public class SignificantChangeAdmissionsVariationResponse
    public string? AdmissionsVariationLocalAuthoritySupportiveAdditionalInformation { get; set; }
    public string? AdmissionsVariationPupilPlacePlanningSupportiveAdditionalInformation { get; set; }
    public string? AdmissionsVariationAdmissionsTeamSupportiveAdditionalInformation { get; set; }
+   public SignificantChangeAdmissionsVariationApplicationDataResponse ApplicationData { get; set; } = null;
 }

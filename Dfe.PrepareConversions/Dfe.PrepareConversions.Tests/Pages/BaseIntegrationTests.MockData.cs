@@ -71,6 +71,10 @@ public abstract partial class BaseIntegrationTests
       List<SignificantChangeProjectResponse> projects = _fixture
          .Build<SignificantChangeProjectResponse>()
          .With(x => x.Status, "Pre decision")
+         .With(x => x.ApplicationInformation, new SignificantChangeApplicationInformationResponse
+         {
+            ApplicationImportStatus = SignificantChangeApplicationImportStatus.NotAttempted
+         })
          .CreateMany(projectCount)
          .Select(x =>
          {

@@ -1,0 +1,952 @@
+{
+  "topicName": "significant-change-application-submitted",
+  "version": "2.0",
+  "description": "Significant Change application submitted to Prepare (V14 configuration)",
+  "jsonSchema": {
+    "type": "object",
+    "properties": {
+      "urn": {
+        "type": "string"
+      },
+      "applicationId": {
+        "type": "string"
+      },
+      "applicationReference": {
+        "type": "string"
+      },
+      "tier": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "typeOfSignificantChange": {
+        "type": "string",
+        "enum": [
+          "addRemoveBoardingProvision",
+          "addRemoveSatelliteSiteOrMoveAcademy",
+          "addRemoveSenUnitOrResourcedProvision",
+          "changeAgeRange",
+          "changeGenderComposition",
+          "changeSenProvisionType",
+          "changePupilPlaces"
+        ]
+      },
+      "significantChangeDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date"
+      },
+      "significantChangeAlreadyMade": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "requestAdmissionsVariation": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "proposedAdmissionsChanges": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "newSixthFormWithoutExternalPan": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "threeWeekConsultationCompleted": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "consultationStartDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date"
+      },
+      "consultationEndDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date"
+      },
+      "consultationOutcomesSummary": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "localAuthorityRaisedAnyObjections": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "localAuthorityObjections": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "religiousBodyConsentRequired": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "religiousBodyConsentSecured": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "religiousBodyConsentNotSecuredReason": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "removingSixthForm": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "specialistBaseParentalEngagement": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "inspectionInLastTwoMonths": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "ofstedOutcomeIfKnown": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "changeImpactSenProvision": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "senProvision": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "significantChangeDescriptionAndRationale": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "specialistBaseCurriculumOffer": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "specialistBasePupilOutcomesAndProgress": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "localAreaSendPlanIntegration": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "satelliteSiteChangeType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "addSatelliteSite",
+          "removeSatelliteSite",
+          "transferAcademySite",
+          null
+        ]
+      },
+      "satelliteSiteUse": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "satelliteSiteAdmissionChangesReason": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "satelliteSitePupilMovementReason": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "satelliteSiteFacilitiesUse": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "satelliteSiteAccessibilityReason": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "satelliteSiteCapacityReason": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "satelliteSiteCurriculumSuitabilityReason": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "governanceAndLeadership": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "satelliteSiteUsedForSpecialSchoolProvision": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "satelliteSiteProvisionManagement": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "satelliteSiteSafeguardingResponsibility": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "satelliteSiteMainstreamSupportReason": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "satelliteSiteAccommodationAgreementReason": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "satelliteSiteParentAndPupilViews": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "specialistBaseChangeType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "addSpecialistBase",
+          "removeSenUnitOrResourcedProvision",
+          null
+        ]
+      },
+      "localAuthorityPlacements": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "integrationWithSchoolCommunity": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "largeSpecialistBaseJustification": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "eligibleForInterventionMeasures": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "eligibleForInterventionMeasuresReason": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "continueMeetIndependentSchoolStandards": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "notMeetIndependentSchoolStandardsReason": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "continueComplyWithFireSafetyOrder": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "notComplyWithFireSafetyOrderReason": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "senMainstreamPupilPlaceChangeType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "add31OrMoreMainstreamPlaces",
+          "remove31OrMoreMainstreamPlaces",
+          "addApOrSpecialPlaces",
+          "removeApOrSpecialPlaces",
+          "addSenUnitOrResourcedProvisionPlaces",
+          "removeSenUnitOrResourcedProvisionPlaces",
+          null
+        ]
+      },
+      "psedImpactMitigation": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "pupilEquityConsiderations": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "landTransactionProposalRequired": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "landTransactionProposalSubmitted": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "landTransactionProposalNotSubmittedReason": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "planningPermissionRequired": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "planningPermissionObtained": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "planningPermissionNotObtainedReason": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "fundingRequired": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "fundingSecured": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "fundingDetails": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "publicSectorEqualityDutyStatement": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "unlikelyDisproportionateImpact",
+          "impactsNotDisproportionateOnBalance",
+          "likelyDisproportionateImpact",
+          null
+        ]
+      },
+      "draftAdmissionsArrangementsFiles": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "items": {
+          "type": "object",
+          "description": "Full FlexForms UploadDto metadata, not file content. Additional properties may be present.",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "applicationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "uploadedBy": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "uploadedByUser": {
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "originalFileName": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "fileName": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "fileSize": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "uploadedOn": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "validationStatus": {
+              "type": [
+                "string",
+                "integer",
+                "null"
+              ]
+            },
+            "validationMessage": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "validatedOn": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            }
+          },
+          "anyOf": [
+            {
+              "required": [
+                "id"
+              ]
+            },
+            {
+              "required": [
+                "Id"
+              ],
+              "properties": {
+                "Id": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "consultationEvidenceFiles": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "items": {
+          "type": "object",
+          "description": "Full FlexForms UploadDto metadata, not file content. Additional properties may be present.",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "applicationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "uploadedBy": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "uploadedByUser": {
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "originalFileName": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "fileName": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "fileSize": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "uploadedOn": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "validationStatus": {
+              "type": [
+                "string",
+                "integer",
+                "null"
+              ]
+            },
+            "validationMessage": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "validatedOn": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            }
+          },
+          "anyOf": [
+            {
+              "required": [
+                "id"
+              ]
+            },
+            {
+              "required": [
+                "Id"
+              ],
+              "properties": {
+                "Id": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "noLocalAuthorityObjectionsEvidenceFiles": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "items": {
+          "type": "object",
+          "description": "Full FlexForms UploadDto metadata, not file content. Additional properties may be present.",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "applicationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "uploadedBy": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "uploadedByUser": {
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "originalFileName": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "fileName": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "fileSize": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "uploadedOn": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "validationStatus": {
+              "type": [
+                "string",
+                "integer",
+                "null"
+              ]
+            },
+            "validationMessage": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "validatedOn": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            }
+          },
+          "anyOf": [
+            {
+              "required": [
+                "id"
+              ]
+            },
+            {
+              "required": [
+                "Id"
+              ],
+              "properties": {
+                "Id": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "religiousBodyConsentSecuredEvidenceFiles": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "items": {
+          "type": "object",
+          "description": "Full FlexForms UploadDto metadata, not file content. Additional properties may be present.",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "applicationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "uploadedBy": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "uploadedByUser": {
+              "type": [
+                "object",
+                "null"
+              ]
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "description": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "originalFileName": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "fileName": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "fileSize": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "uploadedOn": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "validationStatus": {
+              "type": [
+                "string",
+                "integer",
+                "null"
+              ]
+            },
+            "validationMessage": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "validatedOn": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date-time"
+            }
+          },
+          "anyOf": [
+            {
+              "required": [
+                "id"
+              ]
+            },
+            {
+              "required": [
+                "Id"
+              ],
+              "properties": {
+                "Id": {
+                  "type": "string",
+                  "format": "uuid"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "boardingProvisionChangeType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "addBoardingProvision",
+          "removeBoardingProvision",
+          null
+        ]
+      },
+      "ageRangeChangeType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "addSixthForm",
+          "removeSixthForm",
+          "removeNursery",
+          "decreaseNurseryAgeRange",
+          "becomeAllThroughSchool",
+          "becomePrimarySchool",
+          "becomeInfantOrJuniorSchool",
+          "other",
+          null
+        ]
+      },
+      "genderCompositionChangeType": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "coEducationalToSingleSex",
+          "singleSexToCoEducational",
+          null
+        ]
+      },
+      "submittedByUserId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "uuid"
+      },
+      "submittedByEmail": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "submittedByFullName": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "submittedOn": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date-time"
+      },
+      "applicantFullName": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "applicantEmailAddress": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "applicantPhoneNumber": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "otherEmailAddress1": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "otherEmailAddress2": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "otherEmailAddress3": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "applicantRoles": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Original selected role values from the multi-select checkbox field, transported as a string by the existing DirectField mapper (a JSON array is serialized as text)."
+      }
+    },
+    "required": [
+      "urn",
+      "applicationId",
+      "applicationReference",
+      "tier",
+      "typeOfSignificantChange"
+    ]
+  }
+}

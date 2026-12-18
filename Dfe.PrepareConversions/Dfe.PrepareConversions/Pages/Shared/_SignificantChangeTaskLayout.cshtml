@@ -1,3 +1,4 @@
+@using Dfe.PrepareConversions.Pages.SignificantChange.TaskList
 @{
    Layout = "_Layout";
 }
@@ -11,10 +12,15 @@
 
 <div class="govuk-grid-row">
    <div class="govuk-grid-column-two-thirds">
-      <form method="post" novalidate>
-         <span class="govuk-caption-l">@ViewData["SchoolName"]</span>
-         <h1 class="govuk-heading-l">@ViewData["TaskTitle"]</h1>
+      <span class="govuk-caption-l">@ViewData[BaseSignificantChangeTaskPageModel.SchoolNameViewDataKey]</span>
+      <h1 class="govuk-heading-l">@ViewData[BaseSignificantChangeTaskPageModel.TaskTitleViewDataKey]</h1>
 
+      @if (ViewData[BaseSignificantChangeTaskPageModel.SignificantChangeTaskApplicationInformationViewDataKey] is Dfe.PrepareConversions.ViewModels.SignificantChangeTaskApplicationInformationViewModel applicationInformation)
+      {
+         <partial name="Shared/SignificantChangeProjects/_ApplicationInformation" model="applicationInformation" />
+      }
+
+      <form method="post" novalidate>
          @RenderBody()
 
          <button class="govuk-button" id="save-and-continue-button" data-module="govuk-button" data-cy="select-common-submitbutton">
@@ -38,4 +44,5 @@
             </ul>
          </nav>
       </aside>
+   </div>
 </div>

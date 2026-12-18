@@ -32,6 +32,132 @@ public class FundingIntegrationTests(IntegrationTestingWebApplicationFactory fac
          .Should().Be("https://educationgovuk.sharepoint.com/sites/funding/board-minutes");
    }
 
+   [Fact]
+   public async Task Should_display_mapped_application_information_when_import_succeeds()
+   {
+      SignificantChangeProjectResponse project = BuildProject(id: 716);
+      project.ApplicationImportStatus = SignificantChangeApplicationImportStatus.Succeeded;
+      project.Funding.ApplicationData = new SignificantChangeFundingApplicationDataResponse
+      {
+         ImportStatus = SignificantChangeApplicationImportGroupStatus.Succeeded,
+         FundingRequired = true,
+         FundingSecured = false,
+         FundingDetails = "Trust reserves will fund this proposal"
+      };
+
+      _factory.AddGetWithJsonResponse(string.Format(PathFor.GetSignificantChangeProjectById, project.Id), project);
+
+      await OpenAndConfirmPathAsync($"/significant-change/task-list/{project.Id}/funding");
+
+      Document.QuerySelector(".govuk-grid-column-two-thirds details.govuk-details .govuk-details__summary-text")!.TextContent
+         .Trim()
+         .Should()
+         .Be("Details from the application form");
+      Document.QuerySelector(".govuk-grid-column-one-third details.govuk-details").Should().BeNull();
+      Document.QuerySelector("#aside-title")!.TextContent.Should().Contain("Useful information");
+      Document.Body.TextContent.Should().Contain("Is funding required?");
+      Document.Body.TextContent.Should().Contain("Yes");
+      Document.Body.TextContent.Should().Contain("Has funding been secured?");
+      Document.Body.TextContent.Should().Contain("No");
+      Document.Body.TextContent.Should().Contain("Trust reserves will fund this proposal");
+   }
+
+   [Fact]
+   public async Task Should_show_not_answered_for_unanswered_fields_when_group_import_succeeds()
+   {
+      SignificantChangeProjectResponse project = BuildProject(id: 717);
+      project.ApplicationImportStatus = SignificantChangeApplicationImportStatus.Succeeded;
+      project.Funding.ApplicationData = new SignificantChangeFundingApplicationDataResponse
+      {
+         ImportStatus = SignificantChangeApplicationImportGroupStatus.Succeeded
+      };
+
+      _factory.AddGetWithJsonResponse(string.Format(PathFor.GetSignificantChangeProjectById, project.Id), project);
+
+      await OpenAndConfirmPathAsync($"/significant-change/task-list/{project.Id}/funding");
+
+      Document.Body.TextContent.Should().Contain("Details from the application form");
+      Document.Body.TextContent.Should().Contain("Is funding required?");
+      Document.Body.TextContent.Should().Contain("Not answered");
+      Document.Body.TextContent.Should().NotContain("Application details unavailable");
+   }
+
+   [Fact]
+   public async Task Should_show_unavailable_message_when_import_failed()
+   {
+      SignificantChangeProjectResponse project = BuildProject(id: 718);
+      project.ApplicationImportStatus = SignificantChangeApplicationImportStatus.Failed;
+      project.Funding.ApplicationData = new SignificantChangeFundingApplicationDataResponse
+      {
+         ImportStatus = SignificantChangeApplicationImportGroupStatus.Failed
+      };
+
+      _factory.AddGetWithJsonResponse(string.Format(PathFor.GetSignificantChangeProjectById, project.Id), project);
+
+      await OpenAndConfirmPathAsync($"/significant-change/task-list/{project.Id}/funding");
+
+      Document.Body.TextContent.Should().Contain("Application details unavailable");
+      Document.QuerySelectorAll<IHtmlAnchorElement>("a")
+         .Should().Contain(link => link.TextContent.Contains("Application Overview"));
+   }
+
+   [Fact]
+   public async Task Should_show_unavailable_message_when_group_import_not_attempted()
+   {
+      SignificantChangeProjectResponse project = BuildProject(id: 719);
+      project.ApplicationImportStatus = SignificantChangeApplicationImportStatus.NotAttempted;
+      project.Funding.ApplicationData = new SignificantChangeFundingApplicationDataResponse
+      {
+         ImportStatus = SignificantChangeApplicationImportGroupStatus.NotAttempted
+      };
+
+      _factory.AddGetWithJsonResponse(string.Format(PathFor.GetSignificantChangeProjectById, project.Id), project);
+
+      await OpenAndConfirmPathAsync($"/significant-change/task-list/{project.Id}/funding");
+
+      Document.Body.TextContent.Should().Contain("Application details unavailable");
+      Document.Body.TextContent.Should().Contain("Application details for this task are not available yet.");
+   }
+
+   [Fact]
+   public async Task Should_hide_application_information_when_group_is_not_applicable()
+   {
+      SignificantChangeProjectResponse project = BuildProject(id: 720);
+      project.ApplicationImportStatus = SignificantChangeApplicationImportStatus.PartiallySucceeded;
+      project.Funding.ApplicationData = new SignificantChangeFundingApplicationDataResponse
+      {
+         ImportStatus = SignificantChangeApplicationImportGroupStatus.NotApplicable
+      };
+
+      _factory.AddGetWithJsonResponse(string.Format(PathFor.GetSignificantChangeProjectById, project.Id), project);
+
+      await OpenAndConfirmPathAsync($"/significant-change/task-list/{project.Id}/funding");
+
+      Document.Body.TextContent.Should().NotContain("Details from the application form");
+      Document.Body.TextContent.Should().NotContain("Application details unavailable");
+   }
+
+   [Fact]
+   public async Task Should_display_task_application_information_when_overall_import_is_partial()
+   {
+      SignificantChangeProjectResponse project = BuildProject(id: 721);
+      project.ApplicationImportStatus = SignificantChangeApplicationImportStatus.PartiallySucceeded;
+      project.Funding.ApplicationData = new SignificantChangeFundingApplicationDataResponse
+      {
+         ImportStatus = SignificantChangeApplicationImportGroupStatus.Succeeded,
+         FundingRequired = true,
+         FundingSecured = true,
+         FundingDetails = "Funding confirmed by trust board"
+      };
+
+      _factory.AddGetWithJsonResponse(string.Format(PathFor.GetSignificantChangeProjectById, project.Id), project);
+
+      await OpenAndConfirmPathAsync($"/significant-change/task-list/{project.Id}/funding");
+
+      Document.Body.TextContent.Should().Contain("Details from the application form");
+      Document.Body.TextContent.Should().Contain("Funding confirmed by trust board");
+   }
+
    [Theory]
    [InlineData(null)]
    [InlineData("https://educationgovuk.sharepoint.com/sites/funding/evidence")]
@@ -110,6 +236,34 @@ public class FundingIntegrationTests(IntegrationTestingWebApplicationFactory fac
       Document.Url.Should().EndWith($"significant-change/task-list/{project.Id}/funding");
       Document.QuerySelector<IHtmlElement>("#AdditionalInformation-error")!
          .TextContent.Should().Contain("Add additional information");
+   }
+
+   [Fact]
+   public async Task Should_keep_application_information_visible_when_post_validation_fails()
+   {
+      SignificantChangeProjectResponse project = BuildProject(id: 722);
+      project.ApplicationImportStatus = SignificantChangeApplicationImportStatus.Succeeded;
+      project.Funding.ApplicationData = new SignificantChangeFundingApplicationDataResponse
+      {
+         ImportStatus = SignificantChangeApplicationImportGroupStatus.Succeeded,
+         FundingRequired = true,
+         FundingSecured = false,
+         FundingDetails = "Funding details from application"
+      };
+
+      _factory.AddGetWithJsonResponse(string.Format(PathFor.GetSignificantChangeProjectById, project.Id), project);
+
+      await OpenAndConfirmPathAsync($"/significant-change/task-list/{project.Id}/funding");
+
+      Document.QuerySelector<IHtmlInputElement>("#funding-no")!.IsChecked = true;
+      Document.QuerySelector<IHtmlTextAreaElement>("[data-test='funding-additional-information']")!.Value = "";
+      await Document.QuerySelector<IHtmlFormElement>("form")!.SubmitAsync();
+
+      Document.Url.Should().EndWith($"significant-change/task-list/{project.Id}/funding");
+      Document.QuerySelector<IHtmlElement>("#AdditionalInformation-error")!
+         .TextContent.Should().Contain("Add additional information");
+      Document.Body.TextContent.Should().Contain("Details from the application form");
+      Document.Body.TextContent.Should().Contain("Funding details from application");
    }
 
    private static SignificantChangeProjectResponse BuildProject(int id)

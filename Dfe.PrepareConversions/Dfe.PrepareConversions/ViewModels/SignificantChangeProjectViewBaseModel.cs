@@ -18,6 +18,27 @@ public class SignificantChangeProjectViewBaseModel
    public string RegionName { get; set; } = string.Empty;
    public required string Status { get; set; }
    public required string StatusColour { get; set; }
+   public SignificantChangeApplicationImportStatus ApplicationImportStatus { get; set; } = SignificantChangeApplicationImportStatus.NotAttempted;
+   public SignificantChangeApplicationInformationViewModel ApplicationInformation { get; set; } = new(SignificantChangeApplicationImportStatus.NotAttempted);
+   public SignificantChangeProjectDatesApplicationDataResponse? ProjectDatesApplicationData { get; set; }
+   public SignificantChangeAdmissionsVariationApplicationDataResponse? AdmissionsVariationApplicationData { get; set; }
+   public SignificantChangeConsultationApplicationDataResponse? ConsultationApplicationData { get; set; }
+   public SignificantChangeLocalAuthorityObjectionsApplicationDataResponse? LocalAuthorityObjectionsApplicationData { get; set; }
+   public SignificantChangeReligiousBodyConsultationApplicationDataResponse? ReligiousBodyConsultationApplicationData { get; set; }
+   public SignificantChangeOtherStakeholderEngagementApplicationDataResponse? OtherStakeholderEngagementApplicationData { get; set; }
+   public SignificantChangeOfstedApplicationDataResponse? OfstedApplicationData { get; set; }
+   public SignificantChangeImpactOnSenProvisionApplicationDataResponse? ImpactOnSenProvisionApplicationData { get; set; }
+   public SignificantChangeLocalSenPlansApplicationDataResponse? LocalSenPlansApplicationData { get; set; }
+   public SignificantChangeSatelliteSiteArrangementApplicationDataResponse? SatelliteSiteArrangementApplicationData { get; set; }
+   public SignificantChangeSpecialSchoolSatelliteConsiderationsApplicationDataResponse? SpecialSchoolSatelliteConsiderationsApplicationData { get; set; }
+   public SignificantChangeMainstreamSchoolSatelliteConsiderationsApplicationDataResponse? MainstreamSchoolSatelliteConsiderationsApplicationData { get; set; }
+   public SignificantChangeTrustExperienceAndGovernanceApplicationDataResponse? TrustExperienceAndGovernanceApplicationData { get; set; }
+   public SignificantChangeSpecialistBaseConsiderationsApplicationDataResponse? SpecialistBaseConsiderationsApplicationData { get; set; }
+   public SignificantChangeAcademyPerformanceConcernsApplicationDataResponse? AcademyPerformanceConcernsApplicationData { get; set; }
+   public SignificantChangePublicSectorEqualityDutyApplicationDataResponse? PublicSectorEqualityDutyApplicationData { get; set; }
+   public SignificantChangeLandTransactionApplicationDataResponse? LandTransactionApplicationData { get; set; }
+   public SignificantChangePlanningPermissionApplicationDataResponse? PlanningPermissionApplicationData { get; set; }
+   public SignificantChangeFundingApplicationDataResponse? FundingApplicationData { get; set; }
    public SignificantChangeTaskStatus OtherStakeholderEngagementStatus { get; set; } = SignificantChangeTaskStatus.NotStarted;
    public bool? OtherStakeholderEngagementTrustConsultedStakeholders { get; set; }
    public string OtherStakeholderEngagementTrustConsultedStakeholdersNotConsultedReason { get; set; } = string.Empty;

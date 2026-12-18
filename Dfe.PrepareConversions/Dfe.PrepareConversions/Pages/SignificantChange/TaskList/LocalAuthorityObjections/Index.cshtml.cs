@@ -2,6 +2,7 @@ using Dfe.PrepareConversions.Data.Models.SignificantChange;
 using Dfe.PrepareConversions.Data.Services.Interfaces;
 using Dfe.PrepareConversions.Models;
 using Dfe.PrepareConversions.Services;
+using Dfe.PrepareConversions.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
 using System.Threading.Tasks;
@@ -25,6 +26,7 @@ public class IndexModel(ISignificantChangeProjectRepository repository, ErrorSer
    public string LocalAuthorityObjectionsSupportingEvidenceLink { get; set; }
 
    protected override string TaskTitle => "Local authority objections";
+   protected override SignificantChangeApplicationTask? ApplicationTask => SignificantChangeApplicationTask.LocalAuthorityObjections;
 
    public override async Task<IActionResult> OnGetAsync(int id)
    {

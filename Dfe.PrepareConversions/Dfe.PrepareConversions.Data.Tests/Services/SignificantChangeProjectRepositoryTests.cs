@@ -102,7 +102,7 @@ public class SignificantChangeProjectRepositoryTests
       [Frozen] Mock<IDfeHttpClientFactory> httpClientFactory,
       SignificantChangeProjectRepository sut)
    {
-      CreateSignificantProjectCommand command = new(123456, 2, "Route", "10000001", "ID_APP_123", "APP_REF_123");
+      CreateSignificantProjectCommand command = new(123456, 2, "Route", "ID_APP_123", "APP_REF_123");
       HttpClient httpClient = new();
       SignificantChangeProjectResponse expectedBody = new()
       {
@@ -111,7 +111,7 @@ public class SignificantChangeProjectRepositoryTests
          Tier = command.Tier,
          SchoolName = "Example School",
          TrustName = "Example Trust",
-         TrustUkprn = command.TrustUkprn,
+         TrustUkprn = "10000001",
          TypeOfSignificantChange = "Fast track",
          Status = "Pre decision",
          ApplicationId = "ID_APP_123",
@@ -148,7 +148,7 @@ public class SignificantChangeProjectRepositoryTests
       [Frozen] Mock<IHttpClientService> httpClientService,
       SignificantChangeProjectRepository sut)
    {
-      CreateSignificantProjectCommand command = new(123456, 2, "Route", "10000001", "ID_APP_123", "APP_REF_123");
+      CreateSignificantProjectCommand command = new(123456, 2, "Route", "ID_APP_123", "APP_REF_123");
 
       httpClientService
          .Setup(x => x.Post<CreateSignificantProjectCommand, SignificantChangeProjectResponse>(

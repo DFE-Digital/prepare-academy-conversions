@@ -1,0 +1,475 @@
+{
+  "mappingId": "significant-change-application-submitted-local-v1",
+  "eventType": "SignificantChangeApplicationSubmitted",
+  "description": "Significant Change V14: individual narratives, type and subtype strings, full upload metadata collections, submission metadata and applicant contact details in payload; trust derived from academy by receiving service; unanswered computed booleans may default to false.",
+  "fieldMappings": {
+    "urn": {
+      "sourceType": "ComplexFieldProperty",
+      "sourceFieldId": "sigT1AcademySearch",
+      "nestedPath": "urn"
+    },
+    "applicationId": {
+      "sourceType": "Metadata",
+      "sourceFieldId": "applicationId"
+    },
+    "applicationReference": {
+      "sourceType": "Metadata",
+      "sourceFieldId": "applicationReference"
+    },
+    "tier": {
+      "sourceType": "Static",
+      "defaultValue": 1
+    },
+    "typeOfSignificantChange": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "significantChangeType"
+    },
+    "significantChangeDate": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "effectiveChangeDate"
+    },
+    "significantChangeAlreadyMade": {
+      "sourceType": "Computed",
+      "sourceFieldIds": [
+        "significantChangeAlreadyMadeV2"
+      ],
+      "transformationType": "checkEquals",
+      "transformationConfig": {
+        "compareValue": "yes"
+      }
+    },
+    "requestAdmissionsVariation": {
+      "sourceType": "Computed",
+      "sourceFieldIds": [
+        "admissionsVariationRequired"
+      ],
+      "transformationType": "checkEquals",
+      "transformationConfig": {
+        "compareValue": "yes"
+      }
+    },
+    "proposedAdmissionsChanges": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "admissionsVariationDetails"
+    },
+    "newSixthFormWithoutExternalPan": {
+      "sourceType": "Computed",
+      "sourceFieldIds": [
+        "sixthFormWithoutExternalPan"
+      ],
+      "transformationType": "checkEquals",
+      "transformationConfig": {
+        "compareValue": "yes"
+      }
+    },
+    "threeWeekConsultationCompleted": {
+      "sourceType": "Computed",
+      "sourceFieldIds": [
+        "consultationStatus",
+        "consultationStatusRetrospectiveV4"
+      ],
+      "transformationType": "checkEquals",
+      "transformationConfig": {
+        "compareValue": "completed"
+      }
+    },
+    "consultationStartDate": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "consultationStartDate"
+    },
+    "consultationEndDate": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "consultationEndDate"
+    },
+    "consultationOutcomesSummary": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "consultationSummary"
+    },
+    "localAuthorityRaisedAnyObjections": {
+      "sourceType": "Computed",
+      "sourceFieldIds": [
+        "localAuthorityObjections"
+      ],
+      "transformationType": "checkEquals",
+      "transformationConfig": {
+        "compareValue": "yes"
+      }
+    },
+    "localAuthorityObjections": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "localAuthorityObjectionDetails"
+    },
+    "religiousBodyConsentRequired": {
+      "sourceType": "Computed",
+      "sourceFieldIds": [
+        "religiousConsentRequired"
+      ],
+      "transformationType": "checkEquals",
+      "transformationConfig": {
+        "compareValue": "yes"
+      }
+    },
+    "religiousBodyConsentSecured": {
+      "sourceType": "Computed",
+      "sourceFieldIds": [
+        "religiousConsentSecured"
+      ],
+      "transformationType": "checkEquals",
+      "transformationConfig": {
+        "compareValue": "yes"
+      }
+    },
+    "religiousBodyConsentNotSecuredReason": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "religiousConsentNotSecuredReason"
+    },
+    "removingSixthForm": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "sixthFormRemovalDetails"
+    },
+    "specialistBaseParentalEngagement": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "specialistBaseParentalEngagement"
+    },
+    "inspectionInLastTwoMonths": {
+      "sourceType": "Computed",
+      "sourceFieldIds": [
+        "ofstedInspectionLastTwoMonths"
+      ],
+      "transformationType": "checkEquals",
+      "transformationConfig": {
+        "compareValue": "yes"
+      }
+    },
+    "ofstedOutcomeIfKnown": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "ofstedInspectionOutcome"
+    },
+    "changeImpactSenProvision": {
+      "sourceType": "Computed",
+      "sourceFieldIds": [
+        "senProvisionImpact"
+      ],
+      "transformationType": "checkEquals",
+      "transformationConfig": {
+        "compareValue": "yes"
+      }
+    },
+    "senProvision": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "senProvisionDetails"
+    },
+    "significantChangeDescriptionAndRationale": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "significantChangeDetails"
+    },
+    "specialistBaseCurriculumOffer": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "specialistBaseCurriculumOffer"
+    },
+    "specialistBasePupilOutcomesAndProgress": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "specialistBasePupilOutcomes"
+    },
+    "localAreaSendPlanIntegration": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "localAreaSendPlan"
+    },
+    "satelliteSiteChangeType": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "satelliteSitePlan"
+    },
+    "satelliteSiteUse": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "satelliteSiteNewSiteUseV5"
+    },
+    "satelliteSiteAdmissionChangesReason": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "satelliteSiteAdmissionChangesReasonV5"
+    },
+    "satelliteSitePupilMovementReason": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "satelliteSitePupilMovementReasonV5"
+    },
+    "satelliteSiteFacilitiesUse": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "satelliteSiteFacilitiesUseV5"
+    },
+    "satelliteSiteAccessibilityReason": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "satelliteSiteAccessibilityReasonV5"
+    },
+    "satelliteSiteCapacityReason": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "satelliteSiteCapacityReasonV5"
+    },
+    "satelliteSiteCurriculumSuitabilityReason": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "satelliteSiteCurriculumSuitabilityReasonV5"
+    },
+    "governanceAndLeadership": {
+      "sourceType": "Computed",
+      "sourceFieldIds": [
+        "governanceAndLeadership",
+        "governanceAndLeadershipLateV8"
+      ],
+      "transformationType": "concatenate"
+    },
+    "satelliteSiteUsedForSpecialSchoolProvision": {
+      "sourceType": "Computed",
+      "sourceFieldIds": [
+        "satelliteSiteSpecialSchoolProvision"
+      ],
+      "transformationType": "checkEquals",
+      "transformationConfig": {
+        "compareValue": "yes"
+      }
+    },
+    "satelliteSiteProvisionManagement": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "satelliteSiteProvisionManagementV5"
+    },
+    "satelliteSiteSafeguardingResponsibility": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "satelliteSiteSafeguardingResponsibilityV5"
+    },
+    "satelliteSiteMainstreamSupportReason": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "satelliteSiteMainstreamSupportReasonV5"
+    },
+    "satelliteSiteAccommodationAgreementReason": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "satelliteSiteAccommodationAgreementReasonV5"
+    },
+    "satelliteSiteParentAndPupilViews": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "satelliteSiteAdditionalDetailsV8"
+    },
+    "specialistBaseChangeType": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "senUnitOrResourcedProvisionPlan"
+    },
+    "localAuthorityPlacements": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "specialistBaseLocalAuthorityPlacements"
+    },
+    "integrationWithSchoolCommunity": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "specialistBaseCommunityIntegration"
+    },
+    "largeSpecialistBaseJustification": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "specialistBaseLargeProvision"
+    },
+    "eligibleForInterventionMeasures": {
+      "sourceType": "Computed",
+      "sourceFieldIds": [
+        "interventionMeasuresEligible"
+      ],
+      "transformationType": "checkEquals",
+      "transformationConfig": {
+        "compareValue": "yes"
+      }
+    },
+    "eligibleForInterventionMeasuresReason": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "interventionMeasuresEligibilityReason"
+    },
+    "continueMeetIndependentSchoolStandards": {
+      "sourceType": "Computed",
+      "sourceFieldIds": [
+        "independentSchoolStandardsContinued"
+      ],
+      "transformationType": "checkEquals",
+      "transformationConfig": {
+        "compareValue": "yes"
+      }
+    },
+    "notMeetIndependentSchoolStandardsReason": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "independentSchoolStandardsNotMetReason"
+    },
+    "continueComplyWithFireSafetyOrder": {
+      "sourceType": "Computed",
+      "sourceFieldIds": [
+        "fireSafetyComplianceContinued"
+      ],
+      "transformationType": "checkEquals",
+      "transformationConfig": {
+        "compareValue": "yes"
+      }
+    },
+    "notComplyWithFireSafetyOrderReason": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "fireSafetyNonComplianceReason"
+    },
+    "senMainstreamPupilPlaceChangeType": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "pupilPlacesPlan"
+    },
+    "psedImpactMitigation": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "publicSectorEqualityDutyMitigation"
+    },
+    "pupilEquityConsiderations": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "sigT1PupilEquityConsiderations"
+    },
+    "landTransactionProposalRequired": {
+      "sourceType": "Computed",
+      "sourceFieldIds": [
+        "landTransactionProposalRequired"
+      ],
+      "transformationType": "checkEquals",
+      "transformationConfig": {
+        "compareValue": "yes"
+      }
+    },
+    "landTransactionProposalSubmitted": {
+      "sourceType": "Computed",
+      "sourceFieldIds": [
+        "landTransactionProposalSubmitted"
+      ],
+      "transformationType": "checkEquals",
+      "transformationConfig": {
+        "compareValue": "yes"
+      }
+    },
+    "landTransactionProposalNotSubmittedReason": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "landTransactionProposalNotSubmittedReason"
+    },
+    "planningPermissionRequired": {
+      "sourceType": "Computed",
+      "sourceFieldIds": [
+        "planningPermissionRequired"
+      ],
+      "transformationType": "checkEquals",
+      "transformationConfig": {
+        "compareValue": "yes"
+      }
+    },
+    "planningPermissionObtained": {
+      "sourceType": "Computed",
+      "sourceFieldIds": [
+        "planningPermissionObtained"
+      ],
+      "transformationType": "checkEquals",
+      "transformationConfig": {
+        "compareValue": "yes"
+      }
+    },
+    "planningPermissionNotObtainedReason": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "planningPermissionNotObtainedReason"
+    },
+    "fundingRequired": {
+      "sourceType": "Computed",
+      "sourceFieldIds": [
+        "sigT1FundingRequired"
+      ],
+      "transformationType": "checkEquals",
+      "transformationConfig": {
+        "compareValue": "yes"
+      }
+    },
+    "fundingSecured": {
+      "sourceType": "Computed",
+      "sourceFieldIds": [
+        "sigT1FundingSecured"
+      ],
+      "transformationType": "checkEquals",
+      "transformationConfig": {
+        "compareValue": "yes"
+      }
+    },
+    "fundingDetails": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "sigT1FundingDetails"
+    },
+    "publicSectorEqualityDutyStatement": {
+      "sourceType": "DirectField",
+      "sourceFieldId": "publicSectorEqualityDutyStatement"
+    },
+    "draftAdmissionsArrangementsFiles": {
+      "sourceType": "Collection",
+      "collectionMapping": {
+        "sourceCollectionFieldId": "draftAdmissionsArrangements"
+      }
+    },
+    "consultationEvidenceFiles": {
+      "sourceType": "Collection",
+      "collectionMapping": {
+        "sourceCollectionFieldId": "consultationEvidence"
+      }
+    },
+    "noLocalAuthorityObjectionsEvidenceFiles": {
+      "sourceType": "Collection",
+      "collectionMapping": {
+        "sourceCollectionFieldId": "localAuthorityNoObjectionsEvidence"
+      }
+    },
+    "religiousBodyConsentSecuredEvidenceFiles": {
+      "sourceType": "Collection",
+      "collectionMapping": {
+        "sourceCollectionFieldId": "religiousConsentEvidence"
+      }
+    },
+    "boardingProvisionChangeType": {
+      "sourceFieldId": "boardingProvisionPlan",
+      "sourceType": "DirectField"
+    },
+    "ageRangeChangeType": {
+      "sourceFieldId": "ageRangePlan",
+      "sourceType": "DirectField"
+    },
+    "genderCompositionChangeType": {
+      "sourceFieldId": "genderCompositionPlan",
+      "sourceType": "DirectField"
+    },
+    "submittedByUserId": {
+      "sourceFieldId": "submittedByUserId",
+      "sourceType": "Metadata"
+    },
+    "submittedByEmail": {
+      "sourceFieldId": "submittedByEmail",
+      "sourceType": "Metadata"
+    },
+    "submittedByFullName": {
+      "sourceFieldId": "submittedByFullName",
+      "sourceType": "Metadata"
+    },
+    "submittedOn": {
+      "sourceFieldId": "submittedOn",
+      "sourceType": "Metadata"
+    },
+    "applicantFullName": {
+      "sourceFieldId": "sigT1ApplicantFullName",
+      "sourceType": "DirectField"
+    },
+    "applicantEmailAddress": {
+      "sourceFieldId": "sigT1ApplicantEmailAddress",
+      "sourceType": "DirectField"
+    },
+    "applicantPhoneNumber": {
+      "sourceFieldId": "sigT1ApplicantPhoneNumber",
+      "sourceType": "DirectField"
+    },
+    "otherEmailAddress1": {
+      "sourceFieldId": "sigT1OtherEmailAddress1V11",
+      "sourceType": "DirectField"
+    },
+    "otherEmailAddress2": {
+      "sourceFieldId": "sigT1OtherEmailAddress2V11",
+      "sourceType": "DirectField"
+    },
+    "otherEmailAddress3": {
+      "sourceFieldId": "sigT1OtherEmailAddress3V11",
+      "sourceType": "DirectField"
+    },
+    "applicantRoles": {
+      "sourceFieldId": "sigT1ApplicantRoles",
+      "sourceType": "DirectField"
+    }
+  }
+}

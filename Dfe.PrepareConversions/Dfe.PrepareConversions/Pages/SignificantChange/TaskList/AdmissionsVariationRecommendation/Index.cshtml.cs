@@ -1,6 +1,7 @@
 using Dfe.PrepareConversions.Data.Models.SignificantChange;
 using Dfe.PrepareConversions.Data.Services.Interfaces;
 using Dfe.PrepareConversions.Services;
+using Dfe.PrepareConversions.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
@@ -19,6 +20,7 @@ public class IndexModel(ISignificantChangeProjectRepository repository, ErrorSer
 
 
    protected override string TaskTitle => "Admissions variation recommendation";
+   protected override SignificantChangeApplicationTask? ApplicationTask => SignificantChangeApplicationTask.AdmissionsVariationRecommendation;
 
    public IEnumerable<AdmissionsVariationRecommendationAnswer> RecommendationOptions =>
       Enum.GetValues(typeof(AdmissionsVariationRecommendationAnswer))
